@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
-  <!-- PWA Meta tags per icona su Smartphone -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Catalogo PeGi">
@@ -61,7 +60,6 @@
 
     <!-- Box Introduttivo -->
     <div class="relative max-w-6xl mx-auto w-full mb-9 rounded-2xl border border-slate-700/80 overflow-hidden shadow-2xl hero-comic-bg">
-      <!-- Decorazione Sfondo Copertine -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 grid grid-cols-3 sm:grid-cols-6 gap-3 p-3 opacity-20 select-none">
         <div class="rounded-xl border border-amber-400/40 bg-gradient-to-b from-amber-500/30 to-slate-950 p-2.5 flex flex-col justify-between -rotate-2">
           <span class="text-[9px] font-black tracking-widest text-amber-300 uppercase">FRONTIERA</span>
@@ -89,7 +87,6 @@
         </div>
       </div>
 
-      <!-- Testo in Primo Piano -->
       <div class="relative z-10 p-6 sm:p-8 bg-slate-950/65 backdrop-blur-[2px]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-red-600/25 text-red-300 border border-red-500/40">
@@ -231,7 +228,6 @@
     <!-- Sondaggio & Statistiche Interessi -->
     <div class="max-w-6xl mx-auto w-full mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
 
-      <!-- Card Sondaggio: Che serie ti piace? -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-base font-bold text-white flex items-center gap-2">
@@ -265,7 +261,6 @@
         <p id="poll-feedback" class="text-[11px] text-emerald-400 min-h-[16px]"></p>
       </div>
 
-      <!-- Card Statistiche Interessi -->
       <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-3">
         <div>
           <h3 class="text-base font-bold text-white flex items-center gap-2 mb-1">
@@ -276,9 +271,7 @@
           </p>
         </div>
 
-        <div id="poll-stats-bars" class="space-y-2 text-xs">
-          <!-- Generato via JS -->
-        </div>
+        <div id="poll-stats-bars" class="space-y-2 text-xs"></div>
 
         <div class="pt-2 border-t border-slate-800">
           <span class="text-[11px] text-slate-400 block mb-1.5">Serie indicate di recente:</span>
@@ -294,56 +287,41 @@
   <!-- VISTA 2: CATALOGO ED ELENCO SERIE (ORDINATO A-Z) -->
   <section id="catalog-view" style="display: none;" class="flex-1 flex flex-col">
 
-    <!-- Barra Sezione Attiva + Sottosezioni Rapide -->
-    <div class="max-w-7xl mx-auto w-full px-4 pt-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="showHomePage()"
-                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-arrow-left"></i> Sezioni
-          </button>
-          <span id="active-section-badge" class="px-3 py-1.5 bg-red-600/20 text-red-300 border border-red-500/30 rounded-xl text-xs font-bold">
-            Tutte le sezioni
-          </span>
-        </div>
-
-        <!-- Tasti Stato Rapidi (Tutti / Complete / In corso) -->
-        <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
-          <button type="button" id="status-btn-all" onclick="setStatusFilter('ALL')"
-                  class="px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors">
-            Tutte
-          </button>
-          <button type="button" id="status-btn-completa" onclick="setStatusFilter('completa')"
-                  class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
-            Complete
-          </button>
-          <button type="button" id="status-btn-in-corso" onclick="setStatusFilter('in-corso')"
-                  class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
-            In corso
-          </button>
-        </div>
+    <!-- Barra Sezione Attiva -->
+    <div class="max-w-7xl mx-auto w-full px-4 pt-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="showHomePage()"
+                class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i> Sezioni
+        </button>
+        <span id="active-section-badge" class="px-3 py-1.5 bg-red-600/20 text-red-300 border border-red-500/30 rounded-xl text-xs font-bold">
+          Tutte le sezioni
+        </span>
       </div>
 
-      <!-- Barra Sottosezioni (Schede / Personaggi / Collane) -->
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-2.5">
-        <div class="text-[11px] font-semibold text-slate-400 mb-1.5 px-1 flex items-center justify-between">
-          <span><i class="fa-solid fa-tags text-amber-400 mr-1"></i> Sottosezioni / Schede</span>
-          <span id="subsections-count" class="text-slate-500"></span>
-        </div>
-        <div id="subsections-bar" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
-          <!-- Generato via JavaScript -->
-        </div>
+      <!-- Tasti Stato Rapidi (Tutti / Complete / In corso) -->
+      <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
+        <button type="button" id="status-btn-all" onclick="setStatusFilter('ALL')"
+                class="px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors">
+          Tutte
+        </button>
+        <button type="button" id="status-btn-completa" onclick="setStatusFilter('completa')"
+                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+          Complete
+        </button>
+        <button type="button" id="status-btn-in-corso" onclick="setStatusFilter('in-corso')"
+                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+          In corso
+        </button>
       </div>
     </div>
 
     <!-- INDICE ALFABETICO RAPIDO (A-Z Jump Bar) -->
     <div class="max-w-7xl mx-auto w-full px-4 pt-3">
-      <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-2 text-xs" id="alphabet-bar">
-        <!-- Generato via JavaScript -->
-      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-2 text-xs" id="alphabet-bar"></div>
     </div>
 
-    <!-- Barra Filtri e Ricerca -->
+    <!-- Barra Filtri e Ricerca (Sottosezioni / File / Schede) -->
     <div class="max-w-7xl mx-auto w-full px-4 py-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="relative">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
@@ -352,16 +330,16 @@
       </div>
 
       <div>
-        <select id="file-filter" onchange="onFileFilterChange()"
+        <select id="file-filter" onchange="buildSheetFilter(); applyFilters();"
                 class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-red-500">
           <option value="ALL">Tutti i file Excel</option>
         </select>
       </div>
 
       <div>
-        <select id="sheet-filter" onchange="onSheetFilterChange()"
+        <select id="sheet-filter" onchange="applyFilters()"
                 class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-red-500">
-          <option value="all">Tutte le schede / personaggi</option>
+          <option value="all">Tutte le schede / sottosezioni</option>
         </select>
       </div>
 
@@ -424,7 +402,6 @@
     let activeCategoryFilter = "ALL";
     let activeStatusFilter = "ALL";
     let activeLetterFilter = "ALL";
-    let activeSubsectionFilter = "all";
     let currentModalLink = "";
     let loadErrorMsg = "";
 
@@ -548,14 +525,13 @@
       } catch (err) {
         allComics = [];
         loadErrorMsg = err.message || "Errore di lettura";
-        statusBar.innerHTML = `<span class="text-amber-400">catalogo.json non letto — avvia con http://localhost:8000</span>`;
+        statusBar.innerHTML = `<span class="text-amber-400">catalogo.json non letto (${escapeHtml(loadErrorMsg)})</span>`;
       }
 
       updateCategoryCounts();
       buildAlphabetBar();
       populateFileDropdown();
       buildSheetFilter();
-      renderSubsectionsBar();
     }
 
     function calculateTotalIssues() {
@@ -634,97 +610,6 @@
       applyFilters();
     }
 
-    function getSubsectionList() {
-      const selectedFile = document.getElementById("file-filter").value;
-      let baseList = activeCategoryFilter === "ALL"
-        ? allComics
-        : allComics.filter(item => getMacroCategory(item) === activeCategoryFilter);
-
-      if (selectedFile !== "ALL") {
-        baseList = baseList.filter(item => item.file_origine === selectedFile);
-      }
-
-      const countsMap = new Map();
-      baseList.forEach(item => {
-        const s = cleanTitle(item.scheda);
-        if (s) countsMap.set(s, (countsMap.get(s) || 0) + 1);
-      });
-
-      return [...countsMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "it", { numeric: true }));
-    }
-
-    function renderSubsectionsBar() {
-      const bar = document.getElementById("subsections-bar");
-      const countLabel = document.getElementById("subsections-count");
-      if (!bar) return;
-
-      const subs = getSubsectionList();
-      if (countLabel) {
-        countLabel.textContent = subs.length ? `${subs.length} sottosezioni` : "";
-      }
-
-      if (!subs.length) {
-        bar.innerHTML = `<span class="text-slate-500 px-1">Nessuna sottosezione disponibile per il filtro corrente.</span>`;
-        return;
-      }
-
-      const allBtnClass = activeSubsectionFilter === "all"
-        ? "px-2.5 py-1 rounded-lg font-bold bg-amber-500 text-slate-950 shrink-0 cursor-pointer"
-        : "px-2.5 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
-
-      let html = `
-        <button type="button" onclick="selectSubsection('all')" class="${allBtnClass}">
-          Tutte le sottosezioni
-        </button>
-      `;
-
-      subs.forEach(([name, cnt], idx) => {
-        const isActive = activeSubsectionFilter === name;
-        const cls = isActive
-          ? "px-2.5 py-1 rounded-lg font-bold bg-amber-500 text-slate-950 shrink-0 cursor-pointer"
-          : "px-2.5 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
-        html += `
-          <button type="button" data-sub-idx="${idx}" onclick="selectSubsectionByIndex(${idx})" class="${cls}">
-            ${escapeHtml(name)} <span class="opacity-75">(${cnt})</span>
-          </button>
-        `;
-      });
-
-      window.__currentSubsections = subs.map(([name]) => name);
-      bar.innerHTML = html;
-    }
-
-    function selectSubsectionByIndex(idx) {
-      const list = window.__currentSubsections || [];
-      const chosen = list[idx] || "all";
-      selectSubsection(chosen);
-    }
-
-    function selectSubsection(subName) {
-      activeSubsectionFilter = subName;
-      const sheetSelect = document.getElementById("sheet-filter");
-      if (sheetSelect) {
-        const exists = [...sheetSelect.options].some(o => o.value === subName);
-        sheetSelect.value = exists ? subName : "all";
-      }
-      renderSubsectionsBar();
-      applyFilters();
-    }
-
-    function onFileFilterChange() {
-      activeSubsectionFilter = "all";
-      buildSheetFilter();
-      renderSubsectionsBar();
-      applyFilters();
-    }
-
-    function onSheetFilterChange() {
-      const sheetSelect = document.getElementById("sheet-filter");
-      activeSubsectionFilter = sheetSelect ? sheetSelect.value : "all";
-      renderSubsectionsBar();
-      applyFilters();
-    }
-
     function showHomePage() {
       document.getElementById("home-view").style.display = "";
       document.getElementById("catalog-view").style.display = "none";
@@ -739,12 +624,10 @@
       document.getElementById("active-section-badge").textContent = CATEGORY_LABELS[activeCategoryFilter];
 
       document.getElementById("search-input").value = "";
-      activeSubsectionFilter = "all";
       setStatusFilter("ALL");
       setLetterFilter("ALL");
       populateFileDropdown();
       buildSheetFilter();
-      renderSubsectionsBar();
       applyFilters();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -777,19 +660,15 @@
       const sheets = [...new Set(baseList.map(item => cleanTitle(item.scheda)).filter(Boolean))].sort((a, b) =>
         a.localeCompare(b, "it", { numeric: true })
       );
-      select.innerHTML = `<option value="all">Tutte le schede / personaggi (${sheets.length})</option>` +
+      select.innerHTML = `<option value="all">Tutte le schede / sottosezioni (${sheets.length})</option>` +
         sheets.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join("");
-      select.value = activeSubsectionFilter !== "all" && sheets.includes(activeSubsectionFilter)
-        ? activeSubsectionFilter
-        : "all";
+      select.value = "all";
     }
 
     function applyFilters() {
       const q = document.getElementById("search-input").value.trim().toLowerCase();
       const selectedFile = document.getElementById("file-filter").value;
-      const sheet = activeSubsectionFilter !== "all"
-        ? activeSubsectionFilter
-        : document.getElementById("sheet-filter").value;
+      const sheet = document.getElementById("sheet-filter").value;
 
       const filtered = allComics.filter(item => {
         if (activeCategoryFilter !== "ALL" && getMacroCategory(item) !== activeCategoryFilter) return false;
@@ -821,12 +700,10 @@
 
     function resetFilters() {
       document.getElementById("search-input").value = "";
-      activeSubsectionFilter = "all";
       setStatusFilter("ALL");
       setLetterFilter("ALL");
       populateFileDropdown();
       buildSheetFilter();
-      renderSubsectionsBar();
       applyFilters();
     }
 
@@ -918,4 +795,25 @@
     }
 
     function copyTelegramLink() {
-      if (!currentModal
+      if (!currentModalLink) return;
+      navigator.clipboard.writeText(currentModalLink).then(() => {
+        const btnCopy = document.getElementById("copy-link-btn");
+        btnCopy.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copiato!`;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    renderPollStats();
+    loadCatalog();
+  </script>
+</body>
+</html>
