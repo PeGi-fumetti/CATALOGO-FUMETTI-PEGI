@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
+  <!-- PWA Meta tags per icona su Smartphone -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Catalogo PeGi">
@@ -293,32 +294,45 @@
   <!-- VISTA 2: CATALOGO ED ELENCO SERIE (ORDINATO A-Z) -->
   <section id="catalog-view" style="display: none;" class="flex-1 flex flex-col">
 
-    <!-- Barra Sezione Attiva -->
-    <div class="max-w-7xl mx-auto w-full px-4 pt-4 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="showHomePage()"
-                class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
-          <i class="fa-solid fa-arrow-left"></i> Sezioni
-        </button>
-        <span id="active-section-badge" class="px-3 py-1.5 bg-red-600/20 text-red-300 border border-red-500/30 rounded-xl text-xs font-bold">
-          Tutte le sezioni
-        </span>
+    <!-- Barra Sezione Attiva + Sottosezioni Rapide -->
+    <div class="max-w-7xl mx-auto w-full px-4 pt-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="showHomePage()"
+                  class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-arrow-left"></i> Sezioni
+          </button>
+          <span id="active-section-badge" class="px-3 py-1.5 bg-red-600/20 text-red-300 border border-red-500/30 rounded-xl text-xs font-bold">
+            Tutte le sezioni
+          </span>
+        </div>
+
+        <!-- Tasti Stato Rapidi (Tutti / Complete / In corso) -->
+        <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
+          <button type="button" id="status-btn-all" onclick="setStatusFilter('ALL')"
+                  class="px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors">
+            Tutte
+          </button>
+          <button type="button" id="status-btn-completa" onclick="setStatusFilter('completa')"
+                  class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+            Complete
+          </button>
+          <button type="button" id="status-btn-in-corso" onclick="setStatusFilter('in-corso')"
+                  class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+            In corso
+          </button>
+        </div>
       </div>
 
-      <!-- Tasti Stato Rapidi (Tutti / Complete / In corso) -->
-      <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
-        <button type="button" id="status-btn-all" onclick="setStatusFilter('ALL')"
-                class="px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors">
-          Tutte
-        </button>
-        <button type="button" id="status-btn-completa" onclick="setStatusFilter('completa')"
-                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
-          Complete
-        </button>
-        <button type="button" id="status-btn-in-corso" onclick="setStatusFilter('in-corso')"
-                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
-          In corso
-        </button>
+      <!-- Barra Sottosezioni (Schede / Personaggi / Collane) -->
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-2.5">
+        <div class="text-[11px] font-semibold text-slate-400 mb-1.5 px-1 flex items-center justify-between">
+          <span><i class="fa-solid fa-tags text-amber-400 mr-1"></i> Sottosezioni / Schede</span>
+          <span id="subsections-count" class="text-slate-500"></span>
+        </div>
+        <div id="subsections-bar" class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 text-xs">
+          <!-- Generato via JavaScript -->
+        </div>
       </div>
     </div>
 
@@ -338,5 +352,570 @@
       </div>
 
       <div>
-        <select id="file-filter" onchange="buildSheetFilter(); applyFilters();"
-                class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py
+        <select id="file-filter" onchange="onFileFilterChange()"
+                class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-red-500">
+          <option value="ALL">Tutti i file Excel</option>
+        </select>
+      </div>
+
+      <div>
+        <select id="sheet-filter" onchange="onSheetFilterChange()"
+                class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-red-500">
+          <option value="all">Tutte le schede / personaggi</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-slate-400 px-1">
+        <span>Serie trovate: <strong id="count-badge" class="px-2 py-0.5 bg-slate-800 text-amber-400 rounded-md">0</strong></span>
+        <button type="button" onclick="resetFilters()" class="text-red-400 hover:text-red-300 underline cursor-pointer">Reset</button>
+      </div>
+    </div>
+
+    <!-- Griglia Locandine -->
+    <main class="max-w-7xl mx-auto w-full px-4 pb-12 flex-1">
+      <div id="comics-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+    </main>
+  </section>
+
+  <!-- Modal Dettaglio Serie -->
+  <div id="modal-backdrop" style="display: none;" class="fixed inset-0 bg-black/80 z-50 backdrop-blur-sm items-center justify-center p-4" onclick="if(event.target === this) closeModal()">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex justify-between items-start gap-3 bg-slate-800/50">
+        <div>
+          <span id="modal-publisher" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 bg-red-950 text-red-400 border border-red-800/50 rounded-full">
+            Editore
+          </span>
+          <h2 id="modal-title" class="text-lg font-bold mt-1.5 text-white leading-snug">Titolo Serie</h2>
+          <p id="modal-raw" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2.5 bg-slate-800/50 p-3 rounded-xl border border-slate-800 text-xs">
+          <div><span class="text-slate-400 block">File Excel</span><strong id="modal-file" class="text-slate-100"></strong></div>
+          <div><span class="text-slate-400 block">Scheda</span><strong id="modal-sheet" class="text-slate-100"></strong></div>
+          <div><span class="text-slate-400 block">Stato</span><strong id="modal-status" class="text-emerald-400"></strong></div>
+          <div><span class="text-slate-400 block">Numero Albi</span><strong id="modal-issues" class="text-amber-400"></strong></div>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Clicca per aprire il post o per copiare il link Telegram del canale gestito da PeGi.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <i class="fa-brands fa-telegram text-base"></i> Apri su Telegram
+          </a>
+          <button type="button" id="copy-link-btn" onclick="copyTelegramLink()"
+                  class="w-full py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+            <i class="fa-solid fa-copy"></i> Copia Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allComics = [];
+    let activeCategoryFilter = "ALL";
+    let activeStatusFilter = "ALL";
+    let activeLetterFilter = "ALL";
+    let activeSubsectionFilter = "all";
+    let currentModalLink = "";
+    let loadErrorMsg = "";
+
+    const CATEGORY_LABELS = {
+      ALL: "Tutti i Fumetti",
+      ITALIANI: "Fumetti Italiani & Classici",
+      DC_MARVEL: "DC & Marvel",
+      GLAMOUR: "Glamour",
+      WALT_DISNEY: "Walt Disney",
+      TOPOLINO: "Topolino"
+    };
+
+    const POLL_STORAGE_KEY = "pegi_catalogo_poll_v1";
+
+    function cleanTitle(raw) {
+      if (!raw) return "";
+      return String(raw).replace(/\s+/g, " ").trim();
+    }
+
+    function getMacroCategory(item) {
+      const fn = (item.file_origine || "").toUpperCase();
+      const sh = (item.scheda || "").toUpperCase();
+      const gr = (item.gruppo || "").toUpperCase();
+      const combined = `${fn} ${sh} ${gr}`;
+
+      if (combined.includes("TOPOLINO")) return "TOPOLINO";
+      if (combined.includes("DISNEY")) return "WALT_DISNEY";
+      if (combined.includes("GLAMOUR") || combined.includes("EROTIC")) return "GLAMOUR";
+      if (combined.includes("MARVEL") || combined.includes("DC")) return "DC_MARVEL";
+      return "ITALIANI";
+    }
+
+    function getPollData() {
+      const defaults = {
+        sections: { ITALIANI: 0, DC_MARVEL: 0, GLAMOUR: 0, WALT_DISNEY: 0, TOPOLINO: 0 },
+        series: []
+      };
+      try {
+        const raw = localStorage.getItem(POLL_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          sections: Object.assign({}, defaults.sections, parsed.sections || {}),
+          series: Array.isArray(parsed.series) ? parsed.series : []
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function savePollVote() {
+      const sec = document.getElementById("poll-section").value;
+      const ser = cleanTitle(document.getElementById("poll-series").value);
+      const feedback = document.getElementById("poll-feedback");
+
+      const data = getPollData();
+      data.sections[sec] = (data.sections[sec] || 0) + 1;
+      if (ser) {
+        data.series.unshift(ser);
+        data.series = data.series.slice(0, 8);
+      }
+
+      localStorage.setItem(POLL_STORAGE_KEY, JSON.stringify(data));
+      document.getElementById("poll-series").value = "";
+      feedback.textContent = "Preferenza registrata!";
+      setTimeout(() => { feedback.textContent = ""; }, 3000);
+      renderPollStats();
+    }
+
+    function renderPollStats() {
+      const data = getPollData();
+      const barsEl = document.getElementById("poll-stats-bars");
+      const recentEl = document.getElementById("poll-recent-series");
+      if (!barsEl || !recentEl) return;
+
+      const keys = ["ITALIANI", "DC_MARVEL", "GLAMOUR", "WALT_DISNEY", "TOPOLINO"];
+      const totalVotes = keys.reduce((acc, k) => acc + (data.sections[k] || 0), 0);
+
+      barsEl.innerHTML = keys.map(k => {
+        const v = data.sections[k] || 0;
+        const pct = totalVotes > 0 ? Math.round((v / totalVotes) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-300 mb-0.5">
+              <span class="truncate pr-2">${escapeHtml(CATEGORY_LABELS[k])}</span>
+              <span class="font-semibold text-amber-300 shrink-0">${v} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-red-500 to-amber-400 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (!data.series.length) {
+        recentEl.innerHTML = `<span class="text-slate-500">Nessuna serie indicata ancora.</span>`;
+      } else {
+        recentEl.innerHTML = data.series.map(s =>
+          `<span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">${escapeHtml(s)}</span>`
+        ).join("");
+      }
+    }
+
+    async function loadCatalog() {
+      const statusBar = document.getElementById("status-bar");
+      try {
+        const res = await fetch("./catalogo.json?v=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        allComics = (Array.isArray(data) ? data : []).sort((a, b) => {
+          const tA = cleanTitle(a.titolo || a.titolo_completo).toLowerCase();
+          const tB = cleanTitle(b.titolo || b.titolo_completo).toLowerCase();
+          return tA.localeCompare(tB, "it", { numeric: true });
+        });
+
+        loadErrorMsg = "";
+        statusBar.textContent = `${allComics.length} serie caricate`;
+
+        calculateTotalIssues();
+      } catch (err) {
+        allComics = [];
+        loadErrorMsg = err.message || "Errore di lettura";
+        statusBar.innerHTML = `<span class="text-amber-400">catalogo.json non letto — avvia con http://localhost:8000</span>`;
+      }
+
+      updateCategoryCounts();
+      buildAlphabetBar();
+      populateFileDropdown();
+      buildSheetFilter();
+      renderSubsectionsBar();
+    }
+
+    function calculateTotalIssues() {
+      let total = 0;
+      allComics.forEach(item => {
+        const n = parseInt(item.albi, 10);
+        if (!isNaN(n)) total += n;
+      });
+      const el = document.getElementById("total-issues-counter");
+      if (el) el.textContent = total.toLocaleString("it-IT");
+    }
+
+    function updateCategoryCounts() {
+      const counts = { ITALIANI: 0, DC_MARVEL: 0, GLAMOUR: 0, WALT_DISNEY: 0, TOPOLINO: 0 };
+      allComics.forEach(item => {
+        const cat = getMacroCategory(item);
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+
+      document.getElementById("count-italiani").textContent = `${counts.ITALIANI} serie`;
+      document.getElementById("count-dc-marvel").textContent = `${counts.DC_MARVEL} serie`;
+      document.getElementById("count-glamour").textContent = `${counts.GLAMOUR} serie`;
+      document.getElementById("count-walt-disney").textContent = `${counts.WALT_DISNEY} serie`;
+      document.getElementById("count-topolino").textContent = `${counts.TOPOLINO} serie`;
+    }
+
+    function buildAlphabetBar() {
+      const container = document.getElementById("alphabet-bar");
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+      let html = `
+        <button type="button" onclick="setLetterFilter('ALL')" id="let-btn-ALL"
+                class="px-2.5 py-1 rounded-lg font-bold bg-red-600 text-white shrink-0 cursor-pointer">
+          Tutte (A-Z)
+        </button>
+      `;
+
+      alphabet.forEach(letChar => {
+        html += `
+          <button type="button" onclick="setLetterFilter('${letChar}')" id="let-btn-${letChar}"
+                  class="px-2 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer">
+            ${letChar}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setLetterFilter(letChar) {
+      activeLetterFilter = letChar;
+      document.querySelectorAll("#alphabet-bar button").forEach(b => {
+        b.className = "px-2 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
+      });
+      const activeBtn = document.getElementById(`let-btn-${letChar}`);
+      if (activeBtn) {
+        activeBtn.className = "px-2.5 py-1 rounded-lg font-bold bg-red-600 text-white shrink-0 cursor-pointer";
+      }
+      applyFilters();
+    }
+
+    function setStatusFilter(st) {
+      activeStatusFilter = st;
+      const bAll = document.getElementById("status-btn-all");
+      const bComp = document.getElementById("status-btn-completa");
+      const bCorso = document.getElementById("status-btn-in-corso");
+
+      bAll.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+      bComp.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+      bCorso.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+
+      if (st === "ALL") bAll.className = "px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors";
+      if (st === "completa") bComp.className = "px-3 py-1 rounded-lg font-semibold bg-emerald-600 text-white cursor-pointer transition-colors";
+      if (st === "in-corso") bCorso.className = "px-3 py-1 rounded-lg font-semibold bg-amber-600 text-white cursor-pointer transition-colors";
+
+      applyFilters();
+    }
+
+    function getSubsectionList() {
+      const selectedFile = document.getElementById("file-filter").value;
+      let baseList = activeCategoryFilter === "ALL"
+        ? allComics
+        : allComics.filter(item => getMacroCategory(item) === activeCategoryFilter);
+
+      if (selectedFile !== "ALL") {
+        baseList = baseList.filter(item => item.file_origine === selectedFile);
+      }
+
+      const countsMap = new Map();
+      baseList.forEach(item => {
+        const s = cleanTitle(item.scheda);
+        if (s) countsMap.set(s, (countsMap.get(s) || 0) + 1);
+      });
+
+      return [...countsMap.entries()].sort((a, b) => a[0].localeCompare(b[0], "it", { numeric: true }));
+    }
+
+    function renderSubsectionsBar() {
+      const bar = document.getElementById("subsections-bar");
+      const countLabel = document.getElementById("subsections-count");
+      if (!bar) return;
+
+      const subs = getSubsectionList();
+      if (countLabel) {
+        countLabel.textContent = subs.length ? `${subs.length} sottosezioni` : "";
+      }
+
+      if (!subs.length) {
+        bar.innerHTML = `<span class="text-slate-500 px-1">Nessuna sottosezione disponibile per il filtro corrente.</span>`;
+        return;
+      }
+
+      const allBtnClass = activeSubsectionFilter === "all"
+        ? "px-2.5 py-1 rounded-lg font-bold bg-amber-500 text-slate-950 shrink-0 cursor-pointer"
+        : "px-2.5 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
+
+      let html = `
+        <button type="button" onclick="selectSubsection('all')" class="${allBtnClass}">
+          Tutte le sottosezioni
+        </button>
+      `;
+
+      subs.forEach(([name, cnt], idx) => {
+        const isActive = activeSubsectionFilter === name;
+        const cls = isActive
+          ? "px-2.5 py-1 rounded-lg font-bold bg-amber-500 text-slate-950 shrink-0 cursor-pointer"
+          : "px-2.5 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
+        html += `
+          <button type="button" data-sub-idx="${idx}" onclick="selectSubsectionByIndex(${idx})" class="${cls}">
+            ${escapeHtml(name)} <span class="opacity-75">(${cnt})</span>
+          </button>
+        `;
+      });
+
+      window.__currentSubsections = subs.map(([name]) => name);
+      bar.innerHTML = html;
+    }
+
+    function selectSubsectionByIndex(idx) {
+      const list = window.__currentSubsections || [];
+      const chosen = list[idx] || "all";
+      selectSubsection(chosen);
+    }
+
+    function selectSubsection(subName) {
+      activeSubsectionFilter = subName;
+      const sheetSelect = document.getElementById("sheet-filter");
+      if (sheetSelect) {
+        const exists = [...sheetSelect.options].some(o => o.value === subName);
+        sheetSelect.value = exists ? subName : "all";
+      }
+      renderSubsectionsBar();
+      applyFilters();
+    }
+
+    function onFileFilterChange() {
+      activeSubsectionFilter = "all";
+      buildSheetFilter();
+      renderSubsectionsBar();
+      applyFilters();
+    }
+
+    function onSheetFilterChange() {
+      const sheetSelect = document.getElementById("sheet-filter");
+      activeSubsectionFilter = sheetSelect ? sheetSelect.value : "all";
+      renderSubsectionsBar();
+      applyFilters();
+    }
+
+    function showHomePage() {
+      document.getElementById("home-view").style.display = "";
+      document.getElementById("catalog-view").style.display = "none";
+      renderPollStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterByMacroCategory(cat) {
+      activeCategoryFilter = CATEGORY_LABELS[cat] ? cat : "ALL";
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("catalog-view").style.display = "flex";
+      document.getElementById("active-section-badge").textContent = CATEGORY_LABELS[activeCategoryFilter];
+
+      document.getElementById("search-input").value = "";
+      activeSubsectionFilter = "all";
+      setStatusFilter("ALL");
+      setLetterFilter("ALL");
+      populateFileDropdown();
+      buildSheetFilter();
+      renderSubsectionsBar();
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function populateFileDropdown() {
+      const select = document.getElementById("file-filter");
+      const baseList = activeCategoryFilter === "ALL"
+        ? allComics
+        : allComics.filter(item => getMacroCategory(item) === activeCategoryFilter);
+
+      const files = [...new Set(baseList.map(item => item.file_origine).filter(Boolean))].sort();
+
+      select.innerHTML = `<option value="ALL">Tutti i file Excel (${files.length})</option>` +
+        files.map(f => `<option value="${escapeAttr(f)}">${escapeHtml(f)}</option>`).join("");
+      select.value = "ALL";
+    }
+
+    function buildSheetFilter() {
+      const select = document.getElementById("sheet-filter");
+      const selectedFile = document.getElementById("file-filter").value;
+
+      let baseList = activeCategoryFilter === "ALL"
+        ? allComics
+        : allComics.filter(item => getMacroCategory(item) === activeCategoryFilter);
+
+      if (selectedFile !== "ALL") {
+        baseList = baseList.filter(item => item.file_origine === selectedFile);
+      }
+
+      const sheets = [...new Set(baseList.map(item => cleanTitle(item.scheda)).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "it", { numeric: true })
+      );
+      select.innerHTML = `<option value="all">Tutte le schede / personaggi (${sheets.length})</option>` +
+        sheets.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join("");
+      select.value = activeSubsectionFilter !== "all" && sheets.includes(activeSubsectionFilter)
+        ? activeSubsectionFilter
+        : "all";
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const selectedFile = document.getElementById("file-filter").value;
+      const sheet = activeSubsectionFilter !== "all"
+        ? activeSubsectionFilter
+        : document.getElementById("sheet-filter").value;
+
+      const filtered = allComics.filter(item => {
+        if (activeCategoryFilter !== "ALL" && getMacroCategory(item) !== activeCategoryFilter) return false;
+        if (activeStatusFilter !== "ALL" && item.stato !== activeStatusFilter) return false;
+        if (selectedFile !== "ALL" && item.file_origine !== selectedFile) return false;
+        if (sheet !== "all" && cleanTitle(item.scheda) !== sheet) return false;
+
+        const title = cleanTitle(item.titolo || item.titolo_completo);
+        if (activeLetterFilter !== "ALL") {
+          if (!title.toUpperCase().startsWith(activeLetterFilter)) return false;
+        }
+
+        if (q) {
+          const hay = [
+            title,
+            item.titolo_completo,
+            item.editore,
+            item.gruppo,
+            item.scheda,
+            item.file_origine
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      renderGrid(filtered);
+    }
+
+    function resetFilters() {
+      document.getElementById("search-input").value = "";
+      activeSubsectionFilter = "all";
+      setStatusFilter("ALL");
+      setLetterFilter("ALL");
+      populateFileDropdown();
+      buildSheetFilter();
+      renderSubsectionsBar();
+      applyFilters();
+    }
+
+    function renderGrid(items) {
+      const grid = document.getElementById("comics-grid");
+      document.getElementById("count-badge").textContent = items.length;
+
+      if (!items.length) {
+        const msg = loadErrorMsg
+          ? `Impossibile caricare <strong>catalogo.json</strong> (${escapeHtml(loadErrorMsg)}).`
+          : `Nessuna serie trovata con i filtri selezionati.`;
+        grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 text-slate-300 bg-slate-900/60 border border-slate-800 rounded-2xl">${msg}</div>`;
+        return;
+      }
+
+      const visible = items.slice(0, 300);
+      window.__lastFiltered = visible;
+
+      grid.innerHTML = visible.map((item, idx) => {
+        const title = cleanTitle(item.titolo || item.titolo_completo);
+        const publisher = cleanTitle(item.editore || item.scheda || "Catalogo");
+        const isInCorso = item.stato === "in-corso";
+        const statusBadge = isInCorso
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-950/90 text-amber-300 border border-amber-700/50">In corso</span>`
+          : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-700/50">Completa</span>`;
+
+        const issuesText = item.albi !== "" && item.albi !== null && item.albi !== undefined
+          ? `${escapeHtml(String(item.albi))} albi`
+          : "Albi N/D";
+
+        return `
+          <div onclick="openModal(${idx})"
+               class="bg-slate-800/80 border border-slate-700/70 rounded-xl overflow-hidden card-hover cursor-pointer flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[2/3] bg-gradient-to-br from-slate-800 via-slate-900 to-red-950/50 overflow-hidden border-b border-slate-700/60 flex flex-col justify-between p-3">
+                ${item.locandina ? `
+                  <img src="${escapeAttr(item.locandina)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover absolute inset-0">
+                ` : `
+                  <div class="flex items-center justify-between gap-1.5 z-10">
+                    <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400 truncate">${escapeHtml(publisher)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="my-auto text-center px-1 z-10">
+                    <i class="fa-solid fa-image text-slate-500/50 text-2xl mb-2 block"></i>
+                    <h3 class="font-bold text-sm text-white leading-snug line-clamp-4">${escapeHtml(title)}</h3>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px] text-slate-300 bg-black/50 px-2 py-1 rounded-lg z-10">
+                    <span class="truncate">${escapeHtml(item.scheda || "")}</span>
+                    <span class="font-semibold text-amber-300 ml-1 shrink-0">${issuesText}</span>
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <div class="p-2.5 flex items-center justify-between gap-2 bg-slate-900/50">
+              <span class="text-[11px] text-slate-400 truncate">${escapeHtml(item.file_origine || "")}</span>
+              <a href="${escapeAttr(item.link_telegram)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                 class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[11px] font-semibold flex items-center gap-1 shrink-0">
+                Telegram <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(idx) {
+      const item = (window.__lastFiltered || [])[idx];
+      if (!item) return;
+
+      currentModalLink = item.link_telegram || "";
+      document.getElementById("modal-title").textContent = cleanTitle(item.titolo || item.titolo_completo);
+      document.getElementById("modal-raw").textContent = cleanTitle(item.titolo_completo || "");
+      document.getElementById("modal-publisher").textContent = cleanTitle(item.editore || "Editore non indicato");
+      document.getElementById("modal-file").textContent = item.file_origine || "-";
+      document.getElementById("modal-sheet").textContent = item.scheda || "-";
+      document.getElementById("modal-status").textContent = item.stato_testo || (item.stato === "in-corso" ? "In corso" : "Completa");
+      document.getElementById("modal-issues").textContent = item.albi !== "" ? item.albi : "N/D";
+      document.getElementById("modal-link").href = currentModalLink;
+
+      const btnCopy = document.getElementById("copy-link-btn");
+      btnCopy.innerHTML = `<i class="fa-solid fa-copy"></i> Copia Link`;
+
+      document.getElementById("modal-backdrop").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").style.display = "none";
+    }
+
+    function copyTelegramLink() {
+      if (!currentModal
