@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f172a">
+  <!-- PWA Meta tags per icona su Smartphone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Catalogo PeGi">
   <title>Catalogo Fumetti - PeGi</title>
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
   <style>
     body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
     .card-hover { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
@@ -18,6 +24,9 @@
         radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.20), transparent 50%),
         linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.96));
     }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -47,12 +56,12 @@
     </div>
   </header>
 
-  <!-- VISTA 1: HOME PAGE CON DESCRIZIONE AMPIA, COPERTINE DI SFONDO E 5 MACRO CATEGORIE -->
+  <!-- VISTA 1: HOME PAGE -->
   <section id="home-view" class="max-w-7xl mx-auto w-full px-4 py-8 flex-1 flex flex-col justify-center">
 
-    <!-- Box Introduttivo Ampio con Sfondo Copertine Iconiche -->
+    <!-- Box Introduttivo -->
     <div class="relative max-w-6xl mx-auto w-full mb-9 rounded-2xl border border-slate-700/80 overflow-hidden shadow-2xl hero-comic-bg">
-      <!-- Griglia Decorativa Sullo Sfondo in Stile Copertine Storiche -->
+      <!-- Decorazione Sfondo Copertine -->
       <div aria-hidden="true" class="pointer-events-none absolute inset-0 grid grid-cols-3 sm:grid-cols-6 gap-3 p-3 opacity-20 select-none">
         <div class="rounded-xl border border-amber-400/40 bg-gradient-to-b from-amber-500/30 to-slate-950 p-2.5 flex flex-col justify-between -rotate-2">
           <span class="text-[9px] font-black tracking-widest text-amber-300 uppercase">FRONTIERA</span>
@@ -72,7 +81,7 @@
         </div>
         <div class="rounded-xl border border-emerald-400/40 bg-gradient-to-b from-emerald-600/30 to-slate-950 p-2.5 flex flex-col justify-between -rotate-2">
           <span class="text-[9px] font-black tracking-widest text-emerald-300 uppercase">GRANDI SAGHE</span>
-          <span class="text-xs font-black text-white leading-tight">BONNELLI &amp; COSMO</span>
+          <span class="text-xs font-black text-white leading-tight">BONELLI &amp; COSMO</span>
         </div>
         <div class="rounded-xl border border-rose-400/40 bg-gradient-to-b from-rose-600/30 to-slate-950 p-2.5 flex flex-col justify-between rotate-2">
           <span class="text-[9px] font-black tracking-widest text-rose-300 uppercase">EDIZIONI SPECIALI</span>
@@ -80,7 +89,7 @@
         </div>
       </div>
 
-      <!-- Contenuto Testuale in Primo Piano -->
+      <!-- Testo in Primo Piano -->
       <div class="relative z-10 p-6 sm:p-8 bg-slate-950/65 backdrop-blur-[2px]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-red-600/25 text-red-300 border border-red-500/40">
@@ -96,25 +105,21 @@
         </h2>
 
         <p class="text-slate-200 text-sm sm:text-base mt-3.5 leading-relaxed">
-          Il fumetto è un linguaggio unico che unisce narrativa, illustrazione e memoria culturale: dalle prime edizioni da edicola alle grandi saghe d'avventura, dal western classico alla fantascienza, fino alle epopee supereroistiche, alle linee glamour e all'universo senza tempo di Walt Disney e Topolino. Questo catalogo nasce per offrire una mappa chiara, ordinata e sempre consultabile di migliaia di serie e raccolte.
-        </p>
-
-        <p class="text-slate-300 text-sm mt-3 leading-relaxed">
-          Ogni scheda raccoglie i dati principali della collana — come editore, stato della serie, numero di albi e sezione di appartenenza — permettendoti di individuare in pochi secondi ciò che cerchi e di raggiungere direttamente il post corrispondente.
+          Il fumetto è un linguaggio unico che unisce narrativa, illustrazione e memoria culturale: dalle prime edizioni da edicola alle grandi saghe d'avventura, dal western classico alla fantascienza, fino alle epopee supereroistiche, alle linee glamour e all'universo senza tempo di Walt Disney e Topolino.
         </p>
 
         <div class="mt-4 pt-4 border-t border-slate-700/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-300">
           <div class="flex items-center gap-2 bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
             <i class="fa-solid fa-layer-group text-amber-400"></i>
-            <span><strong>5 sezioni tematiche</strong> per navigare senza confusione</span>
+            <span><strong>5 sezioni tematiche</strong> navigate in ordine A-Z</span>
           </div>
           <div class="flex items-center gap-2 bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
-            <i class="fa-solid fa-magnifying-glass text-red-400"></i>
-            <span>Ricerca rapida per <strong>titolo, editore o scheda</strong></span>
+            <i class="fa-solid fa-filter text-emerald-400"></i>
+            <span>Filtri per <strong>Serie Complete</strong> o <strong>In Corso</strong></span>
           </div>
           <div class="flex items-center gap-2 bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
-            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
-            <span>Tutti i canali collegati appartengono a <strong>PeGi</strong></span>
+            <i class="fa-solid fa-book text-sky-400"></i>
+            <span>Oltre <strong id="total-issues-counter" class="text-amber-300">0</strong> albi archiviati da <strong>PeGi</strong></span>
           </div>
         </div>
       </div>
@@ -123,7 +128,6 @@
     <!-- Griglia 5 Categorie -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
 
-      <!-- 1. Fumetti Italiani & Classici -->
       <button type="button" onclick="filterByMacroCategory('ITALIANI')"
               class="text-left bg-gradient-to-br from-slate-800 via-slate-800 to-red-950/40 border border-slate-700 rounded-2xl p-6 card-hover cursor-pointer flex flex-col justify-between space-y-5 group">
         <div class="w-full flex justify-between items-start">
@@ -142,7 +146,6 @@
         </div>
       </button>
 
-      <!-- 2. DC & Marvel -->
       <button type="button" onclick="filterByMacroCategory('DC_MARVEL')"
               class="text-left bg-gradient-to-br from-slate-800 via-slate-800 to-blue-950/40 border border-slate-700 rounded-2xl p-6 card-hover cursor-pointer flex flex-col justify-between space-y-5 group">
         <div class="w-full flex justify-between items-start">
@@ -161,7 +164,6 @@
         </div>
       </button>
 
-      <!-- 3. Glamour -->
       <button type="button" onclick="filterByMacroCategory('GLAMOUR')"
               class="text-left bg-gradient-to-br from-slate-800 via-slate-800 to-rose-950/40 border border-slate-700 rounded-2xl p-6 card-hover cursor-pointer flex flex-col justify-between space-y-5 group">
         <div class="w-full flex justify-between items-start">
@@ -180,7 +182,6 @@
         </div>
       </button>
 
-      <!-- 4. Walt Disney -->
       <button type="button" onclick="filterByMacroCategory('WALT_DISNEY')"
               class="text-left bg-gradient-to-br from-slate-800 via-slate-800 to-cyan-950/40 border border-slate-700 rounded-2xl p-6 card-hover cursor-pointer flex flex-col justify-between space-y-5 group">
         <div class="w-full flex justify-between items-start">
@@ -199,7 +200,6 @@
         </div>
       </button>
 
-      <!-- 5. Topolino -->
       <button type="button" onclick="filterByMacroCategory('TOPOLINO')"
               class="text-left bg-gradient-to-br from-slate-800 via-slate-800 to-amber-950/40 border border-slate-700 rounded-2xl p-6 card-hover cursor-pointer flex flex-col justify-between space-y-5 group">
         <div class="w-full flex justify-between items-start">
@@ -229,8 +229,9 @@
     </div>
   </section>
 
-  <!-- VISTA 2: GRIGLIA ED ELENCO SERIE -->
+  <!-- VISTA 2: CATALOGO ED ELENCO SERIE (ORDINATO A-Z) -->
   <section id="catalog-view" style="display: none;" class="flex-1 flex flex-col">
+    
     <!-- Barra Sezione Attiva -->
     <div class="max-w-7xl mx-auto w-full px-4 pt-4 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
@@ -242,10 +243,33 @@
           Tutte le sezioni
         </span>
       </div>
+
+      <!-- Tasti Stato Rapidi (Tutti / Complete / In corso) -->
+      <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800 text-xs">
+        <button type="button" id="status-btn-all" onclick="setStatusFilter('ALL')"
+                class="px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors">
+          Tutte
+        </button>
+        <button type="button" id="status-btn-completa" onclick="setStatusFilter('completa')"
+                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+          🟢 Complete
+        </button>
+        <button type="button" id="status-btn-in-corso" onclick="setStatusFilter('in-corso')"
+                class="px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors">
+          🟡 In corso
+        </button>
+      </div>
+    </div>
+
+    <!-- INDICE ALFABETICO RAPIDO (A-Z Jump Bar) -->
+    <div class="max-w-7xl mx-auto w-full px-4 pt-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-2 text-xs" id="alphabet-bar">
+        <!-- Generato via JavaScript -->
+      </div>
     </div>
 
     <!-- Barra Filtri e Ricerca -->
-    <div class="max-w-7xl mx-auto w-full px-4 py-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="max-w-7xl mx-auto w-full px-4 py-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="relative">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
         <input type="text" id="search-input" oninput="applyFilters()" placeholder="Cerca serie, editore, personaggio..."
@@ -303,13 +327,19 @@
         </div>
 
         <p class="text-xs text-slate-400 leading-relaxed">
-          Clicca qui sotto per aprire il post dedicato nel canale Telegram privato gestito da PeGi.
+          Clicca per aprire il post o per copiare il link Telegram del canale gestito da PeGi.
         </p>
 
-        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
-           class="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
-          <i class="fa-brands fa-telegram text-lg"></i> Apri su Telegram
-        </a>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+            <i class="fa-brands fa-telegram text-base"></i> Apri su Telegram
+          </a>
+          <button type="button" id="copy-link-btn" onclick="copyTelegramLink()"
+                  class="w-full py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+            <i class="fa-solid fa-copy"></i> Copia Link
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -317,6 +347,9 @@
   <script>
     let allComics = [];
     let activeCategoryFilter = "ALL";
+    let activeStatusFilter = "ALL";
+    let activeLetterFilter = "ALL";
+    let currentModalLink = "";
     let loadErrorMsg = "";
 
     const CATEGORY_LABELS = {
@@ -352,28 +385,41 @@
         const res = await fetch("./catalogo.json?v=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        allComics = Array.isArray(data) ? data : [];
+        
+        // Ordina sempre l'intero catalogo da A a Z
+        allComics = (Array.isArray(data) ? data : []).sort((a, b) => {
+          const tA = cleanTitle(a.titolo || a.titolo_completo).toLowerCase();
+          const tB = cleanTitle(b.titolo || b.titolo_completo).toLowerCase();
+          return tA.localeCompare(tB, 'it', { numeric: true });
+        });
+
         loadErrorMsg = "";
         statusBar.textContent = `${allComics.length} serie caricate`;
+        
+        calculateTotalIssues();
       } catch (err) {
         allComics = [];
         loadErrorMsg = err.message || "Errore di lettura";
-        statusBar.innerHTML = `<span class="text-amber-400">catalogo.json non letto (${escapeHtml(loadErrorMsg)}) — avvia con http://localhost:8000</span>`;
+        statusBar.innerHTML = `<span class="text-amber-400">catalogo.json non letto — avvia con http://localhost:8000</span>`;
       }
 
       updateCategoryCounts();
+      buildAlphabetBar();
       populateFileDropdown();
     }
 
-    function updateCategoryCounts() {
-      const counts = {
-        ITALIANI: 0,
-        DC_MARVEL: 0,
-        GLAMOUR: 0,
-        WALT_DISNEY: 0,
-        TOPOLINO: 0
-      };
+    function calculateTotalIssues() {
+      let total = 0;
+      allComics.forEach(item => {
+        const n = parseInt(item.albi, 10);
+        if (!isNaN(n)) total += n;
+      });
+      const el = document.getElementById("total-issues-counter");
+      if (el) el.textContent = total.toLocaleString("it-IT");
+    }
 
+    function updateCategoryCounts() {
+      const counts = { ITALIANI: 0, DC_MARVEL: 0, GLAMOUR: 0, WALT_DISNEY: 0, TOPOLINO: 0 };
       allComics.forEach(item => {
         const cat = getMacroCategory(item);
         counts[cat] = (counts[cat] || 0) + 1;
@@ -384,6 +430,58 @@
       document.getElementById("count-glamour").textContent = `${counts.GLAMOUR} serie`;
       document.getElementById("count-walt-disney").textContent = `${counts.WALT_DISNEY} serie`;
       document.getElementById("count-topolino").textContent = `${counts.TOPOLINO} serie`;
+    }
+
+    function buildAlphabetBar() {
+      const container = document.getElementById("alphabet-bar");
+      const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      
+      let html = `
+        <button type="button" onclick="setLetterFilter('ALL')" id="let-btn-ALL"
+                class="px-2.5 py-1 rounded-lg font-bold bg-red-600 text-white shrink-0 cursor-pointer">
+          Tutte (A-Z)
+        </button>
+      `;
+
+      alphabet.forEach(let => {
+        html += `
+          <button type="button" onclick="setLetterFilter('${let}')" id="let-btn-${let}"
+                  class="px-2 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer">
+            ${let}
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setLetterFilter(let) {
+      activeLetterFilter = let;
+      document.querySelectorAll("#alphabet-bar button").forEach(b => {
+        b.className = "px-2 py-1 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 shrink-0 cursor-pointer";
+      });
+      const activeBtn = document.getElementById(`let-btn-${let}`);
+      if (activeBtn) {
+        activeBtn.className = "px-2.5 py-1 rounded-lg font-bold bg-red-600 text-white shrink-0 cursor-pointer";
+      }
+      applyFilters();
+    }
+
+    function setStatusFilter(st) {
+      activeStatusFilter = st;
+      const bAll = document.getElementById("status-btn-all");
+      const bComp = document.getElementById("status-btn-completa");
+      const bCorso = document.getElementById("status-btn-in-corso");
+
+      bAll.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+      bComp.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+      bCorso.className = "px-3 py-1 rounded-lg font-semibold text-slate-400 hover:text-white cursor-pointer transition-colors";
+
+      if (st === "ALL") bAll.className = "px-3 py-1 rounded-lg font-semibold bg-red-600 text-white cursor-pointer transition-colors";
+      if (st === "completa") bComp.className = "px-3 py-1 rounded-lg font-semibold bg-emerald-600 text-white cursor-pointer transition-colors";
+      if (st === "in-corso") bCorso.className = "px-3 py-1 rounded-lg font-semibold bg-amber-600 text-white cursor-pointer transition-colors";
+
+      applyFilters();
     }
 
     function showHomePage() {
@@ -399,6 +497,8 @@
       document.getElementById("active-section-badge").textContent = CATEGORY_LABELS[activeCategoryFilter];
 
       document.getElementById("search-input").value = "";
+      setStatusFilter('ALL');
+      setLetterFilter('ALL');
       populateFileDropdown();
       buildSheetFilter();
       applyFilters();
@@ -443,12 +543,18 @@
 
       const filtered = allComics.filter(item => {
         if (activeCategoryFilter !== "ALL" && getMacroCategory(item) !== activeCategoryFilter) return false;
+        if (activeStatusFilter !== "ALL" && item.stato !== activeStatusFilter) return false;
         if (selectedFile !== "ALL" && item.file_origine !== selectedFile) return false;
         if (sheet !== "all" && item.scheda !== sheet) return false;
 
+        const title = cleanTitle(item.titolo || item.titolo_completo);
+        if (activeLetterFilter !== "ALL") {
+          if (!title.toUpperCase().startsWith(activeLetterFilter)) return false;
+        }
+
         if (q) {
           const hay = [
-            item.titolo,
+            title,
             item.titolo_completo,
             item.editore,
             item.gruppo,
@@ -465,6 +571,8 @@
 
     function resetFilters() {
       document.getElementById("search-input").value = "";
+      setStatusFilter('ALL');
+      setLetterFilter('ALL');
       populateFileDropdown();
       buildSheetFilter();
       applyFilters();
@@ -476,8 +584,8 @@
 
       if (!items.length) {
         const msg = loadErrorMsg
-          ? `Impossibile caricare <strong>catalogo.json</strong> (${escapeHtml(loadErrorMsg)}). Assicurati che <code>catalogo.json</code> e <code>index.html</code> siano nella stessa cartella e apri la pagina tramite <code>http://localhost:8000</code>.`
-          : `Nessuna serie trovata in questa sezione.`;
+          ? `Impossibile caricare <strong>catalogo.json</strong> (${escapeHtml(loadErrorMsg)}).`
+          : `Nessuna serie trovata con i filtri selezionati.`;
         grid.innerHTML = `<div class="col-span-full text-center py-12 px-4 text-slate-300 bg-slate-900/60 border border-slate-800 rounded-2xl">${msg}</div>`;
         return;
       }
@@ -490,8 +598,8 @@
         const publisher = cleanTitle(item.editore || item.scheda || "Catalogo");
         const isInCorso = item.stato === "in-corso";
         const statusBadge = isInCorso
-          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-700/50">In corso</span>`
-          : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-900/85 text-slate-300 border border-slate-700/60">Completa</span>`;
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-950/90 text-amber-300 border border-amber-700/50">In corso</span>`
+          : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-700/50">Completa</span>`;
 
         const issuesText = item.albi !== "" && item.albi !== null && item.albi !== undefined
           ? `${escapeHtml(String(item.albi))} albi`
@@ -537,6 +645,7 @@
       const item = (window.__lastFiltered || [])[idx];
       if (!item) return;
 
+      currentModalLink = item.link_telegram || "";
       document.getElementById("modal-title").textContent = cleanTitle(item.titolo || item.titolo_completo);
       document.getElementById("modal-raw").textContent = cleanTitle(item.titolo_completo || "");
       document.getElementById("modal-publisher").textContent = cleanTitle(item.editore || "Editore non indicato");
@@ -544,13 +653,24 @@
       document.getElementById("modal-sheet").textContent = item.scheda || "-";
       document.getElementById("modal-status").textContent = item.stato_testo || (item.stato === "in-corso" ? "In corso" : "Completa");
       document.getElementById("modal-issues").textContent = item.albi !== "" ? item.albi : "N/D";
-      document.getElementById("modal-link").href = item.link_telegram;
+      document.getElementById("modal-link").href = currentModalLink;
+
+      const btnCopy = document.getElementById("copy-link-btn");
+      btnCopy.innerHTML = `<i class="fa-solid fa-copy"></i> Copia Link`;
 
       document.getElementById("modal-backdrop").style.display = "flex";
     }
 
     function closeModal() {
       document.getElementById("modal-backdrop").style.display = "none";
+    }
+
+    function copyTelegramLink() {
+      if (!currentModalLink) return;
+      navigator.clipboard.writeText(currentModalLink).then(() => {
+        const btnCopy = document.getElementById("copy-link-btn");
+        btnCopy.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copiato!`;
+      });
     }
 
     function escapeHtml(str) {
