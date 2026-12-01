@@ -171,6 +171,9 @@
             <i class="fa-solid fa-file-import mr-1.5"></i>Carica JSON
             <input type="file" id="json-file-input" accept=".json" onchange="handleJsonUpload(event)" class="hidden" />
           </label>
+          <button type="button" onclick="downloadDiagnosticLog()" title="Scarica file di diagnostica (.log)" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-bold text-emerald-300 transition">
+            <i class="fa-solid fa-file-lines mr-1.5"></i>Log
+          </button>
           <button type="button" onclick="lockApp()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 transition">
             <i class="fa-solid fa-lock mr-1.5"></i>Blocca
           </button>
@@ -744,6 +747,90 @@
     const STORAGE_KEY_RECENT = "pegi_recent_views_v1";
     const STORAGE_KEY_REQUESTS = "pegi_user_requests_v1";
 
+    
+    // === SISTEMA DI DIAGNOSTICA E ESPORTAZIONE LOG ===
+    const DIAGNOSTIC_LOGS = [];
+    const LOCANDINA_MISSING_LOG = new Set();
+
+    function pushDiagnosticLog(level, source, message, extra = null) {
+      const entry = {
+        time: new Date().toISOString(),
+        level: String(level || "INFO").toUpperCase(),
+        source: String(source || "APP"),
+        message: String(message || ""),
+        extra: extra ?? null
+      };
+      DIAGNOSTIC_LOGS.push(entry);
+      if (DIAGNOSTIC_LOGS.length > 2000) {
+        DIAGNOSTIC_LOGS.shift();
+      }
+      if (entry.level === "ERROR") {
+        console.error(`[PeGi Diag][${entry.source}]`, entry.message, entry.extra || "");
+      } else if (entry.level === "WARN") {
+        console.warn(`[PeGi Diag][${entry.source}]`, entry.message, entry.extra || "");
+      }
+    }
+
+    function downloadDiagnosticLog() {
+      const headerLines = [
+        "==========================================================",
+        "CATALOGO FUMETTI PEGI - REPORT DIAGNOSTICO SCRIPT & LOCANDINE",
+        `Generato il: ${new Date().toLocaleString("it-IT")}`,
+        `URL: ${window.location.href}`,
+        `Protocollo: ${window.location.protocol}`,
+        `User-Agent: ${navigator.userAgent}`,
+        `Voci catalogo caricate: ${catalogData.length}`,
+        `Voci totali log: ${DIAGNOSTIC_LOGS.length}`,
+        `Locandine non trovate (uniche): ${LOCANDINA_MISSING_LOG.size}`,
+        "==========================================================",
+        ""
+      ];
+
+      const bodyLines = DIAGNOSTIC_LOGS.map((l) => {
+        const extraStr = l.extra ? ` | Dati: ${typeof l.extra === "string" ? l.extra : JSON.stringify(l.extra)}` : "";
+        return `[${l.time}] [${l.level}] [${l.source}] ${l.message}${extraStr}`;
+      });
+
+      const content = headerLines.concat(bodyLines).join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      a.href = url;
+      a.download = `pegi-diagnostica-${stamp}.log`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("File di diagnostica .log scaricato!");
+    }
+
+    window.addEventListener("error", (event) => {
+      const target = event?.target;
+      if (target && target.tagName === "IMG") {
+        const src = target.getAttribute("src") || "";
+        if (src.includes("locandina") && !LOCANDINA_MISSING_LOG.has(src)) {
+          LOCANDINA_MISSING_LOG.add(src);
+          pushDiagnosticLog("WARN", "LOCANDINA", `Immagine non trovata: ${src}`, {
+            alt: target.alt || ""
+          });
+        }
+        return;
+      }
+      pushDiagnosticLog("ERROR", "WINDOW_ERROR", event.message || "Errore JavaScript non gestito", {
+        filename: event.filename || "",
+        lineno: event.lineno || 0,
+        colno: event.colno || 0
+      });
+    }, true);
+
+    window.addEventListener("unhandledrejection", (event) => {
+      const reason = event?.reason;
+      pushDiagnosticLog("ERROR", "PROMISE_REJECTION", reason?.message || String(reason || "Promise rifiutata"), {
+        stack: reason?.stack || ""
+      });
+    });
+
     const FALLBACK_CATALOG = [
       {
         titolo: "Tex Gigante",
@@ -1117,12 +1204,119 @@
       imgEl.src = buildFallbackQrSvgDataUrl("https://t.me/DREAM_TEAM_PEGI");
     }
 
-    function resolveCoverUrl(item) {
-      const cat = classifyCategory(item);
-      const raw = item.locandina || item.cover || item.immagine || "";
-      if (raw && typeof raw === "string" && raw.trim()) {
-        return raw.trim();
+    const LOCANDINA_DIR_NAME = "locandina";
+    const LOCANDINA_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+
+    function slugifyCoverTitle(text) {
+      const cleaned = String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      return cleaned || "senza-titolo";
+    }
+
+    function underscoreCoverTitle(text) {
+      const cleaned = String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      return cleaned || "senza_titolo";
+    }
+
+    function buildLocandinaCandidates(item, idx = null) {
+      const candidates = [];
+      const addCand = (p) => {
+        const clean = String(p || "").trim();
+        if (clean && !candidates.includes(clean)) {
+          candidates.push(clean);
+        }
+      };
+
+      const rawCover = item.locandina || item.cover || item.immagine || "";
+      if (rawCover && typeof rawCover === "string" && rawCover.trim()) {
+        const trimmed = rawCover.trim();
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:")) {
+          addCand(trimmed);
+        } else if (trimmed.includes("/")) {
+          addCand(trimmed);
+          const baseOnly = trimmed.split("/").pop();
+          if (baseOnly) {
+            addCand(`${LOCANDINA_DIR_NAME}/${baseOnly}`);
+          }
+        } else {
+          addCand(`${LOCANDINA_DIR_NAME}/${trimmed}`);
+        }
       }
+
+      const rawId = item.id !== undefined && item.id !== null && String(item.id).trim() !== ""
+        ? String(item.id).trim()
+        : (typeof idx === "number" && idx >= 0 ? String(idx + 1) : "");
+      const rawTitle = item.titolo !== undefined && item.titolo !== null ? String(item.titolo).trim() : "";
+      const slugDash = slugifyCoverTitle(rawTitle);
+      const slugUnder = underscoreCoverTitle(rawTitle);
+
+      const bases = [];
+      if (rawId && slugDash) bases.push(`${rawId}_${slugDash}`);
+      if (rawId && slugUnder && slugUnder !== slugDash) bases.push(`${rawId}_${slugUnder}`);
+      if (rawId) bases.push(`${rawId}`);
+      if (slugDash) bases.push(`${slugDash}`);
+      if (slugUnder && slugUnder !== slugDash) bases.push(`${slugUnder}`);
+      if (rawTitle) bases.push(`${rawTitle}`);
+
+      bases.forEach((b) => {
+        if (/\.(jpg|jpeg|png|webp)$/i.test(b)) {
+          addCand(`${LOCANDINA_DIR_NAME}/${b}`);
+        } else {
+          LOCANDINA_EXTS.forEach((ext) => {
+            addCand(`${LOCANDINA_DIR_NAME}/${b}${ext}`);
+          });
+        }
+      });
+
+      return candidates;
+    }
+
+    function applyCoverImageFallback(imgEl, item, fallbackUrl) {
+      if (!imgEl) return;
+      const queueRaw = imgEl.dataset.coverQueue || "";
+      let queue = [];
+      try {
+        queue = JSON.parse(queueRaw.startsWith("%5B") || queueRaw.startsWith("%22") ? decodeURIComponent(queueRaw) : queueRaw);
+      } catch (e) {
+        queue = [];
+      }
+      let nextIdx = parseInt(imgEl.dataset.coverIdx || "0", 10) + 1;
+      imgEl.dataset.coverIdx = String(nextIdx);
+
+      if (nextIdx < queue.length) {
+        imgEl.src = queue[nextIdx];
+        return;
+      }
+
+      const triedQueue = Array.isArray(queue) ? queue : [];
+      if (triedQueue.length > 0) {
+        const firstTried = triedQueue[0];
+        if (!LOCANDINA_MISSING_LOG.has(firstTried)) {
+          LOCANDINA_MISSING_LOG.add(firstTried);
+          pushDiagnosticLog("WARN", "LOCANDINA", `Nessun match trovato per '${item?.titolo || ""}' (provati ${triedQueue.length} percorsi)`, {
+            primoTentativo: firstTried
+          });
+        }
+      }
+      imgEl.onerror = null;
+      imgEl.src = fallbackUrl;
+    }
+
+    function resolveCoverUrl(item, idx = null) {
+      const candidates = buildLocandinaCandidates(item, idx);
+      if (candidates.length > 0) {
+        return candidates[0];
+      }
+      const cat = classifyCategory(item);
       return getFallbackCover(cat, item.titolo);
     }
 
@@ -1151,11 +1345,13 @@
       document.getElementById("count-glamour").textContent = `${counts.glamour.toLocaleString("it-IT")} serie`;
 
       const firstCoverByCat = {};
-      catalogData.forEach((item) => {
+      catalogData.forEach((item, idx) => {
         const c = classifyCategory(item);
-        const rawCover = item.locandina || item.cover || item.immagine || "";
-        if (!firstCoverByCat[c] && typeof rawCover === "string" && rawCover.trim()) {
-          firstCoverByCat[c] = rawCover.trim();
+        if (!firstCoverByCat[c]) {
+          const candidates = buildLocandinaCandidates(item, idx);
+          if (candidates.length > 0) {
+            firstCoverByCat[c] = candidates[0];
+          }
         }
       });
 
@@ -1645,7 +1841,7 @@
 
       grid.innerHTML = entries.map(({ item, idx }) => {
         const cleanTitle = formatExcelTitle(item.titolo);
-        const cover = resolveCoverUrl(item);
+        const cover = resolveCoverUrl(item, idx);
         const fallback = getFallbackCover(classifyCategory(item), cleanTitle);
         const isOngoing = item.stato === "in-corso";
         const statusBadge = isOngoing
@@ -1678,7 +1874,9 @@
                   src="${cover}"
                   alt="${cleanTitle.replace(/"/g, "&quot;")}"
                   loading="lazy"
-                  onerror="this.onerror=null;this.src='${fallback}';"
+                  data-cover-idx="0"
+                  data-cover-queue="${encodeURIComponent(JSON.stringify(buildLocandinaCandidates(item, idx)))}"
+                  onerror="applyCoverImageFallback(this, null, '${fallback}');"
                   class="w-full h-full object-cover hover:scale-105 transition duration-300"
                 />
                 <button
@@ -1764,11 +1962,13 @@
       document.getElementById("modal-title").textContent = cleanTitle;
       const imgEl = document.getElementById("modal-cover");
       const fallback = getFallbackCover(classifyCategory(item), cleanTitle);
+      const modalCandidates = buildLocandinaCandidates(item, idx);
+      imgEl.dataset.coverIdx = "0";
+      imgEl.dataset.coverQueue = JSON.stringify(modalCandidates);
       imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = fallback;
+        applyCoverImageFallback(this, item, fallback);
       };
-      imgEl.src = resolveCoverUrl(item);
+      imgEl.src = modalCandidates.length > 0 ? modalCandidates[0] : fallback;
 
       const isOngoing = item.stato === "in-corso";
       document.getElementById("modal-badges").innerHTML = `
@@ -1895,17 +2095,27 @@
     }
 
     async function loadInitialCatalog() {
+      pushDiagnosticLog("INFO", "CATALOGO", "Avvio caricamento catalogo.json...");
       try {
         const res = await fetch("catalogo.json", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
             catalogData = data;
+            pushDiagnosticLog("INFO", "CATALOGO", `Caricate ${data.length} serie da catalogo.json`);
             updateStatsAndCounts();
             return;
+          } else {
+            pushDiagnosticLog("WARN", "CATALOGO", "catalogo.json vuoto o non è un array; uso FALLBACK_CATALOG");
           }
+        } else {
+          pushDiagnosticLog("WARN", "CATALOGO", `Risposta HTTP ${res.status} per catalogo.json; uso FALLBACK_CATALOG`);
         }
-      } catch (err) {}
+      } catch (err) {
+        pushDiagnosticLog("ERROR", "CATALOGO", `Errore fetch catalogo.json: ${err?.message || err}`, {
+          protocol: window.location.protocol
+        });
+      }
 
       catalogData = FALLBACK_CATALOG;
       updateStatsAndCounts();
