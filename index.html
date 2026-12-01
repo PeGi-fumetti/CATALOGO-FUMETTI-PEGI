@@ -223,12 +223,6 @@
                 <button type="button" onclick="openDirectCatalog('tutti')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
                   <i class="fa-solid fa-layer-group mr-1.5"></i>Vedi Tutto il Catalogo
                 </button>
-                <button type="button" onclick="openDirectCatalog('glamour')" class="px-4 py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-fuchsia-400/40 text-fuchsia-200 font-bold text-xs uppercase tracking-wider transition">
-                  <i class="fa-solid fa-star mr-1.5"></i>Glamour
-                </button>
-                <button type="button" onclick="openDirectCatalog('topolino')" class="px-4 py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/40 text-amber-200 font-bold text-xs uppercase tracking-wider transition">
-                  <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Topolino
-                </button>
               </div>
             </div>
           </div>
@@ -909,18 +903,89 @@
       return digits ? parseInt(digits, 10) || 0 : 0;
     }
 
+    function normalizeOriginName(rawOrigin) {
+      return String(rawOrigin || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
     function classifyCategory(item) {
-      const origin = String(item.file_origine || "").toLowerCase();
+      const origin = normalizeOriginName(item.file_origine);
+
+      // 1: Fumetti Italiani & Classici -> SUPER  FUMETTI PERSONAGG.xlsm e SUPER  SERIE FUMETTI.xlsm
+      if (
+        origin === "super fumetti personagg.xlsm" ||
+        origin === "super serie fumetti.xlsm" ||
+        origin.includes("fumetti personagg") ||
+        origin.includes("serie fumetti")
+      ) {
+        return "italiani";
+      }
+
+      // 2: MARVEL-DC -> SUPER PERSONAGGI MARVEL e DC.xlsm e SUPER SERIE MARVEL e DC.xlsm
+      if (
+        origin === "super personaggi marvel e dc.xlsm" ||
+        origin === "super serie marvel e dc.xlsm" ||
+        origin.includes("personaggi marvel e dc") ||
+        origin.includes("serie marvel e dc")
+      ) {
+        return "marvel_dc";
+      }
+
+      // 3: Manga -> SUPER DATABASE MANGA.xlsm
+      if (
+        origin === "super database manga.xlsm" ||
+        origin.includes("database manga")
+      ) {
+        return "manga";
+      }
+
+      // 4: Glamour -> SUPER GLAMOUR.xlsm
+      if (
+        origin === "super glamour.xlsm" ||
+        origin.includes("super glamour")
+      ) {
+        return "glamour";
+      }
+
+      // 5: Walt Disney -> SUPER DISNEY.xlsm
+      if (
+        origin === "super disney.xlsm" ||
+        origin.includes("super disney")
+      ) {
+        return "disney";
+      }
+
+      // 6: Topolino -> SUPER TOPOLINO.xlsx
+      if (
+        origin === "super topolino.xlsx" ||
+        origin.includes("super topolino")
+      ) {
+        return "topolino";
+      }
+
       const sheet = String(item.scheda || "").toLowerCase();
       const title = formatExcelTitle(item.titolo).toLowerCase();
-
-      if (origin.includes("glamour") || sheet.includes("glamour")) return "glamour";
-      if (origin.includes("topolino") || sheet.includes("topolino")) return "topolino";
-      if (origin.includes("disney") || sheet.includes("disney")) return "disney";
-      if (origin.includes("manga") || sheet.includes("manga") || title.includes("manga")) return "manga";
-      if (origin.includes("marvel") || origin.includes("dc") || sheet.includes("marvel") || sheet.includes("dc") || title.includes("batman") || title.includes("spider-man")) return "marvel_dc";
-      if (title.includes("topolino")) return "topolino";
+      if (sheet.includes("glamour")) return "glamour";
+      if (sheet.includes("topolino") || title.includes("topolino")) return "topolino";
+      if (sheet.includes("disney")) return "disney";
+      if (sheet.includes("manga")) return "manga";
+      if (sheet.includes("marvel") || sheet.includes("dc")) return "marvel_dc";
       return "italiani";
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        italiani: "Fumetti Italiani & Classici",
+        marvel_dc: "MARVEL - DC",
+        manga: "Manga",
+        glamour: "Glamour",
+        disney: "Walt Disney",
+        topolino: "Topolino",
+        tutti: "Tutte le Serie"
+      };
+      return labels[category] || "Fumetti Italiani & Classici";
     }
 
     function isMarvelSeries(item) {
@@ -1303,7 +1368,9 @@
         italiani: "Fumetti Italiani & Classici",
         marvel_dc: "MARVEL - DC",
         manga: "Manga",
-        disney: "Walt Disney"
+        glamour: "Glamour",
+        disney: "Walt Disney",
+        topolino: "Topolino"
       };
 
       document.getElementById("sheets-title").textContent = labels[category] || "Schede Sezione";
@@ -1346,21 +1413,30 @@
         return;
       }
 
-      grid.innerHTML = list.map((s) => `
+      grid.innerHTML = list.map((s) => {
+        const allLinksActive = s.conLink === s.count && s.count > 0;
+        const linkBadgeClass = allLinksActive
+          ? "bg-emerald-500/15 border border-emerald-400/35 text-emerald-200"
+          : (s.conLink > 0 ? "bg-sky-500/15 border border-sky-400/35 text-sky-200" : "bg-slate-800 border border-slate-700 text-slate-400");
+        const linkLabel = allLinksActive
+          ? `✓ Link attivi (${s.conLink}/${s.count})`
+          : `🔗 Link attivi: ${s.conLink}/${s.count}`;
+
+        return `
         <button type="button" onclick="openCatalogFromSheet('${s.name.replace(/'/g, "\\'")}')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-amber-300/60 transition flex items-center justify-between gap-3 group">
-          <div class="min-w-0 space-y-1">
+          <div class="min-w-0 space-y-1.5">
             <h4 class="pegi-series-title truncate">${s.name}</h4>
-            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
-              <span class="text-sky-300 font-bold">${s.count} serie</span>
-              <span>•</span>
-              <span class="text-amber-300 font-bold">${s.albi.toLocaleString("it-IT")} albi</span>
-              ${s.inCorso > 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-200 text-[10px] font-black">${s.inCorso} in corso</span>` : ""}
-              <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-200 text-[10px] font-bold">🔗 ${s.conLink}/${s.count} link</span>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
+              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-sky-200 font-bold">${s.count} serie</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/35 text-amber-200 font-extrabold"><i class="fa-solid fa-book-open mr-1 text-[10px]"></i>${s.albi.toLocaleString("it-IT")} albi</span>
+              ${s.inCorso > 0 ? `<span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[10px] font-black">${s.inCorso} in corso</span>` : ""}
+              <span class="px-2 py-0.5 rounded-md ${linkBadgeClass} text-[10px] font-bold">${linkLabel}</span>
             </div>
           </div>
           <i class="fa-solid fa-chevron-right text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
         </button>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function openCatalogFromSheet(sheetName) {
@@ -1371,7 +1447,8 @@
     function openDirectCatalog(category, sheetName = "") {
       currentCategory = category || "tutti";
       currentSheet = sheetName || "";
-      if (!sheetName && category !== "italiani" && category !== "marvel_dc" && category !== "manga" && category !== "disney") {
+      const sheetCats = ["italiani", "marvel_dc", "manga", "glamour", "disney", "topolino"];
+      if (!sheetName && !sheetCats.includes(currentCategory)) {
         cameFromSheets = false;
       }
 
@@ -1458,11 +1535,12 @@
 
       let list = catalogData.map((item, idx) => ({ item, idx }));
 
-      if (currentCategory && currentCategory !== "tutti") {
+      // Quando l'utente digita una ricerca, cerca in TUTTE le macro sezioni così trova anche omonimie in altre sezioni
+      if (!q && currentCategory && currentCategory !== "tutti") {
         list = list.filter(({ item }) => classifyCategory(item) === currentCategory);
       }
 
-      if (currentSheet) {
+      if (!q && currentSheet) {
         list = list.filter(({ item }) => formatExcelTitle(item.scheda || item.gruppo || "Generale") === currentSheet);
       }
 
@@ -1489,7 +1567,8 @@
       if (q) {
         list = list.filter(({ item }) => {
           const cleanTitle = formatExcelTitle(item.titolo);
-          const hay = `${cleanTitle} ${item.scheda || ""} ${item.gruppo || ""}`.toLowerCase();
+          const catLabel = getCategoryLabel(classifyCategory(item));
+          const hay = `${cleanTitle} ${item.scheda || ""} ${item.gruppo || ""} ${catLabel}`.toLowerCase();
           return hay.includes(q);
         });
       }
@@ -1499,6 +1578,28 @@
         const tB = formatExcelTitle(b.item.titolo);
         return sortVal === "za" ? tB.localeCompare(tA, "it") : tA.localeCompare(tB, "it");
       });
+
+      const headerScopeEl = document.getElementById("catalog-header-scope");
+      const headerTitleEl = document.getElementById("catalog-header-title");
+      const namesMap = {
+        tutti: "Tutte le Serie",
+        italiani: "Fumetti Italiani & Classici",
+        marvel_dc: "MARVEL - DC",
+        manga: "Manga",
+        disney: "Walt Disney",
+        glamour: "Glamour",
+        topolino: "Topolino"
+      };
+      if (q) {
+        if (headerScopeEl) headerScopeEl.textContent = "Ricerca Globale (Tutte le Sezioni)";
+        if (headerTitleEl) headerTitleEl.textContent = `Risultati per "${document.getElementById("search-input").value.trim()}"`;
+      } else {
+        if (headerScopeEl) headerScopeEl.textContent = currentSheet ? "Scheda" : (namesMap[currentCategory] || "Sezione");
+        if (headerTitleEl) {
+          const baseName = namesMap[currentCategory] || currentCategory;
+          headerTitleEl.textContent = currentSheet ? `${baseName} — ${currentSheet}` : baseName;
+        }
+      }
 
       document.getElementById("count-badge").textContent = list.length.toLocaleString("it-IT");
 
@@ -1559,7 +1660,13 @@
           letto: `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black">✅ Letto</span>`
         };
 
+        const catSlug = classifyCategory(item);
+        const catLabel = getCategoryLabel(catSlug);
         const albiNum = parseAlbiCount(item.albi);
+        const rawAlbiStr = item.albi !== undefined && item.albi !== null ? String(item.albi).trim() : "";
+        const albiDisplay = albiNum > 0
+          ? `${albiNum.toLocaleString("it-IT")} albi`
+          : (rawAlbiStr && rawAlbiStr !== "0" ? `${formatExcelTitle(rawAlbiStr)} albi` : "0 albi");
         const hasLink = Boolean(item.link_telegram && String(item.link_telegram).trim());
         const isSaved = savedIds.has(key);
 
@@ -1588,9 +1695,20 @@
               </div>
 
               <div class="p-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between gap-1.5 flex-wrap">
                   ${statusBadge}
-                  <span class="text-[11px] font-bold text-slate-400">${albiNum > 0 ? `${albiNum.toLocaleString("it-IT")} albi` : "Albi N/D"}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-400/30 text-[10px] font-bold text-indigo-200 truncate max-w-[140px]" title="Macro Sezione: ${catLabel}">
+                    ${catLabel}
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-extrabold text-amber-300"><i class="fa-solid fa-book-open mr-1 text-[10px]"></i>${albiDisplay}</span>
+                  ${
+                    hasLink
+                      ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Link attivo</span>`
+                      : `<span class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[10px] font-semibold text-slate-400"><i class="fa-solid fa-link-slash mr-1"></i>No link</span>`
+                  }
                 </div>
 
                 <h4 onclick="openModal(${idx})" class="cursor-pointer pegi-series-title line-clamp-2">
@@ -1598,7 +1716,7 @@
                 </h4>
 
                 <p class="text-[11px] text-slate-400 truncate">
-                  ${formatExcelTitle(item.scheda || item.gruppo || "")}
+                  Scheda: ${formatExcelTitle(item.scheda || item.gruppo || "—")}
                 </p>
               </div>
             </div>
@@ -1607,10 +1725,10 @@
               ${
                 hasLink
                   ? `<a href="${item.link_telegram}" target="_blank" rel="noopener noreferrer" onclick="registerLinkClick(); addRecentView(${idx});" class="w-full py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-extrabold text-sky-200 flex items-center justify-center gap-1.5 transition">
-                      <i class="fa-brands fa-telegram"></i>Apri Canale
+                      <i class="fa-brands fa-telegram"></i>Apri Canale (Link Attivo)
                     </a>`
-                  : `<span class="w-full py-2 px-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-500 flex items-center justify-center">
-                      Link non disponibile
+                  : `<span class="w-full py-2 px-3 rounded-xl bg-slate-900/80 border border-slate-800 text-xs font-semibold text-slate-500 flex items-center justify-center gap-1.5">
+                      <i class="fa-solid fa-link-slash"></i>Link non attivo
                     </span>`
               }
             </div>
