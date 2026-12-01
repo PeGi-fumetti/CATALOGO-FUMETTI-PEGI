@@ -1,0 +1,1 @@
+Cartella asset Fumetti PeGi
