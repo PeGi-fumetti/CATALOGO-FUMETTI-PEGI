@@ -273,23 +273,48 @@
           </div>
         </div>
 
-        <!-- Statistiche Globali e per Universo -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="pegi-futuristic-frame rounded-2xl p-4">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Totale Voci</span>
-            <div id="stat-total-series" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+        <!-- Sezione Continua a Leggere (Serie in lettura) -->
+        <div id="continue-reading-section" class="pegi-futuristic-frame rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-book-open-reader text-amber-300"></i>Continua a Leggere
+            </h4>
+            <span id="continue-reading-count" class="text-[11px] font-bold text-sky-300">0 serie in lettura</span>
           </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-4">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Universo Marvel</span>
-            <div id="stat-marvel-series" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+          <div id="continue-reading-container" class="flex flex-wrap gap-2">
+            <span class="text-xs text-slate-500 italic">Nessuna serie segnata come "In lettura".</span>
           </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-4">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Universo DC</span>
-            <div id="stat-dc-series" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+        </div>
+
+        <!-- Statistiche Globali e per Macro Sezioni -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Totale Voci</span>
+            <div id="stat-total-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
           </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-4">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Universo Manga</span>
-            <div id="stat-manga-series" class="text-2xl sm:text-3xl font-black text-white mt-1">0</div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Italiani &amp; Classici</span>
+            <div id="stat-italiani-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Marvel &amp; DC</span>
+            <div id="stat-marvel-dc-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Manga</span>
+            <div id="stat-manga-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Walt Disney</span>
+            <div id="stat-disney-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Topolino</span>
+            <div id="stat-topolino-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">Glamour</span>
+            <div id="stat-glamour-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
           </div>
         </div>
 
@@ -544,7 +569,15 @@
             <span id="active-sub-badge" class="hidden px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-extrabold text-amber-200"></span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center bg-slate-900/90 border border-slate-800 rounded-2xl p-1">
+              <button type="button" id="grid-mode-standard" onclick="setGridDensity('standard')" title="Vista locandina standard" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
+                <i class="fa-solid fa-grip"></i>
+              </button>
+              <button type="button" id="grid-mode-compact" onclick="setGridDensity('compact')" title="Vista compatta (più schede)" class="px-2.5 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-table-cells"></i>
+              </button>
+            </div>
             <button type="button" id="saved-filter-btn" onclick="toggleSavedFilter()" class="px-3.5 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition">
               <i class="fa-regular fa-star mr-1.5"></i>Solo Salvate
             </button>
@@ -588,6 +621,7 @@
               <select id="link-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2.5 text-xs sm:text-sm text-white">
                 <option value="all">Tutti i link</option>
                 <option value="with-link">Solo con Link Telegram</option>
+                <option value="no-link">Senza Link Telegram</option>
               </select>
             </div>
 
@@ -603,6 +637,30 @@
                 Reset
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Chip Filtri Rapidi -->
+        <div class="max-w-7xl mx-auto w-full px-4 pt-2.5">
+          <div id="quick-filter-chips" class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" data-qchip="all" onclick="applyQuickChip('all')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold transition">
+              Tutti
+            </button>
+            <button type="button" data-qchip="in-corso" onclick="applyQuickChip('in-corso')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-amber-400/50 hover:text-amber-200 font-bold transition">
+              🔥 In Corso
+            </button>
+            <button type="button" data-qchip="with-link" onclick="applyQuickChip('with-link')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-emerald-400/50 hover:text-emerald-200 font-bold transition">
+              🔗 Con Link
+            </button>
+            <button type="button" data-qchip="no-link" onclick="applyQuickChip('no-link')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-rose-400/50 hover:text-rose-200 font-bold transition">
+              ⚠️ Senza Link
+            </button>
+            <button type="button" data-qchip="in_lettura" onclick="applyQuickChip('in_lettura')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-sky-400/50 hover:text-sky-200 font-bold transition">
+              📖 In Lettura
+            </button>
+            <button type="button" data-qchip="letto" onclick="applyQuickChip('letto')" class="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-emerald-400/50 hover:text-emerald-200 font-bold transition">
+              ✅ Letto
+            </button>
           </div>
         </div>
 
@@ -718,6 +776,23 @@
               </div>
             </div>
 
+            <!-- Note Personali sulla Serie -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="modal-series-note" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                  <i class="fa-solid fa-note-sticky mr-1"></i>Nota Personale
+                </label>
+                <span class="text-[10px] text-slate-500">Salvata in locale</span>
+              </div>
+              <textarea
+                id="modal-series-note"
+                rows="2"
+                oninput="saveModalSeriesNote(event)"
+                placeholder="Es. Arrivato al n. 42, recuperare speciale..."
+                class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-amber-400 focus:outline-none p-2 text-xs text-white placeholder-slate-500"
+              ></textarea>
+            </div>
+
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" id="modal-copy-btn" onclick="copyModalSeriesData()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">
                 <i class="fa-regular fa-copy mr-1.5"></i>Copia Scheda
@@ -746,6 +821,8 @@
     const STORAGE_KEY_READ_STATUS = "pegi_read_status_v1";
     const STORAGE_KEY_RECENT = "pegi_recent_views_v1";
     const STORAGE_KEY_REQUESTS = "pegi_user_requests_v1";
+    const STORAGE_KEY_NOTES = "pegi_series_notes_v1";
+    const STORAGE_KEY_GRID_DENSITY = "pegi_grid_density_v1";
 
     
     // === SISTEMA DI DIAGNOSTICA E ESPORTAZIONE LOG ===
@@ -882,6 +959,9 @@
     let savedIds = new Set();
     let readStatuses = {};
     let recentViews = [];
+    let seriesNotes = {};
+    let gridDensity = "standard";
+    let activeQuickChip = "all";
     let linkClicksCount = 0;
     let activeModalIndex = null;
 
@@ -1205,6 +1285,23 @@
     }
 
     const LOCANDINA_DIR_NAME = "locandina";
+    const LOCANDINA_SUBFOLDERS = [
+      "fumetti",
+      "marvel_dc",
+      "manga",
+      "disney",
+      "topolino",
+      "glamour",
+      "altro"
+    ];
+    const CATEGORY_TO_SUBFOLDER = {
+      italiani: "fumetti",
+      marvel_dc: "marvel_dc",
+      manga: "manga",
+      disney: "disney",
+      topolino: "topolino",
+      glamour: "glamour"
+    };
     const LOCANDINA_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
 
     function slugifyCoverTitle(text) {
@@ -1230,27 +1327,19 @@
     function buildLocandinaCandidates(item, idx = null) {
       const candidates = [];
       const addCand = (p) => {
-        const clean = String(p || "").trim();
+        const clean = String(p || "").trim().replace(/\\/g, "/");
         if (clean && !candidates.includes(clean)) {
           candidates.push(clean);
         }
       };
 
-      const rawCover = item.locandina || item.cover || item.immagine || "";
-      if (rawCover && typeof rawCover === "string" && rawCover.trim()) {
-        const trimmed = rawCover.trim();
-        if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:")) {
-          addCand(trimmed);
-        } else if (trimmed.includes("/")) {
-          addCand(trimmed);
-          const baseOnly = trimmed.split("/").pop();
-          if (baseOnly) {
-            addCand(`${LOCANDINA_DIR_NAME}/${baseOnly}`);
-          }
-        } else {
-          addCand(`${LOCANDINA_DIR_NAME}/${trimmed}`);
-        }
-      }
+      const cat = classifyCategory(item);
+      const preferredSub = CATEGORY_TO_SUBFOLDER[cat] || "altro";
+      const orderedFolders = [
+        `${LOCANDINA_DIR_NAME}/${preferredSub}`,
+        ...LOCANDINA_SUBFOLDERS.filter((s) => s !== preferredSub).map((s) => `${LOCANDINA_DIR_NAME}/${s}`),
+        LOCANDINA_DIR_NAME
+      ];
 
       const rawId = item.id !== undefined && item.id !== null && String(item.id).trim() !== ""
         ? String(item.id).trim()
@@ -1260,22 +1349,42 @@
       const slugUnder = underscoreCoverTitle(rawTitle);
 
       const bases = [];
+      if (slugDash) bases.push(`${slugDash}`);
+      if (slugUnder && slugUnder !== slugDash) bases.push(`${slugUnder}`);
       if (rawId && slugDash) bases.push(`${rawId}_${slugDash}`);
       if (rawId && slugUnder && slugUnder !== slugDash) bases.push(`${rawId}_${slugUnder}`);
       if (rawId) bases.push(`${rawId}`);
-      if (slugDash) bases.push(`${slugDash}`);
-      if (slugUnder && slugUnder !== slugDash) bases.push(`${slugUnder}`);
       if (rawTitle) bases.push(`${rawTitle}`);
 
-      bases.forEach((b) => {
-        if (/\.(jpg|jpeg|png|webp)$/i.test(b)) {
-          addCand(`${LOCANDINA_DIR_NAME}/${b}`);
-        } else {
-          LOCANDINA_EXTS.forEach((ext) => {
-            addCand(`${LOCANDINA_DIR_NAME}/${b}${ext}`);
-          });
-        }
+      orderedFolders.forEach((folder) => {
+        bases.forEach((b) => {
+          if (/\.(jpg|jpeg|png|webp)$/i.test(b)) {
+            addCand(`${folder}/${b}`);
+          } else {
+            LOCANDINA_EXTS.forEach((ext) => {
+              addCand(`${folder}/${b}${ext}`);
+            });
+          }
+        });
       });
+
+      const rawCover = item.locandina || item.cover || item.immagine || "";
+      if (rawCover && typeof rawCover === "string" && rawCover.trim()) {
+        const trimmed = rawCover.trim().replace(/\\/g, "/");
+        if (trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:")) {
+          addCand(trimmed);
+        } else {
+          const baseOnly = trimmed.split("/").pop();
+          if (baseOnly) {
+            const cleanBase = baseOnly.replace(/^\d{1,4}_/, "");
+            orderedFolders.forEach((folder) => {
+              addCand(`${folder}/${cleanBase}`);
+              addCand(`${folder}/${baseOnly}`);
+            });
+          }
+          addCand(trimmed);
+        }
+      }
 
       return candidates;
     }
@@ -1322,20 +1431,20 @@
 
     function updateStatsAndCounts() {
       const totalSeries = catalogData.length;
-      const marvelSeries = catalogData.filter(isMarvelSeries).length;
-      const dcSeries = catalogData.filter(isDcSeries).length;
-      const mangaSeries = catalogData.filter((item) => classifyCategory(item) === "manga").length;
-
-      document.getElementById("stat-total-series").textContent = totalSeries.toLocaleString("it-IT");
-      document.getElementById("stat-marvel-series").textContent = marvelSeries.toLocaleString("it-IT");
-      document.getElementById("stat-dc-series").textContent = dcSeries.toLocaleString("it-IT");
-      document.getElementById("stat-manga-series").textContent = mangaSeries.toLocaleString("it-IT");
 
       const counts = { italiani: 0, marvel_dc: 0, manga: 0, disney: 0, topolino: 0, glamour: 0 };
       catalogData.forEach((item) => {
         const c = classifyCategory(item);
         if (c in counts) counts[c] += 1;
       });
+
+      document.getElementById("stat-total-series").textContent = totalSeries.toLocaleString("it-IT");
+      if (document.getElementById("stat-italiani-series")) document.getElementById("stat-italiani-series").textContent = counts.italiani.toLocaleString("it-IT");
+      if (document.getElementById("stat-marvel-dc-series")) document.getElementById("stat-marvel-dc-series").textContent = counts.marvel_dc.toLocaleString("it-IT");
+      if (document.getElementById("stat-manga-series")) document.getElementById("stat-manga-series").textContent = counts.manga.toLocaleString("it-IT");
+      if (document.getElementById("stat-disney-series")) document.getElementById("stat-disney-series").textContent = counts.disney.toLocaleString("it-IT");
+      if (document.getElementById("stat-topolino-series")) document.getElementById("stat-topolino-series").textContent = counts.topolino.toLocaleString("it-IT");
+      if (document.getElementById("stat-glamour-series")) document.getElementById("stat-glamour-series").textContent = counts.glamour.toLocaleString("it-IT");
 
       document.getElementById("count-italiani").textContent = `${counts.italiani.toLocaleString("it-IT")} serie`;
       document.getElementById("count-marvel_dc").textContent = `${counts.marvel_dc.toLocaleString("it-IT")} serie`;
@@ -1364,6 +1473,7 @@
 
       buildTicker();
       renderRecentViewsUI();
+      renderContinueReadingUI();
       renderUserRequestsUI();
     }
 
@@ -1387,7 +1497,7 @@
     function initInteractiveModules() {
       const pollContainer = document.getElementById("poll-options");
       const prefContainer = document.getElementById("pref-chips");
-      const pollChoices = ["Fumetti Italiani", "Marvel & DC", "Manga", "Disney & Topolino"];
+      const pollChoices = ["Fumetti Italiani", "Marvel & DC", "Manga", "Disney & Topolino", "Glamour"];
       const prefChoices = ["Bonelli", "Supereroi", "Shonen & Seinen", "Classici", "In Corso"];
 
       let savedPoll = "";
@@ -1399,6 +1509,8 @@
         savedIds = new Set(Array.isArray(sList) ? sList : []);
         readStatuses = JSON.parse(localStorage.getItem(STORAGE_KEY_READ_STATUS) || "{}");
         recentViews = JSON.parse(localStorage.getItem(STORAGE_KEY_RECENT) || "[]");
+        seriesNotes = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES) || "{}");
+        gridDensity = localStorage.getItem(STORAGE_KEY_GRID_DENSITY) || "standard";
       } catch (e) {
         savedPoll = "";
         savedPrefs = [];
@@ -1549,7 +1661,114 @@
       `).join("");
     }
 
-    function showHome() {
+    function renderContinueReadingUI() {
+      const box = document.getElementById("continue-reading-container");
+      const countEl = document.getElementById("continue-reading-count");
+      if (!box) return;
+
+      const inReadingList = [];
+      catalogData.forEach((item, idx) => {
+        const key = getSeriesUniqueKey(item, idx);
+        if (readStatuses[key] === "in_lettura") {
+          inReadingList.push({ idx, title: formatExcelTitle(item.titolo) });
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `${inReadingList.length} ${inReadingList.length === 1 ? "serie" : "serie"} in lettura`;
+      }
+
+      if (!inReadingList.length) {
+        box.innerHTML = `<span class="text-xs text-slate-500 italic">Nessuna serie segnata come "In lettura".</span>`;
+        return;
+      }
+
+      box.innerHTML = inReadingList.slice(0, 10).map((entry) => `
+        <button type="button" onclick="openModal(${entry.idx})" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-bold text-amber-200 transition truncate max-w-[220px]">
+          <i class="fa-solid fa-book-open text-[10px] mr-1.5 text-amber-300"></i>${entry.title}
+        </button>
+      `).join("");
+    }
+
+    function setGridDensity(mode) {
+      gridDensity = mode === "compact" ? "compact" : "standard";
+      try {
+        localStorage.setItem(STORAGE_KEY_GRID_DENSITY, gridDensity);
+      } catch (e) {}
+
+      const stdBtn = document.getElementById("grid-mode-standard");
+      const cmpBtn = document.getElementById("grid-mode-compact");
+      const gridEl = document.getElementById("catalog-grid");
+
+      if (stdBtn && cmpBtn) {
+        if (gridDensity === "compact") {
+          cmpBtn.className = "px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition";
+          stdBtn.className = "px-2.5 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+        } else {
+          stdBtn.className = "px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition";
+          cmpBtn.className = "px-2.5 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition";
+        }
+      }
+
+      if (gridEl) {
+        gridEl.className = gridDensity === "compact"
+          ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3"
+          : "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4";
+      }
+    }
+
+    function applyQuickChip(chip) {
+      activeQuickChip = chip || "all";
+      const statusSel = document.getElementById("status-filter");
+      const readSel = document.getElementById("read-filter");
+      const linkSel = document.getElementById("link-filter");
+
+      if (chip === "all") {
+        if (statusSel) statusSel.value = "all";
+        if (readSel) readSel.value = "all";
+        if (linkSel) linkSel.value = "all";
+      } else if (chip === "in-corso") {
+        if (statusSel) statusSel.value = "in-corso";
+      } else if (chip === "with-link") {
+        if (linkSel) linkSel.value = "with-link";
+      } else if (chip === "no-link") {
+        if (linkSel) linkSel.value = "no-link";
+      } else if (chip === "in_lettura" || chip === "letto") {
+        if (readSel) readSel.value = chip;
+      }
+
+      syncQuickChipsUI();
+      applyFilters();
+    }
+
+    function syncQuickChipsUI() {
+      const container = document.getElementById("quick-filter-chips");
+      if (!container) return;
+      container.querySelectorAll("button[data-qchip]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-qchip") === activeQuickChip;
+        btn.className = isActive
+          ? "px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold transition"
+          : "px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:border-sky-400/40 hover:text-white font-bold transition";
+      });
+    }
+
+    function saveModalSeriesNote(event) {
+      if (activeModalIndex === null) return;
+      const item = catalogData[activeModalIndex];
+      if (!item) return;
+      const key = getSeriesUniqueKey(item, activeModalIndex);
+      const val = String(event?.target?.value || "");
+      if (val.trim()) {
+        seriesNotes[key] = val;
+      } else {
+        delete seriesNotes[key];
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(seriesNotes));
+      } catch (e) {}
+    }
+
+        function showHome() {
       document.getElementById("home-view").style.display = "block";
       document.getElementById("sheets-view").style.display = "none";
       document.getElementById("catalog-view").style.display = "none";
@@ -1682,6 +1901,7 @@
       }
 
       updateSavedFilterButtonUI();
+      syncQuickChipsUI();
       applyFilters();
     }
 
@@ -1713,6 +1933,7 @@
 
     function resetFilters() {
       onlySavedFilter = false;
+      activeQuickChip = "all";
       document.getElementById("search-input").value = "";
       document.getElementById("status-filter").value = "all";
       document.getElementById("read-filter").value = "all";
@@ -1758,6 +1979,8 @@
 
       if (linkVal === "with-link") {
         list = list.filter(({ item }) => Boolean(item.link_telegram && String(item.link_telegram).trim()));
+      } else if (linkVal === "no-link") {
+        list = list.filter(({ item }) => !Boolean(item.link_telegram && String(item.link_telegram).trim()));
       }
 
       if (q) {
@@ -1829,6 +2052,7 @@
     function renderCatalogGrid(entries) {
       const grid = document.getElementById("catalog-grid");
       if (!grid) return;
+      setGridDensity(gridDensity);
 
       if (!entries.length) {
         grid.innerHTML = `
@@ -1989,6 +2213,8 @@
       const key = getSeriesUniqueKey(item, idx);
       const readSelect = document.getElementById("modal-read-select");
       if (readSelect) readSelect.value = readStatuses[key] || "da_leggere";
+      const noteEl = document.getElementById("modal-series-note");
+      if (noteEl) noteEl.value = seriesNotes[key] || "";
 
       const saveBtn = document.getElementById("modal-save-btn");
       const updateSaveBtnText = () => {
@@ -2027,6 +2253,7 @@
       try {
         localStorage.setItem(STORAGE_KEY_READ_STATUS, JSON.stringify(readStatuses));
       } catch (e) {}
+      renderContinueReadingUI();
       showToast("Stato lettura aggiornato!");
       applyFilters();
     }
@@ -2123,6 +2350,7 @@
 
     window.addEventListener("DOMContentLoaded", async () => {
       initInteractiveModules();
+      setGridDensity(gridDensity);
       await loadInitialCatalog();
 
       if (sessionStorage.getItem(STORAGE_KEY_UNLOCKED) === "1") {
