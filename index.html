@@ -318,7 +318,70 @@
           </div>
         </div>
 
-        <!-- Macro Categorie con Locandine Tematiche Reali -->
+        <!-- Ricerca Globale in Home con Rilevamento Omonimie tra Macro Sezioni -->
+        <div class="pegi-futuristic-frame rounded-3xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-magnifying-glass text-sky-300"></i>Ricerca Rapida Globale
+            </h4>
+            <span class="text-[11px] text-slate-400">Cerca in tutte le macro sezioni e segnala omonimie</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="home-search-input"
+                oninput="handleHomeSearchInput()"
+                onkeydown="if(event.key==='Enter'){runHomeGlobalSearch();}"
+                placeholder="Digita il nome di una serie o scheda (es. Batman, Topolino, Tex, Spider-Man)..."
+                class="w-full rounded-2xl bg-slate-950/85 border border-slate-700 focus:border-sky-400 focus:outline-none px-4 py-3 pr-10 text-xs sm:text-sm text-white placeholder-slate-500"
+              />
+              <button
+                type="button"
+                id="home-search-clear"
+                onclick="clearHomeSearch()"
+                title="Pulisci ricerca"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-300 transition"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="runHomeGlobalSearch()"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shrink-0"
+            >
+              <i class="fa-solid fa-arrow-right-to-bracket mr-1.5"></i>Apri Risultati
+            </button>
+          </div>
+
+          <!-- Avviso Omonimia / Presenza in Più Macro Sezioni -->
+          <div id="home-homonym-banner" class="hidden rounded-2xl bg-amber-400/12 border border-amber-400/45 p-3.5 text-xs text-amber-100 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-extrabold text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="home-homonym-title">Serie presente in più macro sezioni!</span>
+              </div>
+              <button type="button" onclick="openHomonymPopupFromBanner()" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/50 text-[11px] font-black text-amber-200 shrink-0 transition">
+                Dettaglio Pop-up
+              </button>
+            </div>
+            <p id="home-homonym-desc" class="text-slate-200 leading-relaxed"></p>
+            <div id="home-homonym-chips" class="flex flex-wrap gap-2 pt-1"></div>
+          </div>
+
+          <!-- Anteprima Risultati Rapidi in Home -->
+          <div id="home-search-results" class="hidden pt-1 space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span id="home-search-count">0 risultati trovati</span>
+              <span id="home-search-sections-pill" class="text-sky-300 font-semibold"></span>
+            </div>
+            <div id="home-search-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+                <!-- Macro Categorie con Locandine Tematiche Reali -->
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-lg sm:text-xl font-black tracking-wide bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent pegi-glow-text">
@@ -590,14 +653,23 @@
         <!-- Barra Filtri Avanzata -->
         <div class="max-w-7xl mx-auto w-full px-4 pt-3">
           <div class="pegi-futuristic-frame rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-            <div class="lg:col-span-4">
+            <div class="lg:col-span-4 relative">
               <input
                 type="text"
                 id="search-input"
                 oninput="applyFilters()"
                 placeholder="Cerca titolo, scheda o gruppo..."
-                class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500"
+                class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 pr-9 text-xs sm:text-sm text-white placeholder-slate-500"
               />
+              <button
+                type="button"
+                id="catalog-search-clear"
+                onclick="clearCatalogSearch()"
+                title="Cancella testo di ricerca"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-300 transition"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
 
             <div class="lg:col-span-2">
@@ -664,7 +736,24 @@
           </div>
         </div>
 
-        <!-- Griglia Serie -->
+        <!-- Avviso Omonimia quando si cerca all'interno di una macro sezione -->
+        <div class="max-w-7xl mx-auto w-full px-4 pt-2.5">
+          <div id="catalog-homonym-banner" class="hidden rounded-2xl bg-amber-400/12 border border-amber-400/45 p-3.5 text-xs text-amber-100 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="catalog-homonym-title">Corrispondenze in altre macro sezioni</span>
+              </div>
+              <button type="button" onclick="openHomonymPopupFromBanner()" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/50 text-[11px] font-black text-amber-200 transition">
+                Apri Pop-up Dettaglio
+              </button>
+            </div>
+            <p id="catalog-homonym-desc" class="text-slate-200 leading-relaxed"></p>
+            <div id="catalog-homonym-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+                <!-- Griglia Serie -->
         <div class="max-w-7xl mx-auto w-full px-4 pt-5">
           <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </div>
@@ -810,7 +899,33 @@
     </div>
   </div>
 
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm pegi-futuristic-frame rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-white"></div>
+  <!-- MODALE POP-UP OMONIMIE TRA MACRO SEZIONI -->
+  <div id="homonym-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 bg-slate-900/75">
+        <div>
+          <span class="block text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">Avviso Omonimia Catalogo</span>
+          <h3 id="homonym-modal-title" class="pegi-modal-series-title mt-0.5">Serie trovata in più macro sezioni</h3>
+        </div>
+        <button type="button" onclick="closeHomonymModal()" aria-label="Chiudi pop-up omonimie" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200">
+        <p id="homonym-modal-summary" class="text-slate-300 bg-slate-900/75 border border-slate-800 rounded-2xl p-3.5 leading-relaxed"></p>
+        <div id="homonym-modal-groups" class="space-y-3"></div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-slate-900/75 flex justify-end">
+        <button type="button" onclick="closeHomonymModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
+          Chiudi
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm pegi-futuristic-frame rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-white"></div>
 
   <script>
     const ACCESS_CODE = "DREAMTEAMPEGI2027";
@@ -1799,32 +1914,195 @@
       renderSheetsGrid();
     }
 
+    let lastSheetSearchMatches = { sheets: [], series: [] };
+
+    function normalizeSearchTokens(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function matchesQuerySmart(haystack, rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (!q) return true;
+      const normHay = String(haystack || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const normQ = q
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      if (normHay.includes(normQ)) return true;
+
+      const tokens = normalizeSearchTokens(q);
+      if (!tokens.length) return false;
+      const hayTokens = normalizeSearchTokens(haystack);
+      return tokens.every(
+        (tok) => normHay.includes(tok) || hayTokens.some((ht) => ht.includes(tok))
+      );
+    }
+
+    function clearSheetSearch() {
+      const inp = document.getElementById("sheet-search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      renderSheetsGrid();
+    }
+
+    function openFirstMatchingSheetOrSeries() {
+      if (lastSheetSearchMatches.sheets && lastSheetSearchMatches.sheets.length > 0) {
+        openCatalogFromSheet(lastSheetSearchMatches.sheets[0].name);
+        return;
+      }
+      if (lastSheetSearchMatches.series && lastSheetSearchMatches.series.length > 0) {
+        openModal(lastSheetSearchMatches.series[0].idx);
+        return;
+      }
+      showToast("Nessuna scheda o serie corrispondente trovata.");
+    }
+
     function renderSheetsGrid() {
       const grid = document.getElementById("sheets-grid");
       if (!grid) return;
 
-      const query = (document.getElementById("sheet-search-input")?.value || "").trim().toLowerCase();
-      const itemsInCat = catalogData.filter((it) => classifyCategory(it) === currentCategory);
+      const rawQuery = document.getElementById("sheet-search-input")?.value || "";
+      const query = rawQuery.trim().toLowerCase();
+      const clearBtn = document.getElementById("sheet-search-clear");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQuery);
+
+      const itemsInCatWithIdx = catalogData
+        .map((it, idx) => ({ item: it, idx }))
+        .filter(({ item }) => classifyCategory(item) === currentCategory);
 
       const mapSheets = new Map();
-      itemsInCat.forEach((it) => {
+      itemsInCatWithIdx.forEach(({ item: it }) => {
         const sName = formatExcelTitle(it.scheda || it.gruppo || "Generale");
+        const gName = formatExcelTitle(it.gruppo || "");
+        const tName = formatExcelTitle(it.titolo || "");
         if (!mapSheets.has(sName)) {
-          mapSheets.set(sName, { name: sName, count: 0, albi: 0, inCorso: 0, conLink: 0 });
+          mapSheets.set(sName, {
+            name: sName,
+            count: 0,
+            albi: 0,
+            inCorso: 0,
+            conLink: 0,
+            searchBlob: `${sName} ${gName}`
+          });
+        } else if (gName) {
+          mapSheets.get(sName).searchBlob += ` ${gName}`;
         }
         const entry = mapSheets.get(sName);
+        if (tName) entry.searchBlob += ` ${tName}`;
         entry.count += 1;
         entry.albi += parseAlbiCount(it.albi);
         if (it.stato === "in-corso") entry.inCorso += 1;
         if (it.link_telegram && String(it.link_telegram).trim()) entry.conLink += 1;
       });
 
-      const list = Array.from(mapSheets.values())
-        .filter((s) => !query || s.name.toLowerCase().includes(query))
-        .sort((a, b) => a.name.localeCompare(b.name, "it"));
+      const allSheets = Array.from(mapSheets.values()).sort((a, b) => a.name.localeCompare(b.name, "it"));
+      const list = allSheets.filter((s) => matchesQuerySmart(`${s.name} ${s.searchBlob}`, query));
+
+      const matchingSeriesInCat = query
+        ? itemsInCatWithIdx.filter(({ item }) => {
+            const blob = `${formatExcelTitle(item.titolo)} ${formatExcelTitle(item.scheda || "")} ${formatExcelTitle(item.gruppo || "")}`;
+            return matchesQuerySmart(blob, query);
+          })
+        : [];
+
+      lastSheetSearchMatches = { sheets: list, series: matchingSeriesInCat };
+
+      const summaryEl = document.getElementById("sheet-search-summary");
+      const seriesPillEl = document.getElementById("sheet-matching-series-pill");
+      if (summaryEl) {
+        summaryEl.textContent = query
+          ? `Trovate ${list.length.toLocaleString("it-IT")} schede su ${allSheets.length.toLocaleString("it-IT")} in questa sezione`
+          : `Totale ${allSheets.length.toLocaleString("it-IT")} schede in questa sezione`;
+      }
+      if (seriesPillEl) {
+        seriesPillEl.textContent = query && matchingSeriesInCat.length > 0
+          ? `${matchingSeriesInCat.length.toLocaleString("it-IT")} serie dirette trovate`
+          : "";
+      }
+
+      const seriesBox = document.getElementById("sheet-series-matches-box");
+      const seriesListEl = document.getElementById("sheet-series-matches-list");
+      if (seriesBox && seriesListEl) {
+        if (query && matchingSeriesInCat.length > 0) {
+          seriesBox.classList.remove("hidden");
+          seriesListEl.innerHTML = matchingSeriesInCat.slice(0, 9).map(({ item, idx }) => {
+            const t = formatExcelTitle(item.titolo);
+            const sh = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+            const alb = parseAlbiCount(item.albi);
+            return `
+              <button type="button" onclick="openModal(${idx})" class="text-left p-3 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-slate-800 hover:border-sky-400/50 transition space-y-1">
+                <div class="text-xs font-extrabold text-white truncate">${t}</div>
+                <div class="text-[11px] text-slate-400 truncate">Scheda: ${sh} • ${alb > 0 ? alb.toLocaleString("it-IT") + " albi" : "0 albi"}</div>
+              </button>
+            `;
+          }).join("");
+        } else {
+          seriesBox.classList.add("hidden");
+        }
+      }
+
+      const sheetBanner = document.getElementById("sheet-homonym-banner");
+      const sheetBannerTitle = document.getElementById("sheet-homonym-title");
+      const sheetBannerDesc = document.getElementById("sheet-homonym-desc");
+      const sheetBannerChips = document.getElementById("sheet-homonym-chips");
+
+      if (query && query.length >= 2) {
+        const report = findCrossSectionHomonyms(rawQuery, currentCategory);
+        if (report && sheetBanner && sheetBannerTitle && sheetBannerDesc && sheetBannerChips) {
+          lastHomonymReport = report;
+          sheetBanner.classList.remove("hidden");
+          sheetBannerTitle.textContent = report.hasDuplicateTitleAcrossSections
+            ? `Attenzione: "${report.query}" è presente anche in altre macro sezioni (${report.sections.length})`
+            : `"${report.query}" presente in ${report.sections.length} macro sezioni`;
+          sheetBannerDesc.textContent =
+            "Distribuzione: " +
+            report.sections.map((s) => `${s.catLabel} (${s.items.length})`).join(" • ");
+          sheetBannerChips.innerHTML = report.sections
+            .map(
+              (s) => `
+              <button type="button" onclick="jumpToSectionWithQuery('${s.catSlug}', '${report.query.replace(/'/g, "\'")}');" class="px-2.5 py-1 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">
+                ${s.catLabel} (${s.items.length})
+              </button>
+            `
+            )
+            .join("");
+
+          const sig = `sheet:${currentCategory}:${query}:${report.sections.map((s) => `${s.catSlug}:${s.items.length}`).join("|")}`;
+          if (report.hasDuplicateTitleAcrossSections && shownHomonymSignature !== sig) {
+            shownHomonymSignature = sig;
+            openHomonymPopup(report);
+          }
+        } else if (sheetBanner) {
+          sheetBanner.classList.add("hidden");
+        }
+      } else if (sheetBanner) {
+        sheetBanner.classList.add("hidden");
+      }
 
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Nessuna scheda trovata.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full pegi-futuristic-frame rounded-2xl p-8 text-center space-y-3">
+            <div class="text-slate-300 text-sm font-bold">Nessuna scheda trovata per "${rawQuery.trim()}" in ${getCategoryLabel(currentCategory)}.</div>
+            <div class="text-xs text-slate-400">Puoi provare a cancellare il filtro oppure cercare in tutte le macro sezioni.</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="clearSheetSearch()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition">
+                Pulisci filtro
+              </button>
+              <button type="button" onclick="jumpToSectionWithQuery('tutti', document.getElementById('sheet-search-input').value.trim())" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition">
+                Cerca in tutto il catalogo
+              </button>
+            </div>
+          </div>
+        `;
         return;
       }
 
@@ -1838,7 +2116,7 @@
           : `🔗 Link attivi: ${s.conLink}/${s.count}`;
 
         return `
-        <button type="button" onclick="openCatalogFromSheet('${s.name.replace(/'/g, "\\'")}')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-amber-300/60 transition flex items-center justify-between gap-3 group">
+        <button type="button" onclick="openCatalogFromSheet('${s.name.replace(/'/g, "\'")}')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-amber-300/60 transition flex items-center justify-between gap-3 group">
           <div class="min-w-0 space-y-1.5">
             <h4 class="pegi-series-title truncate">${s.name}</h4>
             <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300">
@@ -1943,8 +2221,280 @@
       applyFilters();
     }
 
-    function applyFilters() {
-      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+    let lastHomonymReport = null;
+    let shownHomonymSignature = "";
+
+    function normalizeSeriesLookupTitle(rawTitle) {
+      return formatExcelTitle(rawTitle)
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    }
+
+    function findCrossSectionHomonyms(queryText, scopedCategory = "tutti") {
+      const q = String(queryText || "").trim().toLowerCase();
+      if (!q || q.length < 2) return null;
+
+      const allMatches = catalogData
+        .map((item, idx) => {
+          const title = formatExcelTitle(item.titolo);
+          const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+          const group = formatExcelTitle(item.gruppo || "—");
+          const catSlug = classifyCategory(item);
+          const catLabel = getCategoryLabel(catSlug);
+          const hay = `${title} ${sheet} ${group} ${catLabel}`.toLowerCase();
+          return { item, idx, title, sheet, group, catSlug, catLabel, hay };
+        })
+        .filter((m) => m.hay.includes(q));
+
+      if (!allMatches.length) return null;
+
+      // Raggruppa per macro sezione
+      const byCategory = new Map();
+      allMatches.forEach((m) => {
+        if (!byCategory.has(m.catSlug)) {
+          byCategory.set(m.catSlug, {
+            catSlug: m.catSlug,
+            catLabel: m.catLabel,
+            items: []
+          });
+        }
+        byCategory.get(m.catSlug).items.push(m);
+      });
+
+      // Controlla anche se esiste stesso titolo normalizzato in categorie diverse
+      const byNormTitle = new Map();
+      allMatches.forEach((m) => {
+        const norm = normalizeSeriesLookupTitle(m.title) || m.title.toLowerCase();
+        if (!byNormTitle.has(norm)) byNormTitle.set(norm, new Set());
+        byNormTitle.get(norm).add(m.catSlug);
+      });
+
+      const hasDuplicateTitleAcrossSections = Array.from(byNormTitle.values()).some((setCats) => setCats.size > 1);
+      const hasMultipleSections = byCategory.size > 1;
+      const hasOutsideScopedSection =
+        scopedCategory &&
+        scopedCategory !== "tutti" &&
+        Array.from(byCategory.keys()).some((c) => c !== scopedCategory);
+
+      if (!hasDuplicateTitleAcrossSections && !hasMultipleSections && !hasOutsideScopedSection) {
+        return null;
+      }
+
+      return {
+        query: queryText.trim(),
+        totalMatches: allMatches.length,
+        hasDuplicateTitleAcrossSections,
+        hasMultipleSections,
+        hasOutsideScopedSection,
+        sections: Array.from(byCategory.values())
+      };
+    }
+
+    function openHomonymPopup(report) {
+      if (!report || !report.sections || !report.sections.length) return;
+      lastHomonymReport = report;
+
+      const modal = document.getElementById("homonym-modal");
+      const titleEl = document.getElementById("homonym-modal-title");
+      const summaryEl = document.getElementById("homonym-modal-summary");
+      const groupsEl = document.getElementById("homonym-modal-groups");
+      if (!modal || !titleEl || !summaryEl || !groupsEl) return;
+
+      titleEl.textContent = `Risultati per "${report.query}" in ${report.sections.length} macro sezioni`;
+      summaryEl.innerHTML = report.hasDuplicateTitleAcrossSections
+        ? `Ho rilevato voci con nome simile o identico distribuite su <strong class="text-amber-300">${report.sections.length} macro sezioni</strong> diverse. Scegli direttamente la sezione o la singola scheda qui sotto per aprirla senza confusione:`
+        : `La ricerca <strong class="text-sky-300">"${report.query}"</strong> compare in <strong class="text-amber-300">${report.totalMatches}</strong> voci suddivise tra <strong class="text-amber-300">${report.sections.length} macro sezioni</strong>. Ecco dove si trovano:`;
+
+      groupsEl.innerHTML = report.sections.map((sec) => {
+        const sampleRows = sec.items.slice(0, 6).map((entry) => {
+          const albiNum = parseAlbiCount(entry.item.albi);
+          return `
+            <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-slate-950/75 border border-slate-800/90">
+              <div class="min-w-0">
+                <div class="font-bold text-white truncate">${entry.title}</div>
+                <div class="text-[11px] text-slate-400 truncate">Scheda: ${entry.sheet} • ${albiNum > 0 ? albiNum.toLocaleString("it-IT") + " albi" : "Albi N/D"}</div>
+              </div>
+              <button
+                type="button"
+                onclick="closeHomonymModal(); openModal(${entry.idx});"
+                class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-bold text-sky-200 shrink-0 transition"
+              >
+                Apri
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-200">
+                <i class="fa-solid fa-folder-open mr-1.5"></i>${sec.catLabel} (${sec.items.length})
+              </span>
+              <button
+                type="button"
+                onclick="closeHomonymModal(); jumpToSectionWithQuery('${sec.catSlug}', '${report.query.replace(/'/g, "\'")}');"
+                class="px-3 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 transition"
+              >
+                Vai in ${sec.catLabel} <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+            <div class="space-y-1.5">${sampleRows}</div>
+          </div>
+        `;
+      }).join("");
+
+      modal.style.display = "flex";
+    }
+
+    function closeHomonymModal() {
+      const modal = document.getElementById("homonym-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function openHomonymPopupFromBanner() {
+      if (lastHomonymReport) {
+        openHomonymPopup(lastHomonymReport);
+      }
+    }
+
+    function jumpToSectionWithQuery(catSlug, queryStr) {
+      currentCategory = catSlug || "tutti";
+      currentSheet = "";
+      cameFromSheets = false;
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("sheets-view").style.display = "none";
+      document.getElementById("catalog-view").style.display = "flex";
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) searchInput.value = queryStr || "";
+      updateSavedFilterButtonUI();
+      syncQuickChipsUI();
+      applyFilters();
+    }
+
+    function clearHomeSearch() {
+      const inp = document.getElementById("home-search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      handleHomeSearchInput();
+    }
+
+    function clearCatalogSearch() {
+      const inp = document.getElementById("search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      applyFilters();
+    }
+
+    function handleHomeSearchInput() {
+      const rawQ = document.getElementById("home-search-input")?.value || "";
+      const q = rawQ.trim().toLowerCase();
+      const clearBtn = document.getElementById("home-search-clear");
+      const resultsBox = document.getElementById("home-search-results");
+      const listBox = document.getElementById("home-search-list");
+      const countEl = document.getElementById("home-search-count");
+      const secPill = document.getElementById("home-search-sections-pill");
+      const banner = document.getElementById("home-homonym-banner");
+      const bannerTitle = document.getElementById("home-homonym-title");
+      const bannerDesc = document.getElementById("home-homonym-desc");
+      const bannerChips = document.getElementById("home-homonym-chips");
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !rawQ);
+      }
+
+      if (!q || q.length < 2) {
+        if (resultsBox) resultsBox.classList.add("hidden");
+        if (banner) banner.classList.add("hidden");
+        return;
+      }
+
+      const matches = catalogData
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const cleanTitle = formatExcelTitle(item.titolo);
+          const catSlug = classifyCategory(item);
+          const catLabel = getCategoryLabel(catSlug);
+          const hay = `${cleanTitle} ${item.scheda || ""} ${item.gruppo || ""} ${catLabel}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+      const report = findCrossSectionHomonyms(rawQ, "tutti");
+      if (report && banner && bannerTitle && bannerDesc && bannerChips) {
+        lastHomonymReport = report;
+        banner.classList.remove("hidden");
+        bannerTitle.textContent = report.hasDuplicateTitleAcrossSections
+          ? `Attenzione: "${report.query}" compare con nome simile/uguale in ${report.sections.length} macro sezioni!`
+          : `"${report.query}" è presente in ${report.sections.length} macro sezioni diverse`;
+        bannerDesc.textContent =
+          "Posizioni trovate: " +
+          report.sections.map((s) => `${s.catLabel} (${s.items.length})`).join(" • ");
+        bannerChips.innerHTML = report.sections
+          .map(
+            (s) => `
+            <button type="button" onclick="jumpToSectionWithQuery('${s.catSlug}', '${report.query.replace(/'/g, "\'")}');" class="px-2.5 py-1 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">
+              ${s.catLabel} (${s.items.length})
+            </button>
+          `
+          )
+          .join("");
+
+        const sig = `home:${q}:${report.sections.map((s) => `${s.catSlug}:${s.items.length}`).join("|")}`;
+        if (report.hasDuplicateTitleAcrossSections && shownHomonymSignature !== sig) {
+          shownHomonymSignature = sig;
+          openHomonymPopup(report);
+        }
+      } else if (banner) {
+        banner.classList.add("hidden");
+      }
+
+      if (resultsBox && listBox && countEl && secPill) {
+        resultsBox.classList.remove("hidden");
+        countEl.textContent = `${matches.length.toLocaleString("it-IT")} ${matches.length === 1 ? "risultato trovato" : "risultati trovati"}`;
+        const distinctCats = Array.from(new Set(matches.map(({ item }) => getCategoryLabel(classifyCategory(item)))));
+        secPill.textContent = distinctCats.length ? `Sezioni: ${distinctCats.join(", ")}` : "";
+
+        if (!matches.length) {
+          listBox.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-3">Nessuna serie trovata per "${rawQ.trim()}".</div>`;
+        } else {
+          listBox.innerHTML = matches.slice(0, 12).map(({ item, idx }) => {
+            const title = formatExcelTitle(item.titolo);
+            const catLabel = getCategoryLabel(classifyCategory(item));
+            const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+            return `
+              <button type="button" onclick="openModal(${idx})" class="text-left p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-sky-400/50 transition space-y-1">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 truncate">${catLabel}</div>
+                <div class="text-xs font-extrabold text-white truncate">${title}</div>
+                <div class="text-[11px] text-slate-400 truncate">Scheda: ${sheet}</div>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    function runHomeGlobalSearch() {
+      const rawQ = document.getElementById("home-search-input")?.value || "";
+      const q = rawQ.trim();
+      if (!q) {
+        openDirectCatalog("tutti");
+        return;
+      }
+      const report = findCrossSectionHomonyms(q, "tutti");
+      if (report && report.hasDuplicateTitleAcrossSections) {
+        openHomonymPopup(report);
+      }
+      jumpToSectionWithQuery("tutti", q);
+    }
+
+        function applyFilters() {
+      const rawQ = document.getElementById("search-input")?.value || "";
+      const q = rawQ.trim().toLowerCase();
+      const catClearBtn = document.getElementById("catalog-search-clear");
+      if (catClearBtn) catClearBtn.classList.toggle("hidden", !rawQ);
       const statusVal = document.getElementById("status-filter")?.value || "all";
       const readVal = document.getElementById("read-filter")?.value || "all";
       const linkVal = document.getElementById("link-filter")?.value || "all";
@@ -2045,6 +2595,44 @@
       const pTxt = document.getElementById("catalog-progress-text");
       if (pBar) pBar.style.width = `${perc}%`;
       if (pTxt) pTxt.textContent = `${perc}% (${readCount}/${totalCount} lette)`;
+
+      const catBanner = document.getElementById("catalog-homonym-banner");
+      const catBannerTitle = document.getElementById("catalog-homonym-title");
+      const catBannerDesc = document.getElementById("catalog-homonym-desc");
+      const catBannerChips = document.getElementById("catalog-homonym-chips");
+
+      if (q && q.length >= 2) {
+        const report = findCrossSectionHomonyms(rawQ, currentCategory);
+        if (report && catBanner && catBannerTitle && catBannerDesc && catBannerChips) {
+          lastHomonymReport = report;
+          catBanner.classList.remove("hidden");
+          catBannerTitle.textContent = report.hasDuplicateTitleAcrossSections
+            ? `Omonimia rilevata: "${report.query}" è presente in ${report.sections.length} macro sezioni`
+            : `"${report.query}" presente anche in altre macro sezioni (${report.sections.length})`;
+          catBannerDesc.textContent =
+            "Dove si trova: " +
+            report.sections.map((s) => `${s.catLabel} (${s.items.length})`).join(" • ");
+          catBannerChips.innerHTML = report.sections
+            .map(
+              (s) => `
+              <button type="button" onclick="jumpToSectionWithQuery('${s.catSlug}', '${report.query.replace(/'/g, "\'")}');" class="px-2.5 py-1 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">
+                ${s.catLabel} (${s.items.length})
+              </button>
+            `
+            )
+            .join("");
+
+          const sig = `cat:${currentCategory}:${q}:${report.sections.map((s) => `${s.catSlug}:${s.items.length}`).join("|")}`;
+          if (report.hasDuplicateTitleAcrossSections && shownHomonymSignature !== sig) {
+            shownHomonymSignature = sig;
+            openHomonymPopup(report);
+          }
+        } else if (catBanner) {
+          catBanner.classList.add("hidden");
+        }
+      } else if (catBanner) {
+        catBanner.classList.add("hidden");
+      }
 
       renderCatalogGrid(list);
     }
