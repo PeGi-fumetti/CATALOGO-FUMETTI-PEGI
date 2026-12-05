@@ -134,9 +134,9 @@
 
       <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
         <span>Anno Solare • PeGi</span>
-        <a href="https://t.me/DREAM_TEAM_PEGI" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 font-semibold">
-          <i class="fa-brands fa-telegram mr-1"></i>Telegram PeGi
-        </a>
+        <button type="button" onclick="contactSubscriptionInfo()" class="text-sky-400 hover:text-sky-300 font-semibold">
+          <i class="fa-brands fa-telegram mr-1"></i>Info &amp; Assistenza
+        </button>
       </div>
     </div>
   </div>
@@ -157,6 +157,9 @@
           </button>
           <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-extrabold text-sky-200 transition">
             <i class="fa-solid fa-graduation-cap mr-1"></i>Guida &amp; Simboli
+          </button>
+          <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-extrabold text-emerald-300 transition">
+            <i class="fa-solid fa-id-card mr-1"></i>Info Abbonamento
           </button>
         </div>
 
@@ -315,6 +318,33 @@
           </div>
         </div>
 
+        <!-- BOX INFO ABBONAMENTO RAPIDO -->
+        <div class="pegi-futuristic-frame rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-amber-400/40">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 text-xl shrink-0">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-black text-white uppercase tracking-wider">Info Abbonamento &amp; Rinnovo</h4>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">Anno Solare Active</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Validità standard: <strong>1° Gennaio — 31 Dicembre</strong>. Per rinnovo, attivazione o info serie scrivi a <strong>@Dream_Team_PeGi</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="openGuideModal()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-300 transition whitespace-nowrap">
+              <i class="fa-solid fa-book-open mr-1"></i>Dettagli Piano
+            </button>
+            <button type="button" onclick="contactSubscriptionInfo()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition whitespace-nowrap shadow-md shadow-amber-500/20">
+              <i class="fa-brands fa-telegram mr-1"></i>Contatta @Dream_Team_PeGi
+            </button>
+          </div>
+        </div>
+
         <!-- STATISTICHE SINTETICHE -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           <div class="pegi-futuristic-frame rounded-2xl p-3.5">
@@ -467,22 +497,40 @@
             <div id="pref-chips" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3">
-            <h4 class="text-xs font-black uppercase tracking-wider text-emerald-300">
-              <i class="fa-solid fa-paper-plane mr-1.5"></i>Richieste &amp; Segnalazioni
-            </h4>
-            <div class="flex gap-2">
-              <input
-                id="request-input"
-                type="text"
-                placeholder="Es. Segnala link o serie mancante..."
-                class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none px-3 py-2 text-xs text-white placeholder-slate-500"
-              />
-              <button type="button" onclick="submitUserRequest()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition">
-                Invia
-              </button>
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black uppercase tracking-wider text-emerald-300">
+                  <i class="fa-solid fa-paper-plane mr-1.5"></i>Richieste &amp; Segnalazioni
+                </h4>
+                <button type="button" onclick="exportUserRequests()" class="text-[10px] font-bold text-emerald-300 hover:text-emerald-200" title="Esporta file segnalazioni">
+                  <i class="fa-solid fa-download mr-1"></i>Esporta
+                </button>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  id="request-input"
+                  type="text"
+                  placeholder="Es. Segnala link, serie mancante o info abbonamento..."
+                  class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none px-3 py-2 text-xs text-white placeholder-slate-500"
+                />
+                <button type="button" onclick="submitUserRequest()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition">
+                  Invia
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="fillSubscriptionInfoRequest()" class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-bold text-amber-300 transition">
+                  <i class="fa-solid fa-circle-info mr-1"></i>Chiedi Info Abbonamento
+                </button>
+                <button type="button" onclick="contactSubscriptionInfo()" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[11px] font-bold text-sky-200 transition">
+                  <i class="fa-brands fa-telegram mr-1"></i>Scrivi a @Dream_Team_PeGi
+                </button>
+              </div>
+
+              <div id="request-list" class="space-y-1.5 text-xs text-slate-300 max-h-36 overflow-y-auto"></div>
             </div>
-            <div id="request-list" class="space-y-1.5 text-xs text-slate-300"></div>
           </div>
         </div>
       </section>
@@ -691,13 +739,15 @@
             <i class="fa-brands fa-telegram"></i> Community Telegram
           </a>
           <span>•</span>
-          <span class="text-slate-400">Firmato PeGi • Tutti i diritti riservati</span>
+          <button type="button" onclick="contactSubscriptionInfo()" class="text-amber-300 hover:text-amber-200 transition">
+            Info Abbonamento @Dream_Team_PeGi
+          </button>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- MODALE GUIDA RAPIDA E LEGENDA SIMBOLI PER ABBONATI -->
+  <!-- MODALE GUIDA RAPIDA, INFORMAZIONI ABBONAMENTO E LEGENDA SIMBOLI -->
   <div id="guide-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
     <div class="w-full max-w-3xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/80">
@@ -716,11 +766,12 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-300">
+        <!-- SEZIONE INFORMAZIONI ABBONAMENTO IN GUIDA -->
         <div class="rounded-2xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-amber-950/40 border border-amber-400/40 p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
             <div class="flex items-center gap-2">
               <i class="fa-solid fa-id-card text-amber-300 text-base"></i>
-              <span class="font-black text-white uppercase tracking-wider text-xs sm:text-sm">Il Tuo Piano Abbonamento</span>
+              <span class="font-black text-white uppercase tracking-wider text-xs sm:text-sm">Informazioni Abbonamento &amp; Rinnovo</span>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-[11px] uppercase tracking-wider">
               <i class="fa-solid fa-circle-check mr-1"></i>Anno Solare Attivo
@@ -730,22 +781,30 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
               <span class="text-slate-400 text-[10px] uppercase font-bold block">Tipologia</span>
-              <span class="font-extrabold text-sky-200">Abbonamento Annuale</span>
+              <span class="font-extrabold text-sky-200">Abbonamento Annuale Solare</span>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
               <span class="text-slate-400 text-[10px] uppercase font-bold block">Validità</span>
               <span class="font-extrabold text-amber-300">1 Gennaio — 31 Dicembre</span>
             </div>
             <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-              <span class="text-slate-400 text-[10px] uppercase font-bold block">Rinnovo</span>
-              <span class="font-extrabold text-emerald-300">Annuale (da rinnovare)</span>
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Supporto &amp; Rinnovi</span>
+              <span class="font-extrabold text-emerald-300">@Dream_Team_PeGi</span>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            <strong class="text-slate-200">Nota Rinnovo:</strong> La validità copre un singolo anno solare (dal 1° gennaio al 31 dicembre) ed è da rinnovare ogni anno per mantenere l'accesso attivo.
+
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            <strong class="text-white">Come funziona il rinnovo:</strong> L'abbonamento copre l'intero anno solare corrente. Per richiedere informazioni sui rinnovi, verificare lo stato del tuo piano o fare richieste mirate su canali e serie, contattaci direttamente su Telegram.
           </p>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button type="button" onclick="contactSubscriptionInfo()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-md">
+              <i class="fa-brands fa-telegram mr-1.5"></i>Richiedi Info Abbonamento a @Dream_Team_PeGi
+            </button>
+          </div>
         </div>
 
+        <!-- LEGENDA SIMBOLI -->
         <div class="space-y-3">
           <h4 class="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
             <i class="fa-solid fa-icons"></i>Legenda Simboli e Icone dell'Interfaccia
@@ -1104,6 +1163,21 @@
       window.__toastTimer = setTimeout(() => {
         box.classList.add("hidden");
       }, 3200);
+    }
+
+    function contactSubscriptionInfo(customMessage = "") {
+      const text = customMessage || "Ciao @Dream_Team_PeGi, vorrei maggiori informazioni sul mio abbonamento al Catalogo Fumetti PeGi e sui servizi disponibili.";
+      const url = `https://t.me/Dream_Team_PeGi?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function fillSubscriptionInfoRequest() {
+      const input = document.getElementById("request-input");
+      if (input) {
+        input.value = "Richiesta informazioni abbonamento annuale e rinnovo per @Dream_Team_PeGi";
+        input.focus();
+        showToast("Messaggio precompilato nel campo segnalazioni.");
+      }
     }
 
     function togglePasswordVisibility() {
@@ -1741,7 +1815,7 @@
       } catch (e) {}
       input.value = "";
       renderUserRequestsUI();
-      showToast("Segnalazione inviata con successo!");
+      showToast("Segnalazione registrata con successo!");
     }
 
     function renderUserRequestsUI() {
@@ -1757,11 +1831,64 @@
         list.innerHTML = `<span class="italic text-slate-500">Nessuna segnalazione inserita.</span>`;
         return;
       }
-      list.innerHTML = reqs.slice(0, 3).map((r) => `
-        <div class="border-b border-slate-800/60 pb-1">
-          <span class="text-[10px] text-emerald-300 font-bold">${r.date}:</span> ${r.text}
+      list.innerHTML = reqs.map((r, i) => `
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800/60 pb-1.5 pt-1">
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] text-emerald-300 font-bold">${r.date}:</span>
+            <span class="text-slate-200">${r.text}</span>
+          </div>
+          <button type="button" onclick="sendSingleRequestToTelegram(${i})" class="text-[10px] font-bold text-sky-300 hover:text-sky-200 shrink-0 ml-1" title="Invia su Telegram a @Dream_Team_PeGi">
+            <i class="fa-brands fa-telegram mr-0.5"></i>Invia
+          </button>
         </div>
       `).join("");
+    }
+
+    function sendSingleRequestToTelegram(index) {
+      let reqs = [];
+      try {
+        reqs = JSON.parse(localStorage.getItem(STORAGE_KEY_REQUESTS) || "[]");
+      } catch (e) {
+        reqs = [];
+      }
+      const item = reqs[index];
+      if (!item) return;
+      const msg = `Ciao @Dream_Team_PeGi, invio segnalazione dal Catalogo PeGi (${item.date}): "${item.text}"`;
+      contactSubscriptionInfo(msg);
+    }
+
+    function exportUserRequests() {
+      let reqs = [];
+      try {
+        reqs = JSON.parse(localStorage.getItem(STORAGE_KEY_REQUESTS) || "[]");
+      } catch (e) {
+        reqs = [];
+      }
+      if (!reqs.length) {
+        showToast("Nessuna segnalazione da esportare.");
+        return;
+      }
+      const lines = [
+        "=========================================",
+        "CATALOGO PEGI - LISTA RICHIESTE E SEGNALAZIONI",
+        `Esportato il: ${new Date().toLocaleString("it-IT")}`,
+        "=========================================",
+        ""
+      ];
+      reqs.forEach((r, idx) => {
+        lines.push(`${idx + 1}. [${r.date}] ${r.text}`);
+      });
+      const content = lines.join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-segnalazioni-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("File segnalazioni esportato!");
     }
 
     function renderContinueReadingUI() {
