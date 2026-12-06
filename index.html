@@ -56,7 +56,6 @@
       animation-play-state: paused;
     }
 
-    /* Scrollbar discreta */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -147,7 +146,7 @@
     <!-- BARRA SUPERIORE CONTROLLI -->
     <div class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <button type="button" onclick="showHome()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-extrabold text-white transition">
             <i class="fa-solid fa-house text-sky-400"></i>
             <span class="hidden sm:inline">Home</span>
@@ -155,10 +154,15 @@
           <button type="button" onclick="openRandomSeries()" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-amber-300 transition">
             <i class="fa-solid fa-shuffle mr-1"></i>Sorprendimi
           </button>
+          <button type="button" onclick="openCatalogHealthModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition flex items-center gap-1.5" title="Controlla stato e salute del catalogo">
+            <i class="fa-solid fa-heart-pulse text-emerald-300"></i>
+            <span>Salute Catalogo</span>
+            <span id="health-topbar-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-[10px] font-black text-emerald-200">OK</span>
+          </button>
           <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-extrabold text-sky-200 transition">
             <i class="fa-solid fa-graduation-cap mr-1"></i>Guida &amp; Simboli
           </button>
-          <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-extrabold text-emerald-300 transition">
+          <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
             <i class="fa-solid fa-id-card mr-1"></i>Info Abbonamento
           </button>
         </div>
@@ -387,7 +391,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Italiani -->
             <button type="button" onclick="openSheetsView('italiani')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-sky-400/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-italiani" src="https://placehold.co/120x160/0f172a/38bdf8?text=ITA" alt="Fumetti Italiani" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -398,7 +401,6 @@
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition"></i>
             </button>
 
-            <!-- Marvel - DC -->
             <button type="button" onclick="openSheetsView('marvel_dc')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-amber-400/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-marvel_dc" src="https://placehold.co/120x160/1e1b4b/fbbf24?text=M%2FDC" alt="Marvel DC" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -409,7 +411,6 @@
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-300 group-hover:translate-x-1 transition"></i>
             </button>
 
-            <!-- Manga -->
             <button type="button" onclick="openSheetsView('manga')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-cyan-400/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-manga" src="https://placehold.co/120x160/083344/22d3ee?text=MANGA" alt="Manga" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -420,7 +421,6 @@
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition"></i>
             </button>
 
-            <!-- Disney -->
             <button type="button" onclick="openSheetsView('disney')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-sky-400/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-disney" src="https://placehold.co/120x160/172554/93c5fd?text=DISNEY" alt="Walt Disney" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -431,7 +431,6 @@
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition"></i>
             </button>
 
-            <!-- Topolino -->
             <button type="button" onclick="openSheetsView('topolino')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-amber-300/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-topolino" src="https://placehold.co/120x160/451a03/fcd34d?text=TOPO" alt="Topolino" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -442,7 +441,6 @@
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-200 group-hover:translate-x-1 transition"></i>
             </button>
 
-            <!-- Glamour -->
             <button type="button" onclick="openSheetsView('glamour')" class="pegi-futuristic-frame rounded-2xl p-4 text-left hover:border-pink-400/70 transition flex items-center gap-4 group">
               <img id="cat-thumb-glamour" src="https://placehold.co/120x160/3b0764/f472b6?text=GLAM" alt="Glamour" class="w-16 h-22 object-cover rounded-xl border border-slate-700 shrink-0" />
               <div class="min-w-0 flex-1 space-y-1">
@@ -596,7 +594,6 @@
               </div>
             </div>
 
-            <!-- Barra Progresso Lettura Filtro Attivo -->
             <div class="space-y-1 pt-1">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="text-slate-400 font-semibold">Progresso lettura vista corrente</span>
@@ -608,7 +605,6 @@
             </div>
           </div>
 
-          <!-- Controlli Filtro e Ricerca -->
           <div class="pegi-futuristic-frame rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
             <div class="lg:col-span-4 relative">
               <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -665,7 +661,6 @@
             </div>
           </div>
 
-          <!-- Barra Densità Griglia -->
           <div class="flex items-center justify-between text-xs text-slate-400">
             <span>Densità griglia:</span>
             <div class="flex items-center gap-1.5">
@@ -679,7 +674,6 @@
           </div>
         </div>
 
-        <!-- Chip Filtri Rapidi -->
         <div class="max-w-7xl mx-auto w-full px-4 pt-1">
           <div id="quick-filter-chips" class="flex flex-wrap items-center gap-2 text-xs">
             <button type="button" data-qchip="all" onclick="applyQuickChip('all')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold transition">
@@ -703,7 +697,6 @@
           </div>
         </div>
 
-        <!-- Avviso Omonimia nel Catalogo -->
         <div class="max-w-7xl mx-auto w-full px-4 pt-2">
           <div id="catalog-homonym-banner" class="hidden rounded-2xl bg-amber-400/12 border border-amber-400/45 p-3.5 text-xs text-amber-100 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -720,7 +713,6 @@
           </div>
         </div>
 
-        <!-- Griglia Serie -->
         <div class="max-w-7xl mx-auto w-full px-4 pt-3">
           <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </div>
@@ -732,9 +724,13 @@
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="font-extrabold text-slate-200">Catalogo Fumetti PeGi</span>
-          <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-black text-amber-300">v2.5 • Annuale Solare</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-black text-amber-300">v2.6 • Salute Catalogo</span>
         </div>
         <div class="flex items-center gap-4 text-xs font-semibold">
+          <button type="button" onclick="openCatalogHealthModal()" class="text-emerald-300 hover:text-emerald-200 transition flex items-center gap-1">
+            <i class="fa-solid fa-heart-pulse"></i> Salute Catalogo
+          </button>
+          <span>•</span>
           <a href="https://t.me/DREAM_TEAM_PEGI" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 transition flex items-center gap-1">
             <i class="fa-brands fa-telegram"></i> Community Telegram
           </a>
@@ -745,6 +741,45 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- MODALE SALUTE DEL CATALOGO -->
+  <div id="health-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-4xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/85">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-lg">
+            <i class="fa-solid fa-heart-pulse"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-white">Salute del Catalogo</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Audit Link, Locandine, Metadati &amp; Esportazione</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeCatalogHealthModal()" aria-label="Chiudi salute catalogo" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div id="health-modal-body" class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200"></div>
+
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/85 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyHealthReportToClipboard()" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-extrabold text-sky-200 transition">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copia Report
+          </button>
+          <button type="button" onclick="exportHealthReportTxt()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition">
+            <i class="fa-solid fa-file-lines mr-1.5"></i>Esporta .TXT
+          </button>
+          <button type="button" onclick="exportHealthReportJson()" class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+            <i class="fa-solid fa-file-code mr-1.5"></i>Esporta .JSON
+          </button>
+        </div>
+        <button type="button" onclick="closeCatalogHealthModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-black text-white transition">
+          Chiudi
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- MODALE GUIDA RAPIDA, INFORMAZIONI ABBONAMENTO E LEGENDA SIMBOLI -->
@@ -766,7 +801,6 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-300">
-        <!-- SEZIONE INFORMAZIONI ABBONAMENTO IN GUIDA -->
         <div class="rounded-2xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-amber-950/40 border border-amber-400/40 p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
             <div class="flex items-center gap-2">
@@ -804,7 +838,6 @@
           </div>
         </div>
 
-        <!-- LEGENDA SIMBOLI -->
         <div class="space-y-3">
           <h4 class="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
             <i class="fa-solid fa-icons"></i>Legenda Simboli e Icone dell'Interfaccia
@@ -821,6 +854,13 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <i class="fa-solid fa-heart-pulse text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Salute del Catalogo</td>
+                    <td class="py-3 px-3.5 text-slate-400">Analizza link attivi/mancanti, locandine in fallback, albi a zero e consente di filtrare o esportare il report.</td>
+                  </tr>
                   <tr class="hover:bg-slate-900/40">
                     <td class="py-3 px-3.5 font-bold text-rose-400 whitespace-nowrap">
                       <i class="fa-solid fa-lock text-base"></i> / <i class="fa-solid fa-unlock-keyhole text-amber-300 text-base"></i>
@@ -848,41 +888,6 @@
                     </td>
                     <td class="py-3 px-3.5 font-extrabold text-white">Apri Canale Telegram</td>
                     <td class="py-3 px-3.5 text-slate-400">Apre direttamente il canale o il post Telegram dedicato alla serie selezionata.</td>
-                  </tr>
-                  <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-sky-300 whitespace-nowrap">
-                      <i class="fa-solid fa-shuffle text-base"></i>
-                    </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Sorprendimi</td>
-                    <td class="py-3 px-3.5 text-slate-400">Estrae e apre subito una serie casuale dal catalogo.</td>
-                  </tr>
-                  <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
-                      <i class="fa-solid fa-note-sticky text-base"></i>
-                    </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Nota Personale</td>
-                    <td class="py-3 px-3.5 text-slate-400">Appunto salvato in locale nella scheda della serie (es. numero albo raggiunto o volumi da recuperare).</td>
-                  </tr>
-                  <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
-                      <i class="fa-solid fa-triangle-exclamation text-base"></i>
-                    </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Avviso Omonimia</td>
-                    <td class="py-3 px-3.5 text-slate-400">Segnala quando un titolo o termine compare in più macro sezioni, permettendo di scegliere la sezione corretta.</td>
-                  </tr>
-                  <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
-                      <i class="fa-solid fa-file-lines text-base"></i>
-                    </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Log Diagnostica</td>
-                    <td class="py-3 px-3.5 text-slate-400">Esporta un file <code>.log</code> con gli eventi registrati e le eventuali locandine non trovate.</td>
-                  </tr>
-                  <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-slate-300 whitespace-nowrap">
-                      <i class="fa-solid fa-grip text-base text-sky-300"></i> / <i class="fa-solid fa-table-cells text-base text-slate-400"></i>
-                    </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Cambio Griglia</td>
-                    <td class="py-3 px-3.5 text-slate-400">Alterna tra vista locandine standard e vista compatta a più colonne.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1006,7 +1011,6 @@
     const STORAGE_KEY_NOTES = "pegi_series_notes_v1";
     const STORAGE_KEY_GRID_DENSITY = "pegi_grid_density_v1";
 
-    // === SISTEMA DI DIAGNOSTICA E ESPORTAZIONE LOG ===
     const DIAGNOSTIC_LOGS = [];
     const LOCANDINA_MISSING_LOG = new Set();
 
@@ -1147,6 +1151,7 @@
     let activeModalIndex = null;
     let lastHomonymReport = null;
     let shownHomonymSignature = "";
+    let lastHealthReport = null;
 
     function formatExcelTitle(rawTitle) {
       if (rawTitle === undefined || rawTitle === null) return "Titolo non disponibile";
@@ -1606,6 +1611,401 @@
       return getFallbackCover(cat, item.titolo);
     }
 
+    // === SALUTE DEL CATALOGO ===
+    function getSeriesIssueReasons(item, idx) {
+      const reasons = [];
+      const title = formatExcelTitle(item?.titolo);
+      const hasLink = Boolean(item?.link_telegram && String(item.link_telegram).trim());
+      const hasSheet = Boolean(item?.scheda && String(item.scheda).trim());
+      const hasGroup = Boolean(item?.gruppo && String(item.gruppo).trim());
+      const albiNum = parseAlbiCount(item?.albi);
+      const hasExplicitCover = Boolean(
+        (item?.locandina && String(item.locandina).trim()) ||
+        (item?.cover && String(item.cover).trim()) ||
+        (item?.immagine && String(item.immagine).trim())
+      );
+
+      if (!hasLink) reasons.push("Senza link Telegram");
+      if (!title || title === "Titolo non disponibile") reasons.push("Titolo mancante");
+      if (!hasSheet && !hasGroup) reasons.push("Scheda e gruppo mancanti");
+      if (albiNum <= 0) reasons.push("Albi non indicati / 0");
+      if (!hasExplicitCover) reasons.push("Locandina non esplicita (usa ricerca cartella/fallback)");
+
+      const candidates = buildLocandinaCandidates(item, idx);
+      const missingHit = candidates.some((c) => LOCANDINA_MISSING_LOG.has(c));
+      if (missingHit) reasons.push("Locandina non trovata nel log");
+
+      return reasons;
+    }
+
+    function getCatalogHealthReport() {
+      const totalSeries = catalogData.length;
+      let withLink = 0;
+      let withoutLink = 0;
+      let zeroOrMissingAlbi = 0;
+      let missingMeta = 0;
+      let totalAlbi = 0;
+
+      const byCategory = {
+        italiani: { label: getCategoryLabel("italiani"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        marvel_dc: { label: getCategoryLabel("marvel_dc"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        manga: { label: getCategoryLabel("manga"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        disney: { label: getCategoryLabel("disney"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        topolino: { label: getCategoryLabel("topolino"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        glamour: { label: getCategoryLabel("glamour"), total: 0, withLink: 0, noLink: 0, albi: 0 }
+      };
+
+      const problemSeries = [];
+      const noLinkSeries = [];
+
+      catalogData.forEach((item, idx) => {
+        const cat = classifyCategory(item);
+        const title = formatExcelTitle(item.titolo);
+        const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+        const hasLink = Boolean(item.link_telegram && String(item.link_telegram).trim());
+        const albiNum = parseAlbiCount(item.albi);
+        const hasSheetOrGroup = Boolean((item.scheda && String(item.scheda).trim()) || (item.gruppo && String(item.gruppo).trim()));
+
+        totalAlbi += albiNum;
+        if (byCategory[cat]) {
+          byCategory[cat].total += 1;
+          byCategory[cat].albi += albiNum;
+          if (hasLink) byCategory[cat].withLink += 1;
+          else byCategory[cat].noLink += 1;
+        }
+
+        if (hasLink) withLink += 1;
+        else {
+          withoutLink += 1;
+          noLinkSeries.push({ idx, title, sheet, cat, catLabel: getCategoryLabel(cat) });
+        }
+
+        if (albiNum <= 0) zeroOrMissingAlbi += 1;
+        if (!hasSheetOrGroup || !title || title === "Titolo non disponibile") missingMeta += 1;
+
+        const reasons = getSeriesIssueReasons(item, idx).filter(
+          (r) => r !== "Locandina non esplicita (usa ricerca cartella/fallback)"
+        );
+        if (reasons.length > 0) {
+          problemSeries.push({
+            idx,
+            title,
+            sheet,
+            cat,
+            catLabel: getCategoryLabel(cat),
+            reasons
+          });
+        }
+      });
+
+      const linkCoveragePct = totalSeries > 0 ? Math.round((withLink / totalSeries) * 100) : 0;
+      const metaCoveragePct = totalSeries > 0 ? Math.round(((totalSeries - missingMeta) / totalSeries) * 100) : 0;
+      const missingCoversLogged = LOCANDINA_MISSING_LOG.size;
+
+      // Calcolo punteggio salute 0-100
+      let score = 100;
+      if (totalSeries > 0) {
+        const noLinkRatio = withoutLink / totalSeries;
+        const noAlbiRatio = zeroOrMissingAlbi / totalSeries;
+        const missingCoverPenalty = Math.min(20, missingCoversLogged * 2);
+        score = Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round(100 - noLinkRatio * 45 - noAlbiRatio * 20 - missingCoverPenalty)
+          )
+        );
+      } else {
+        score = 0;
+      }
+
+      const report = {
+        generatedAt: new Date().toLocaleString("it-IT"),
+        totalSeries,
+        totalAlbi,
+        withLink,
+        withoutLink,
+        linkCoveragePct,
+        zeroOrMissingAlbi,
+        missingMeta,
+        metaCoveragePct,
+        missingCoversLogged,
+        missingCoversList: Array.from(LOCANDINA_MISSING_LOG),
+        score,
+        byCategory,
+        noLinkSeries,
+        problemSeries
+      };
+      lastHealthReport = report;
+      return report;
+    }
+
+    function updateHealthTopbarBadge() {
+      const badge = document.getElementById("health-topbar-badge");
+      if (!badge) return;
+      const r = getCatalogHealthReport();
+      badge.textContent = `${r.score}/100`;
+      if (r.score >= 80) {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-[10px] font-black text-emerald-200";
+      } else if (r.score >= 50) {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-amber-400/20 text-[10px] font-black text-amber-200";
+      } else {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-rose-500/20 text-[10px] font-black text-rose-200";
+      }
+    }
+
+    function openCatalogHealthModal() {
+      const modal = document.getElementById("health-modal");
+      const body = document.getElementById("health-modal-body");
+      if (!modal || !body) return;
+
+      const r = getCatalogHealthReport();
+      updateHealthTopbarBadge();
+
+      const scoreTone = r.score >= 80
+        ? "text-emerald-300 border-emerald-400/40 bg-emerald-500/10"
+        : (r.score >= 50 ? "text-amber-300 border-amber-400/40 bg-amber-400/10" : "text-rose-300 border-rose-400/40 bg-rose-500/10");
+
+      const categoryRows = Object.entries(r.byCategory).map(([key, c]) => {
+        const pct = c.total > 0 ? Math.round((c.withLink / c.total) * 100) : 0;
+        return `
+          <tr class="hover:bg-slate-900/50">
+            <td class="py-2.5 px-3 font-bold text-white">${c.label}</td>
+            <td class="py-2.5 px-3 text-slate-200">${c.total.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-amber-300 font-semibold">${c.albi.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">${c.withLink.toLocaleString("it-IT")} (${pct}%)</td>
+            <td class="py-2.5 px-3 text-rose-300 font-bold">${c.noLink.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="closeCatalogHealthModal(); openDirectCatalog('${key}');" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-bold text-sky-200 transition">
+                Apri Sezione
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const issuesPreview = r.problemSeries.slice(0, 12).map((p) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/90">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${p.title}</div>
+            <div class="text-[11px] text-amber-300 truncate">${p.reasons.join(" • ")}</div>
+            <div class="text-[10px] text-slate-400">${p.catLabel} • Scheda: ${p.sheet}</div>
+          </div>
+          <button type="button" onclick="closeCatalogHealthModal(); openModal(${p.idx});" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-sky-300 shrink-0 transition">
+            Scheda
+          </button>
+        </div>
+      `).join("");
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${scoreTone}">
+          <div>
+            <div class="text-[11px] font-black uppercase tracking-wider opacity-80">Indice Complessivo Salute Catalogo</div>
+            <div class="text-2xl font-black mt-0.5">${r.score} / 100</div>
+            <div class="text-xs opacity-85 mt-0.5">Ultimo audit: ${r.generatedAt} • ${r.totalSeries.toLocaleString("it-IT")} serie • ${r.totalAlbi.toLocaleString("it-IT")} albi</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="closeCatalogHealthModal(); filterCatalogNoLinks();" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-xs font-extrabold text-rose-200 transition">
+              <i class="fa-solid fa-link-slash mr-1"></i>Filtra Senza Link (${r.withoutLink})
+            </button>
+            <button type="button" onclick="closeCatalogHealthModal(); filterCatalogNeedsAttention();" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-xs font-extrabold text-amber-200 transition">
+              <i class="fa-solid fa-triangle-exclamation mr-1"></i>Serie da Verificare (${r.problemSeries.length})
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">Copertura Link</div>
+            <div class="text-xl font-black text-white mt-1">${r.linkCoveragePct}%</div>
+            <div class="text-[11px] text-slate-400">${r.withLink} attivi / ${r.withoutLink} mancanti</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">Completezza Metadati</div>
+            <div class="text-xl font-black text-white mt-1">${r.metaCoveragePct}%</div>
+            <div class="text-[11px] text-slate-400">${r.missingMeta} con dati scheda/titolo assenti</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Albi Non Indicati</div>
+            <div class="text-xl font-black text-white mt-1">${r.zeroOrMissingAlbi}</div>
+            <div class="text-[11px] text-slate-400">Serie con 0 o valore non numerico</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-rose-300">Locandine Mancanti</div>
+            <div class="text-xl font-black text-white mt-1">${r.missingCoversLogged}</div>
+            <div class="text-[11px] text-slate-400">Rilevate in questa sessione</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 text-xs font-black uppercase tracking-wider text-sky-300">
+            Dettaglio Salute per Macro Sezione
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-950/70 text-slate-400 border-b border-slate-800 uppercase font-black tracking-wider text-[10px]">
+                  <th class="py-2.5 px-3">Macro Sezione</th>
+                  <th class="py-2.5 px-3">Serie</th>
+                  <th class="py-2.5 px-3">Albi</th>
+                  <th class="py-2.5 px-3">Link Attivi</th>
+                  <th class="py-2.5 px-3">Senza Link</th>
+                  <th class="py-2.5 px-3 text-right">Azione</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60">${categoryRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-amber-300">
+              <i class="fa-solid fa-clipboard-check mr-1.5"></i>Voci con Criticità Rilevate (${r.problemSeries.length})
+            </h4>
+            <span class="text-[11px] text-slate-400">Anteprima prime 12 voci</span>
+          </div>
+          ${issuesPreview || `<div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-3.5 text-xs text-emerald-200 font-semibold">Nessuna criticità rilevata sulle serie analizzate.</div>`}
+        </div>
+      `;
+
+      modal.style.display = "flex";
+    }
+
+    function closeCatalogHealthModal() {
+      const modal = document.getElementById("health-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function filterCatalogNoLinks() {
+      openDirectCatalog("tutti", "");
+      applyQuickChip("no-link");
+      showToast("Filtro attivato: serie senza link Telegram.");
+    }
+
+    function filterCatalogNeedsAttention() {
+      const r = getCatalogHealthReport();
+      openDirectCatalog("tutti", "");
+      const grid = document.getElementById("catalog-grid");
+      if (!grid) return;
+      setGridDensity(gridDensity);
+
+      if (!r.problemSeries.length) {
+        showToast("Nessuna serie critica trovata!");
+        applyFilters();
+        return;
+      }
+
+      document.getElementById("catalog-header-scope").textContent = "Salute del Catalogo";
+      document.getElementById("catalog-header-title").textContent = `Serie da Verificare (${r.problemSeries.length})`;
+      document.getElementById("count-badge").textContent = String(r.problemSeries.length);
+
+      grid.innerHTML = r.problemSeries.map((p) => {
+        const item = catalogData[p.idx];
+        const cover = resolveCoverUrl(item, p.idx);
+        const fallback = getFallbackCover(p.cat, p.title);
+        return `
+          <article class="pegi-futuristic-frame rounded-2xl overflow-hidden flex flex-col justify-between border-amber-400/40">
+            <div>
+              <div onclick="openModal(${p.idx})" class="cursor-pointer relative aspect-[3/4] bg-slate-900 overflow-hidden">
+                <img
+                  src="${cover}"
+                  alt="${p.title.replace(/"/g, "&quot;")}"
+                  loading="lazy"
+                  data-cover-idx="0"
+                  data-cover-queue="${encodeURIComponent(JSON.stringify(buildLocandinaCandidates(item, p.idx)))}"
+                  onerror="applyCoverImageFallback(this, null, '${fallback}');"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-3.5 space-y-2">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 truncate">${p.catLabel}</div>
+                <h4 onclick="openModal(${p.idx})" class="cursor-pointer pegi-series-title line-clamp-2">${p.title}</h4>
+                <div class="text-[11px] text-rose-300 font-semibold space-y-0.5">
+                  ${p.reasons.map((rs) => `<div>• ${rs}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5 pt-1">
+              <button type="button" onclick="openModal(${p.idx})" class="w-full py-2 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+                Apri Scheda
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      showToast(`Mostrate ${r.problemSeries.length} serie da verificare.`);
+    }
+
+    function buildHealthReportText(r) {
+      const lines = [
+        "==========================================================",
+        "CATALOGO FUMETTI PEGI - REPORT SALUTE DEL CATALOGO",
+        `Data audit: ${r.generatedAt}`,
+        `Indice salute: ${r.score}/100`,
+        `Serie totali: ${r.totalSeries} | Albi totali: ${r.totalAlbi}`,
+        `Link attivi: ${r.withLink} (${r.linkCoveragePct}%) | Senza link: ${r.withoutLink}`,
+        `Completezza metadati: ${r.metaCoveragePct}% | Albi 0/N/D: ${r.zeroOrMissingAlbi}`,
+        `Locandine mancanti loggate: ${r.missingCoversLogged}`,
+        "==========================================================",
+        "",
+        "RIEPILOGO PER MACRO SEZIONE:"
+      ];
+
+      Object.values(r.byCategory).forEach((c) => {
+        lines.push(`- ${c.label}: ${c.total} serie | ${c.albi} albi | Link attivi: ${c.withLink} | Senza link: ${c.noLink}`);
+      });
+
+      if (r.problemSeries.length > 0) {
+        lines.push("", "SERIE CON CRITICITA' (prime 100):");
+        r.problemSeries.slice(0, 100).forEach((p, idx) => {
+          lines.push(`${idx + 1}. ${p.title} [${p.catLabel} / ${p.sheet}] -> ${p.reasons.join("; ")}`);
+        });
+      }
+
+      return lines.join("\n");
+    }
+
+    function copyHealthReportToClipboard() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const txt = buildHealthReportText(r);
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("Report Salute del Catalogo copiato negli appunti!");
+      }).catch(() => {
+        showToast("Impossibile copiare automaticamente il report.");
+      });
+    }
+
+    function exportHealthReportTxt() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const txt = buildHealthReportText(r);
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-salute-catalogo-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Report Salute (.TXT) scaricato!");
+    }
+
+    function exportHealthReportJson() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const jsonStr = JSON.stringify(r, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-salute-catalogo-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Report Salute (.JSON) scaricato!");
+    }
+
     function updateStatsAndCounts() {
       const totalSeries = catalogData.length;
 
@@ -1652,6 +2052,7 @@
       renderRecentViewsUI();
       renderContinueReadingUI();
       renderUserRequestsUI();
+      updateHealthTopbarBadge();
     }
 
     function buildTicker() {
