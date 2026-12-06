@@ -160,9 +160,9 @@
             <span id="health-topbar-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-[10px] font-black text-emerald-200">OK</span>
           </button>
           <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-extrabold text-sky-200 transition">
-            <i class="fa-solid fa-graduation-cap mr-1"></i>Guida &amp; Simboli
+            <i class="fa-solid fa-icons mr-1"></i>Guida &amp; Simboli
           </button>
-          <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+          <button type="button" onclick="openSubscriptionModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
             <i class="fa-solid fa-id-card mr-1"></i>Info Abbonamento
           </button>
         </div>
@@ -382,6 +382,28 @@
         </div>
 
         <!-- MACRO SEZIONI -->
+        
+        <!-- RIEPILOGO GLOBALE DI LETTURA SU TUTTO L'ARCHIVIO -->
+        <div class="pegi-futuristic-frame rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-sky-400/35">
+          <div class="space-y-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line text-emerald-300"></i>Progresso Globale Archivio
+            </div>
+            <div id="global-reading-summary" class="text-xs sm:text-sm font-extrabold text-white">
+              0 lette • 0 in lettura su 0 serie totali
+            </div>
+          </div>
+          <div class="w-full sm:w-64 space-y-1">
+            <div class="flex justify-between text-[11px] font-bold">
+              <span class="text-slate-400">Completamento totale</span>
+              <span id="global-reading-pct" class="text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+              <div id="global-reading-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
@@ -596,7 +618,7 @@
 
             <div class="space-y-1 pt-1">
               <div class="flex items-center justify-between text-[11px]">
-                <span class="text-slate-400 font-semibold">Progresso lettura vista corrente</span>
+                <div class="flex flex-wrap items-center gap-2"><span class="text-slate-400 font-semibold">Progresso lettura vista corrente</span><span id="catalog-global-reading-pill" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-sky-300">Globale: 0 lette • 0 in lettura</span></div>
                 <span id="catalog-progress-text" class="font-extrabold text-emerald-300">0% (0/0 lette)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
@@ -783,16 +805,17 @@
   </div>
 
   <!-- MODALE GUIDA RAPIDA, INFORMAZIONI ABBONAMENTO E LEGENDA SIMBOLI -->
+  <!-- MODALE GUIDA RAPIDA E LEGENDA SIMBOLI COMPLETA -->
   <div id="guide-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
     <div class="w-full max-w-3xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/80">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
-            <i class="fa-solid fa-graduation-cap"></i>
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 text-lg">
+            <i class="fa-solid fa-icons"></i>
           </div>
           <div>
-            <h3 class="text-lg font-black text-white">Guida Abbonati &amp; Legenda Simboli</h3>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Manuale Utente • Catalogo PeGi</span>
+            <h3 class="text-lg font-black text-white">Guida &amp; Legenda Simboli Completa</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Spiegazione di tutti i tasti, badge e icone del Catalogo</span>
           </div>
         </div>
         <button type="button" onclick="closeGuideModal()" aria-label="Chiudi guida" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
@@ -801,46 +824,9 @@
       </div>
 
       <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-300">
-        <div class="rounded-2xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-amber-950/40 border border-amber-400/40 p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
-            <div class="flex items-center gap-2">
-              <i class="fa-solid fa-id-card text-amber-300 text-base"></i>
-              <span class="font-black text-white uppercase tracking-wider text-xs sm:text-sm">Informazioni Abbonamento &amp; Rinnovo</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-[11px] uppercase tracking-wider">
-              <i class="fa-solid fa-circle-check mr-1"></i>Anno Solare Attivo
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-              <span class="text-slate-400 text-[10px] uppercase font-bold block">Tipologia</span>
-              <span class="font-extrabold text-sky-200">Abbonamento Annuale Solare</span>
-            </div>
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-              <span class="text-slate-400 text-[10px] uppercase font-bold block">Validità</span>
-              <span class="font-extrabold text-amber-300">1 Gennaio — 31 Dicembre</span>
-            </div>
-            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-              <span class="text-slate-400 text-[10px] uppercase font-bold block">Supporto &amp; Rinnovi</span>
-              <span class="font-extrabold text-emerald-300">@Dream_Team_PeGi</span>
-            </div>
-          </div>
-
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            <strong class="text-white">Come funziona il rinnovo:</strong> L'abbonamento copre l'intero anno solare corrente. Per richiedere informazioni sui rinnovi, verificare lo stato del tuo piano o fare richieste mirate su canali e serie, contattaci direttamente su Telegram.
-          </p>
-
-          <div class="pt-1 flex flex-wrap gap-2">
-            <button type="button" onclick="contactSubscriptionInfo()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-md">
-              <i class="fa-brands fa-telegram mr-1.5"></i>Richiedi Info Abbonamento a @Dream_Team_PeGi
-            </button>
-          </div>
-        </div>
-
         <div class="space-y-3">
           <h4 class="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
-            <i class="fa-solid fa-icons"></i>Legenda Simboli e Icone dell'Interfaccia
+            <i class="fa-solid fa-layer-group"></i>Simboli &amp; Tasti Principali
           </h4>
 
           <div class="rounded-2xl border border-slate-800 overflow-hidden">
@@ -848,46 +834,85 @@
               <table class="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-800 uppercase font-black tracking-wider text-[10px]">
-                    <th class="py-3 px-3.5">Icona / Simbolo</th>
+                    <th class="py-3 px-3.5">Icona / Badge</th>
                     <th class="py-3 px-3.5">Nome Funzione</th>
                     <th class="py-3 px-3.5">Azione &amp; Significato</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800/60 text-slate-300">
                   <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-violet-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/40 text-[10px] font-black uppercase text-violet-200">🎧 Audio</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Formato Audiolibro</td>
+                    <td class="py-3 px-3.5 text-slate-400">Indica che la serie è un contenuto audio/audible. Non penalizza l'indice di salute anche se ha 0 albi cartacei.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
                     <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
                       <i class="fa-solid fa-heart-pulse text-base"></i>
                     </td>
                     <td class="py-3 px-3.5 font-extrabold text-white">Salute del Catalogo</td>
-                    <td class="py-3 px-3.5 text-slate-400">Analizza link attivi/mancanti, locandine in fallback, albi a zero e consente di filtrare o esportare il report.</td>
+                    <td class="py-3 px-3.5 text-slate-400">Analizza l'integrità dei dati: link attivi/mancanti, locandine non trovate e metadati delle 3.859 serie.</td>
                   </tr>
                   <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-rose-400 whitespace-nowrap">
-                      <i class="fa-solid fa-lock text-base"></i> / <i class="fa-solid fa-unlock-keyhole text-amber-300 text-base"></i>
+                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
+                      <i class="fa-solid fa-shuffle text-base"></i>
                     </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Accesso Riservato</td>
-                    <td class="py-3 px-3.5 text-slate-400">Sblocca il catalogo con il codice abbonati attivo o blocca rapidamente la sessione.</td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Sorprendimi</td>
+                    <td class="py-3 px-3.5 text-slate-400">Apre casualmente la scheda di una serie dall'intero archivio per scoprirne di nuove.</td>
                   </tr>
                   <tr class="hover:bg-slate-900/40">
                     <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
                       <i class="fa-solid fa-star text-base"></i> / <i class="fa-regular fa-star text-base text-slate-400"></i>
                     </td>
                     <td class="py-3 px-3.5 font-extrabold text-white">Preferiti (Salva)</td>
-                    <td class="py-3 px-3.5 text-slate-400">Salva una serie nei preferiti e filtrala in qualsiasi momento con il tasto <em>"Solo Salvate"</em>.</td>
+                    <td class="py-3 px-3.5 text-slate-400">Salva la serie nei preferiti. Usa poi il filtro con l'icona stella per mostrare solo quelle salvate.</td>
                   </tr>
                   <tr class="hover:bg-slate-900/40">
-                    <td class="py-3 px-3.5 font-bold text-sky-300 whitespace-nowrap">
-                      <i class="fa-solid fa-book-open-reader text-base text-amber-300"></i> 📌 📖 ✅
+                    <td class="py-3 px-3.5 font-bold whitespace-nowrap">
+                      📌 / 📖 / ✅
                     </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Stato Lettura</td>
-                    <td class="py-3 px-3.5 text-slate-400">Imposta 📌 <em>Da leggere</em>, 📖 <em>In lettura</em> o ✅ <em>Letto</em>: aggiorna la barra progresso e la sezione <em>Continua a leggere</em>.</td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Stato Lettura Personale</td>
+                    <td class="py-3 px-3.5 text-slate-400">
+                      <strong>📌 Da leggere:</strong> serie salvata per dopo.<br/>
+                      <strong>📖 In lettura:</strong> compare nel blocco <em>Continua a leggere</em>.<br/>
+                      <strong>✅ Letto:</strong> incrementa le barre di completamento.
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[10px] font-black uppercase text-amber-200">In corso</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Stato Pubblicazione</td>
+                    <td class="py-3 px-3.5 text-slate-400">La serie è attualmente ancora in corso di pubblicazione nei canali.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-black uppercase text-emerald-200">Completa</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Serie Conclusa</td>
+                    <td class="py-3 px-3.5 text-slate-400">La serie è completa di tutti gli albi previsti nell'archivio.</td>
                   </tr>
                   <tr class="hover:bg-slate-900/40">
                     <td class="py-3 px-3.5 font-bold text-sky-400 whitespace-nowrap">
                       <i class="fa-brands fa-telegram text-base"></i>
                     </td>
-                    <td class="py-3 px-3.5 font-extrabold text-white">Apri Canale Telegram</td>
-                    <td class="py-3 px-3.5 text-slate-400">Apre direttamente il canale o il post Telegram dedicato alla serie selezionata.</td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Link Telegram Direct</td>
+                    <td class="py-3 px-3.5 text-slate-400">Apre direttamente il canale o il post dedicato alla serie specifica su Telegram.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-sky-300 whitespace-nowrap">
+                      <i class="fa-solid fa-grip text-base"></i> / <i class="fa-solid fa-table-cells text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Densità Griglia (Standard / Compatta)</td>
+                    <td class="py-3 px-3.5 text-slate-400">Permette di cambiare la visualizzazione delle schede nel catalogo: <strong>Standard</strong> (icone grandi e dettagliate) oppure <strong>Compatta</strong> (griglia a più colonne per consultazione rapida).</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <i class="fa-solid fa-file-import text-base"></i> / <i class="fa-solid fa-file-lines text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Import / Export Diagnostica</td>
+                    <td class="py-3 px-3.5 text-slate-400">Carica un file JSON personalizzato aggiornato o scarica i file .log di diagnostica in tempo reale.</td>
                   </tr>
                 </tbody>
               </table>
@@ -899,6 +924,70 @@
       <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex justify-end">
         <button type="button" onclick="closeGuideModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
           Ho Capito, Torna al Catalogo!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DETTAGLIATO INFO ABBONAMENTO -->
+  <div id="subscription-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/80">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-white">Informazioni Abbonamento &amp; Rinnovo</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Dettagli Piano Abbonati • Catalogo PeGi</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeSubscriptionModal()" aria-label="Chiudi abbonamento" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300">
+        <div class="rounded-2xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-amber-950/40 border border-amber-400/40 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <span class="font-black text-white uppercase tracking-wider text-xs sm:text-sm">Stato Attuale del Piano</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs uppercase tracking-wider">
+              <i class="fa-solid fa-circle-check mr-1"></i>Anno Solare Attivo
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Tipologia Accesso</span>
+              <span class="font-extrabold text-sky-200">Abbonamento Annuale Solare</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Periodo Validità</span>
+              <span class="font-extrabold text-amber-300">1° Gennaio — 31 Dicembre</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Assistenza Diretta</span>
+              <span class="font-extrabold text-emerald-300">@Dream_Team_PeGi</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-slate-300 text-xs leading-relaxed">
+            <p>
+              <strong class="text-white">Come funziona l'abbonamento:</strong> L'accesso copre l'intero anno solare con aggiornamenti costanti dei canali e dell'archivio delle serie.
+            </p>
+            <p>
+              Per richiedere la proroga, il rinnovo per il nuovo anno, verificare la scadenza del tuo profilo o fare richieste su nuove serie, contatta direttamente il supporto ufficiale su Telegram.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="contactSubscriptionInfo()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-md shadow-amber-500/20">
+          <i class="fa-brands fa-telegram mr-1.5"></i>Contatta @Dream_Team_PeGi su Telegram
+        </button>
+        <button type="button" onclick="closeSubscriptionModal()" class="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-black text-white transition">
+          Chiudi
         </button>
       </div>
     </div>
@@ -1225,6 +1314,15 @@
       document.getElementById("lock-screen").style.display = "none";
       document.getElementById("app-shell").style.display = "flex";
       showHome();
+    }
+
+    
+    function openSubscriptionModal() {
+      document.getElementById("subscription-modal").style.display = "flex";
+    }
+
+    function closeSubscriptionModal() {
+      document.getElementById("subscription-modal").style.display = "none";
     }
 
     function openGuideModal() {
@@ -1612,6 +1710,15 @@
     }
 
     // === SALUTE DEL CATALOGO ===
+    
+    function isAudioSeries(item) {
+      const title = formatExcelTitle(item?.titolo || "").toLowerCase();
+      const sheet = String(item?.scheda || "").toLowerCase();
+      const group = String(item?.gruppo || "").toLowerCase();
+      const blob = `${title} ${sheet} ${group}`;
+      return /\b(audible|audiolibro|audiolibri|audio)\b/i.test(blob);
+    }
+
     function getSeriesIssueReasons(item, idx) {
       const reasons = [];
       const title = formatExcelTitle(item?.titolo);
@@ -1628,7 +1735,7 @@
       if (!hasLink) reasons.push("Senza link Telegram");
       if (!title || title === "Titolo non disponibile") reasons.push("Titolo mancante");
       if (!hasSheet && !hasGroup) reasons.push("Scheda e gruppo mancanti");
-      if (albiNum <= 0) reasons.push("Albi non indicati / 0");
+      if (albiNum <= 0 && !isAudioSeries(item)) reasons.push("Albi non indicati / 0");
       if (!hasExplicitCover) reasons.push("Locandina non esplicita (usa ricerca cartella/fallback)");
 
       const candidates = buildLocandinaCandidates(item, idx);
@@ -1680,7 +1787,7 @@
           noLinkSeries.push({ idx, title, sheet, cat, catLabel: getCategoryLabel(cat) });
         }
 
-        if (albiNum <= 0) zeroOrMissingAlbi += 1;
+        if (albiNum <= 0 && !isAudioSeries(item)) zeroOrMissingAlbi += 1;
         if (!hasSheetOrGroup || !title || title === "Titolo non disponibile") missingMeta += 1;
 
         const reasons = getSeriesIssueReasons(item, idx).filter(
@@ -2053,6 +2160,7 @@
       renderContinueReadingUI();
       renderUserRequestsUI();
       updateHealthTopbarBadge();
+      updateGlobalReadingUI();
     }
 
     function buildTicker() {
@@ -2292,7 +2400,37 @@
       showToast("File segnalazioni esportato!");
     }
 
+    
+    function updateGlobalReadingUI() {
+      const total = catalogData.length;
+      let readTotal = 0;
+      let inReadingTotal = 0;
+
+      catalogData.forEach((item, idx) => {
+        const key = getSeriesUniqueKey(item, idx);
+        const st = readStatuses[key];
+        if (st === "letto") readTotal += 1;
+        else if (st === "in_lettura") inReadingTotal += 1;
+      });
+
+      const pct = total > 0 ? Math.round((readTotal / total) * 100) : 0;
+      const sumEl = document.getElementById("global-reading-summary");
+      const pctEl = document.getElementById("global-reading-pct");
+      const barEl = document.getElementById("global-reading-bar");
+      const catPill = document.getElementById("catalog-global-reading-pill");
+
+      if (sumEl) {
+        sumEl.textContent = `${readTotal.toLocaleString("it-IT")} lette • ${inReadingTotal.toLocaleString("it-IT")} in lettura su ${total.toLocaleString("it-IT")} serie totali`;
+      }
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (catPill) {
+        catPill.textContent = `Globale: ${readTotal.toLocaleString("it-IT")} lette • ${inReadingTotal.toLocaleString("it-IT")} in lettura (${pct}%)`;
+      }
+    }
+
     function renderContinueReadingUI() {
+      updateGlobalReadingUI();
       const box = document.getElementById("continue-reading-container");
       const countEl = document.getElementById("continue-reading-count");
       if (!box) return;
@@ -3005,6 +3143,7 @@
       const pTxt = document.getElementById("catalog-progress-text");
       if (pBar) pBar.style.width = `${perc}%`;
       if (pTxt) pTxt.textContent = `${perc}% (${readCount}/${totalCount} lette)`;
+      updateGlobalReadingUI();
 
       const catBanner = document.getElementById("catalog-homonym-banner");
       const catBannerTitle = document.getElementById("catalog-homonym-title");
@@ -3066,6 +3205,8 @@
         const cover = resolveCoverUrl(item, idx);
         const fallback = getFallbackCover(classifyCategory(item), cleanTitle);
         const isOngoing = item.stato === "in-corso";
+        const isAudio = isAudioSeries(item);
+        const audioBadge = isAudio ? `<span class="px-2 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/40 text-[10px] font-black uppercase text-violet-200">🎧 Audio</span>` : "";
         const statusBadge = isOngoing
           ? `<span class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[10px] font-black uppercase text-amber-200">In corso</span>`
           : `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-black uppercase text-emerald-200">Completa</span>`;
@@ -3116,7 +3257,7 @@
 
               <div class="p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                  ${statusBadge}
+                  <div class="flex items-center gap-1 flex-wrap">${statusBadge}${audioBadge}</div>
                   <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-400/30 text-[10px] font-bold text-indigo-200 truncate max-w-[140px]" title="Macro Sezione: ${catLabel}">
                     ${catLabel}
                   </span>
@@ -3193,7 +3334,9 @@
       imgEl.src = modalCandidates.length > 0 ? modalCandidates[0] : fallback;
 
       const isOngoing = item.stato === "in-corso";
+      const isAudioModal = isAudioSeries(item);
       document.getElementById("modal-badges").innerHTML = `
+        ${isAudioModal ? `<span class="px-2.5 py-1 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs font-bold">🎧 Audiolibro / Audio</span>` : ""}
         <span class="px-2.5 py-1 rounded-xl ${isOngoing ? "bg-amber-400/20 border border-amber-400/40 text-amber-200" : "bg-emerald-500/15 border border-emerald-400/35 text-emerald-200"} text-xs font-bold">
           ${item.stato_testo || (isOngoing ? "In corso" : "Completa")}
         </span>
