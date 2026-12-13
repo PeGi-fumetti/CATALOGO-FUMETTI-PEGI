@@ -3,54 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catalogo Fumetti PeGi v2.5</title>
+  <title>Catalogo Fumetti PeGi</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap');
+
     body {
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #020617;
       color: #f8fafc;
       overflow-x: hidden;
     }
 
-    .pegi-glow-text {
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.55), 0 0 28px rgba(14, 165, 233, 0.25);
-    }
-
-    /* Stile unificato futuristico e brillante per tutti i titoli di serie e schede */
-    .pegi-series-title,
-    .pegi-modal-series-title,
-    .pegi-catalog-banner-title {
-      font-family: "Orbitron", "Inter", system-ui, sans-serif;
-      font-size: 0.96rem;
-      line-height: 1.35;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 52%, #fde68a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
-
-    .pegi-series-title:hover,
-    .pegi-modal-series-title:hover {
-      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 45%, #fbbf24 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.7));
-    }
-
     .pegi-futuristic-frame {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(12, 74, 110, 0.35) 55%, rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 0 24px rgba(14, 165, 233, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 12px 32px -12px rgba(2, 132, 199, 0.22);
+    }
+
+    .pegi-brand-title {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+    }
+
+    .pegi-series-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #f8fafc;
+    }
+
+    .pegi-modal-series-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #ffffff;
     }
 
     @keyframes tickerScroll {
@@ -58,590 +45,805 @@
       100% { transform: translateX(-50%); }
     }
 
-    .ticker-track {
+    .pegi-ticker-track {
       display: inline-flex;
+      gap: 2.5rem;
       white-space: nowrap;
       animation: tickerScroll 36s linear infinite;
     }
 
-    .ticker-track:hover {
+    .pegi-ticker-track:hover {
       animation-play-state: paused;
+    }
+
+    /* === LOCANDINE RANDOM FUTURISTICHE NELLE MACRO SEZIONI (SOLO HOME) === */
+    @keyframes pegiScanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(260%); }
+    }
+
+    @keyframes pegiPulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.22), inset 0 0 12px rgba(56, 189, 248, 0.08); }
+      50% { box-shadow: 0 0 28px rgba(34, 211, 238, 0.38), inset 0 0 16px rgba(251, 191, 36, 0.12); }
+    }
+
+    .pegi-macro-card-futuristic {
+      position: relative;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.99));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: 0 14px 34px -12px rgba(2, 132, 199, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: pegiPulseGlow 4.5s ease-in-out infinite;
+    }
+
+    .pegi-macro-card-futuristic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.55), rgba(34, 211, 238, 0.15), rgba(251, 191, 36, 0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .pegi-macro-poster-box {
+      position: relative;
+      width: 5.25rem; /* 84px */
+      height: 7.25rem; /* 116px - stesse dimensioni uniformi su tutte le 6 macro sezioni */
+      border-radius: 0.875rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: #020617;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .pegi-macro-poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .pegi-macro-card-futuristic:hover .pegi-macro-poster-box img {
+      transform: scale(1.07);
+      filter: contrast(1.06) saturate(1.12);
+    }
+
+    .pegi-macro-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 36%;
+      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), transparent);
+      animation: pegiScanline 3.8s linear infinite;
+      pointer-events: none;
+    }
+
+    .pegi-macro-hud-corner {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 2;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(2, 6, 23, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- SCHERMATA DI ACCESSO CON PASSWORD -->
-  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-md">
-    <div class="w-full max-w-md pegi-futuristic-frame rounded-3xl p-6 sm:p-8 text-center space-y-6">
-      <div class="flex flex-col items-center gap-3">
-        <img
-          data-asset="logo"
-          src="assets/logo.jpg"
-          alt="Logo Fumetti PeGi"
-          onerror="handleAssetError(this, 'logo', 'https://placehold.co/96x96/0f172a/38bdf8?text=PeGi');"
-          class="w-20 h-20 rounded-2xl object-cover border-2 border-sky-400/50 shadow-lg shadow-sky-500/20"
-        />
+  <!-- SCHERMATA DI BLOCCO ACCESSO ABBONATI -->
+  <div id="lock-screen" style="display: flex;" class="min-h-screen items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-950/60 via-slate-950 to-slate-950">
+    <div class="w-full max-w-md pegi-futuristic-frame rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <div class="w-20 h-20 rounded-2xl overflow-hidden border border-sky-400/40 bg-slate-900 shadow-lg shadow-sky-500/10">
+          <img
+            src="assets/logo.jpg"
+            data-asset-idx="0"
+            onerror="handleAssetError(this, 'logo')"
+            alt="Logo PeGi"
+            class="w-full h-full object-cover"
+          />
+        </div>
         <div>
-          <span class="text-[11px] font-black uppercase tracking-[0.22em] text-amber-300">Accesso Riservato</span>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent pegi-glow-text mt-1">
-            Catalogo Fumetti PeGi
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Inserisci la password abbonati per sbloccare il catalogo</p>
+          <span class="px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[10px] font-black uppercase tracking-widest text-amber-300">
+            Area Riservata Abbonati
+          </span>
+          <h1 class="pegi-brand-title text-2xl font-black text-white mt-2">CATALOGO FUMETTI PEGI</h1>
+          <p class="text-xs text-slate-400 mt-1">Inserisci il codice di accesso annuale per sbloccare l'archivio.</p>
         </div>
       </div>
 
-      <form id="unlock-form" onsubmit="handleUnlock(event)" class="space-y-4 text-left">
-        <div>
-          <label for="password-input" class="block text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">
-            Password di accesso
+      <form onsubmit="handleUnlock(event)" class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="password-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Codice Accesso
           </label>
           <div class="relative">
             <input
               id="password-input"
               type="password"
               autocomplete="current-password"
-              placeholder="Inserisci password..."
-              class="w-full rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:outline-none px-4 py-3 pr-12 text-sm text-white placeholder-slate-500"
+              placeholder="Inserisci codice..."
+              class="w-full rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:outline-none pl-4 pr-11 py-3 text-sm text-white placeholder-slate-500"
             />
             <button
               type="button"
               onclick="togglePasswordVisibility()"
               aria-label="Mostra o nascondi password"
-              class="absolute right-3 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-sky-300 transition"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
             >
               <i id="eye-icon" class="fa-solid fa-eye"></i>
             </button>
           </div>
-          <p id="lock-error" class="text-xs text-rose-400 font-semibold mt-2 hidden">
-            Password non valida. Riprova.
+          <p id="lock-error" class="hidden text-xs font-bold text-rose-400 pt-1">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>Codice non valido. Riprova.
           </p>
         </div>
 
         <button
           type="submit"
-          class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-400 to-amber-400 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 hover:brightness-110 active:scale-[0.99] transition"
+          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-lg shadow-sky-500/20"
         >
           <i class="fa-solid fa-unlock-keyhole mr-2"></i>Sblocca Catalogo
         </button>
       </form>
+
+      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+        <span>Anno Solare • PeGi</span>
+        <button type="button" onclick="contactSubscriptionInfo()" class="text-sky-400 hover:text-sky-300 font-semibold">
+          <i class="fa-brands fa-telegram mr-1"></i>Info &amp; Assistenza
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- APPLICAZIONE PRINCIPALE -->
+  <!-- SHELL APPLICAZIONE PRINCIPALE -->
   <div id="app-shell" style="display: none;" class="min-h-screen flex flex-col">
 
-    <!-- HEADER SUPERIORE -->
-    <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onclick="showHome()" class="flex items-center gap-3 text-left group">
-          <img
-            data-asset="logo"
-            src="assets/logo.jpg"
-            alt="Logo PeGi"
-            onerror="handleAssetError(this, 'logo', 'https://placehold.co/48x48/0f172a/38bdf8?text=PG');"
-            class="w-11 h-11 rounded-xl object-cover border border-sky-400/40 group-hover:border-amber-300 transition"
-          />
-          <div>
-            <span class="block text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">Archivio Digitale • v2.5</span>
-            <span class="text-base sm:text-lg font-black tracking-wide bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent pegi-glow-text">
-              Fumetti PeGi
-            </span>
-          </div>
-        </button>
-
-        <!-- Simulatore dispositivo (PC / Tablet / Mobile) -->
-        <div class="hidden md:flex items-center gap-1 bg-slate-900/90 border border-slate-800 rounded-2xl p-1">
-          <button type="button" id="vp-desktop" onclick="setViewport('desktop')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
-            <i class="fa-solid fa-desktop mr-1"></i>PC
+    <!-- BARRA SUPERIORE CONTROLLI -->
+    <div class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="showHome()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-extrabold text-white transition">
+            <i class="fa-solid fa-house text-sky-400"></i>
+            <span class="hidden sm:inline">Home</span>
           </button>
-          <button type="button" id="vp-tablet" onclick="setViewport('tablet')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
-            <i class="fa-solid fa-tablet-screen-button mr-1"></i>Tablet
+          <button type="button" onclick="openRandomSeries()" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-amber-300 transition">
+            <i class="fa-solid fa-shuffle mr-1"></i>Sorprendimi
           </button>
-          <button type="button" id="vp-mobile" onclick="setViewport('mobile')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
-            <i class="fa-solid fa-mobile-screen-button mr-1"></i>Mobile
+          <button type="button" onclick="openCatalogHealthModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition flex items-center gap-1.5" title="Controlla stato e salute del catalogo">
+            <i class="fa-solid fa-heart-pulse text-emerald-300"></i>
+            <span>Salute Catalogo</span>
+            <span id="health-topbar-badge" class="px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-[10px] font-black text-emerald-200">OK</span>
+          </button>
+          <button type="button" onclick="openGuideModal()" class="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-xs font-extrabold text-sky-200 transition">
+            <i class="fa-solid fa-icons mr-1"></i>Guida &amp; Simboli
+          </button>
+          <button type="button" onclick="openSubscriptionModal()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+            <i class="fa-solid fa-id-card mr-1"></i>Info Abbonamento
           </button>
         </div>
 
         <div class="flex items-center gap-2">
-          <button type="button" onclick="openGuideModal()" class="px-3 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-xs font-bold text-amber-300 transition">
-            <i class="fa-solid fa-circle-info mr-1.5"></i>Guida
-          </button>
-          <label class="cursor-pointer px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-300 transition">
-            <i class="fa-solid fa-file-import mr-1.5"></i>Carica JSON
-            <input type="file" id="json-file-input" accept=".json" onchange="handleJsonUpload(event)" class="hidden" />
-          </label>
-          <button type="button" onclick="downloadDiagnosticLog()" title="Scarica file di diagnostica (.log)" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-xs font-bold text-emerald-300 transition">
-            <i class="fa-solid fa-file-lines mr-1.5"></i>Log
-          </button>
-          <button type="button" onclick="lockApp()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-bold text-rose-300 transition">
-            <i class="fa-solid fa-lock mr-1.5"></i>Blocca
-          </button>
-        </div>
-      </div>
-
-      <!-- Barra Breaking News -->
-      <div class="bg-slate-900/90 border-t border-slate-800/80 py-2 px-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
-          <span class="px-2 py-0.5 rounded-lg bg-amber-400/15 border border-amber-400/40 text-[10px] font-black uppercase tracking-wider text-amber-300 shrink-0">
-            In Evidenza
-          </span>
-          <div class="overflow-hidden flex-1">
-            <div id="news-ticker" class="ticker-track text-xs text-slate-300 gap-8"></div>
+          <!-- Selettore Viewport Anteprima -->
+          <div class="hidden md:flex items-center bg-slate-900 border border-slate-800 rounded-xl p-0.5">
+            <button id="vp-desktop" type="button" onclick="setViewport('desktop')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition" title="Vista Desktop">
+              <i class="fa-solid fa-desktop"></i>
+            </button>
+            <button id="vp-tablet" type="button" onclick="setViewport('tablet')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition" title="Vista Tablet">
+              <i class="fa-solid fa-tablet-screen-button"></i>
+            </button>
+            <button id="vp-mobile" type="button" onclick="setViewport('mobile')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition" title="Vista Mobile">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </button>
           </div>
-        </div>
-        <button type="button" onclick="openRandomSeries()" class="px-3 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 shrink-0 transition" title="Sorprendimi con una serie casuale">
-          <i class="fa-solid fa-shuffle mr-1"></i>Sorprendimi
-        </button>
-      </div>
-    </header>
 
-    <!-- CONTENITORE CENTRALE ADATTABILE -->
+          <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition" title="Carica un file JSON personalizzato">
+            <i class="fa-solid fa-file-import text-emerald-400 mr-1"></i>
+            <span class="hidden sm:inline">JSON</span>
+            <input type="file" accept=".json,application/json" onchange="handleJsonUpload(event)" class="hidden" />
+          </label>
+
+          <button type="button" onclick="downloadDiagnosticLog()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-emerald-300 transition" title="Scarica file .log di diagnostica">
+            <i class="fa-solid fa-file-lines mr-1"></i>
+            <span class="hidden sm:inline">Log</span>
+          </button>
+
+          <button type="button" onclick="lockApp()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-xs font-bold text-rose-300 transition" title="Blocca sessione">
+            <i class="fa-solid fa-lock"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ticker Serie in Evidenza -->
+      <div class="border-t border-slate-800/70 bg-slate-950/75 py-1.5 overflow-hidden">
+        <div id="news-ticker" class="pegi-ticker-track text-xs"></div>
+      </div>
+    </div>
+
+    <!-- CONTENITORE VIEWPORT DINAMICO -->
     <main id="viewport-container" class="flex-1 w-full mx-auto transition-all duration-300">
 
-      <!-- HOME VIEW (LIVELLO 1) -->
-      <section id="home-view" class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+      <!-- ==================== VISTA HOME ==================== -->
+      <section id="home-view" style="display: block;" class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-        <!-- Hero Banner & QR -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden pegi-futuristic-frame min-h-[240px] flex items-end">
-            <img
-              data-asset="banner"
-              src="assets/banner.jpg"
-              alt="Banner Fumetti PeGi"
-              onerror="handleAssetError(this, 'banner', 'https://placehold.co/1200x500/0f172a/38bdf8?text=Fumetti+PeGi');"
-              class="absolute inset-0 w-full h-full object-cover opacity-35"
-            />
-            <div class="relative z-10 p-6 sm:p-8 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent w-full space-y-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-[11px] font-black uppercase tracking-wider text-sky-200">
-                <i class="fa-solid fa-bolt text-amber-300"></i>Benvenuto nel Catalogo PeGi
-              </span>
-              <h2 class="text-2xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent pegi-glow-text">
-                Esplora Tutte le Serie Fumetti PeGi
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
-                Sfoglia macro-categorie, schede personaggi e canali dedicati con ricerca istantanea, stato di lettura personale e locandine originali.
-              </p>
-              <div class="flex flex-wrap gap-2.5 pt-1">
+        <!-- HERO BANNER -->
+        <div class="pegi-futuristic-frame rounded-3xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+              <div class="space-y-2.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-[11px] font-extrabold text-sky-200">
+                  <i class="fa-solid fa-sparkles text-amber-300"></i>
+                  Archivio Digitale Fumetti • Firmato PeGi
+                </div>
+                <h2 class="pegi-brand-title text-2xl sm:text-4xl font-black text-white leading-tight">
+                  Esplora l'Universo Fumetti
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+                  Sfoglia le macro sezioni, controlla le singole schede, gestisci lo stato di lettura, salva i tuoi preferiti e apri subito i canali dedicati.
+                </p>
+              </div>
+
+              <!-- Ricerca Globale Rapida in Home -->
+              <div class="space-y-2">
+                <div class="relative flex items-center">
+                  <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-sm"></i>
+                  <input
+                    id="home-search-input"
+                    type="search"
+                    oninput="handleHomeSearchInput()"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();runHomeGlobalSearch();}"
+                    placeholder="Cerca una serie, personaggio, scheda o sezione..."
+                    class="w-full rounded-2xl bg-slate-900/95 border border-slate-700 focus:border-sky-400 focus:outline-none pl-11 pr-24 py-3 text-xs sm:text-sm text-white placeholder-slate-500"
+                  />
+                  <button
+                    id="home-search-clear"
+                    type="button"
+                    onclick="clearHomeSearch()"
+                    class="hidden absolute right-20 text-xs text-slate-400 hover:text-white px-2 py-1"
+                    title="Cancella ricerca"
+                  >
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="runHomeGlobalSearch()"
+                    class="absolute right-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs hover:brightness-110 transition"
+                  >
+                    Cerca
+                  </button>
+                </div>
+
+                <!-- Banner Avviso Omonimie in Home -->
+                <div id="home-homonym-banner" class="hidden rounded-2xl bg-amber-400/12 border border-amber-400/45 p-3.5 text-xs text-amber-100 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-extrabold text-amber-300 flex items-center gap-2">
+                      <i class="fa-solid fa-triangle-exclamation"></i>
+                      <span id="home-homonym-title">Omonimia rilevata</span>
+                    </div>
+                    <button type="button" onclick="openHomonymPopupFromBanner()" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/50 text-[11px] font-black text-amber-200 transition">
+                      Dettaglio Sezioni
+                    </button>
+                  </div>
+                  <p id="home-homonym-desc" class="text-slate-200 leading-relaxed"></p>
+                  <div id="home-homonym-chips" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Anteprima Risultati Ricerca Home -->
+                <div id="home-search-results" class="hidden rounded-2xl bg-slate-900/85 border border-slate-800 p-3.5 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span id="home-search-count" class="font-extrabold text-sky-300"></span>
+                    <span id="home-search-sections-pill" class="text-[11px] text-slate-400"></span>
+                  </div>
+                  <div id="home-search-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <button type="button" onclick="openDirectCatalog('tutti')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
-                  <i class="fa-solid fa-layer-group mr-1.5"></i>Vedi Tutto il Catalogo
+                  <i class="fa-solid fa-border-all mr-1.5"></i>Sfoglia Tutte le Serie
                 </button>
+                <a href="https://t.me/DREAM_TEAM_PEGI" target="_blank" rel="noopener noreferrer" onclick="registerLinkClick()" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-extrabold text-sky-300 transition">
+                  <i class="fa-brands fa-telegram mr-1.5"></i>Canale Principale
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative min-h-[220px] lg:min-h-full bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800/80">
+              <img
+                src="assets/banner.jpg"
+                data-asset-idx="0"
+                onerror="handleAssetError(this, 'banner')"
+                alt="Banner Catalogo PeGi"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex items-end p-5">
+                <div class="flex items-center gap-3">
+                  <img
+                    src="assets/qrcode.jpg"
+                    data-asset-idx="0"
+                    onerror="handleQrFallback(this)"
+                    alt="QR Code PeGi"
+                    class="w-14 h-14 rounded-xl border border-white/20 bg-white p-0.5 shrink-0"
+                  />
+                  <div class="text-xs">
+                    <div class="font-black text-white">Accesso Rapido Mobile</div>
+                    <div class="text-slate-300 text-[11px]">Inquadra o visita il canale PeGi</div>
+                    <div class="text-[11px] text-amber-300 font-bold mt-0.5">
+                      Link aperti: <span id="link-clicks-count">0</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-
-          <div class="lg:col-span-4 pegi-futuristic-frame rounded-3xl p-5 flex flex-col items-center justify-between text-center gap-4">
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">Community Telegram</span>
-              <h3 class="text-lg font-black text-white mt-0.5">Accesso Rapido Canali</h3>
-              <p class="text-xs text-slate-400 mt-1">Inquadra il QR code o apri direttamente il collegamento.</p>
-            </div>
-            <div class="relative w-36 h-36 rounded-2xl border border-sky-400/40 bg-white p-1.5 flex items-center justify-center overflow-hidden">
-              <img
-                id="qr-image"
-                data-asset="qr"
-                src="assets/qrcode.jpg"
-                alt="QR Code Telegram"
-                onerror="handleQrFallback(this);"
-                class="w-full h-full object-contain rounded-xl"
-              />
-            </div>
-            <a
-              href="https://t.me/DREAM_TEAM_PEGI"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="registerLinkClick()"
-              class="w-full py-2.5 px-4 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-black uppercase tracking-wider text-sky-200 transition"
-            >
-              <i class="fa-brands fa-telegram mr-1.5"></i>Apri Telegram
-            </a>
-          </div>
         </div>
 
-        <!-- Sezione Viste di Recente (Cronologia) -->
-        <div id="recent-views-section" class="pegi-futuristic-frame rounded-3xl p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-sky-300"></i>Viste di Recente
-            </h4>
-            <button type="button" onclick="clearRecentViews()" class="text-[11px] text-slate-400 hover:text-rose-300 transition">
-              <i class="fa-solid fa-trash-can mr-1"></i>Pulisci
+        <!-- BOX INFO ABBONAMENTO RAPIDO -->
+        <div class="pegi-futuristic-frame rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-amber-400/40">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 text-xl shrink-0">
+              <i class="fa-solid fa-id-card"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-black text-white uppercase tracking-wider">Info Abbonamento &amp; Rinnovo</h4>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">Anno Solare Active</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Validità standard: <strong>1° Gennaio — 31 Dicembre</strong>. Per rinnovo, attivazione o info serie scrivi a <strong>@Dream_Team_PeGi</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="openGuideModal()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-300 transition whitespace-nowrap">
+              <i class="fa-solid fa-book-open mr-1"></i>Dettagli Piano
+            </button>
+            <button type="button" onclick="contactSubscriptionInfo()" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition whitespace-nowrap shadow-md shadow-amber-500/20">
+              <i class="fa-brands fa-telegram mr-1"></i>Contatta @Dream_Team_PeGi
             </button>
           </div>
-          <div id="recent-views-container" class="flex flex-wrap gap-2">
-            <span class="text-xs text-slate-500 italic">Nessuna serie consultata in questa sessione.</span>
+        </div>
+
+        <!-- STATISTICHE SINTETICHE -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">Totale Serie</div>
+            <div id="stat-total-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Italiani</div>
+            <div id="stat-italiani-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Marvel - DC</div>
+            <div id="stat-marvel-dc-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-cyan-300">Manga</div>
+            <div id="stat-manga-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">Disney</div>
+            <div id="stat-disney-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-200">Topolino</div>
+            <div id="stat-topolino-series" class="text-xl font-black text-white mt-1">0</div>
+          </div>
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-pink-300">Glamour</div>
+            <div id="stat-glamour-series" class="text-xl font-black text-white mt-1">0</div>
           </div>
         </div>
 
-        <!-- Sezione Continua a Leggere (Serie in lettura) -->
-        <div id="continue-reading-section" class="pegi-futuristic-frame rounded-3xl p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-book-open-reader text-amber-300"></i>Continua a Leggere
-            </h4>
-            <span id="continue-reading-count" class="text-[11px] font-bold text-sky-300">0 serie in lettura</span>
+        <!-- RIEPILOGO GLOBALE DI LETTURA SU TUTTO L'ARCHIVIO -->
+        <div class="pegi-futuristic-frame rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-sky-400/35">
+          <div class="space-y-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-chart-line text-emerald-300"></i>Progresso Globale Archivio
+            </div>
+            <div id="global-reading-summary" class="text-xs sm:text-sm font-extrabold text-white">
+              0 lette • 0 in lettura su 0 serie totali
+            </div>
           </div>
-          <div id="continue-reading-container" class="flex flex-wrap gap-2">
-            <span class="text-xs text-slate-500 italic">Nessuna serie segnata come "In lettura".</span>
-          </div>
-        </div>
-
-        <!-- Statistiche Globali e per Macro Sezioni -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Totale Voci</span>
-            <div id="stat-total-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Italiani &amp; Classici</span>
-            <div id="stat-italiani-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Marvel &amp; DC</span>
-            <div id="stat-marvel-dc-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Manga</span>
-            <div id="stat-manga-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Walt Disney</span>
-            <div id="stat-disney-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Topolino</span>
-            <div id="stat-topolino-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
-          </div>
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-300">Glamour</span>
-            <div id="stat-glamour-series" class="text-xl sm:text-2xl font-black text-white mt-1">0</div>
+          <div class="w-full sm:w-64 space-y-1">
+            <div class="flex justify-between text-[11px] font-bold">
+              <span class="text-slate-400">Completamento totale</span>
+              <span id="global-reading-pct" class="text-emerald-300">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+              <div id="global-reading-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Macro Categorie con Locandine Tematiche Reali -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg sm:text-xl font-black tracking-wide bg-gradient-to-r from-white via-sky-200 to-amber-300 bg-clip-text text-transparent pegi-glow-text">
-              Macro Categorie
+        <!-- MACRO SEZIONI -->
+        <div id="home-macro-sections" class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-cyan-400"></i>Macro Sezioni del Catalogo
             </h3>
-            <span class="text-xs text-slate-400">Seleziona una sezione</span>
+            <div class="flex items-center gap-2.5">
+              <span class="hidden sm:inline text-xs text-slate-400">Locandine random • Stile PeGi Futuristico</span>
+              <button
+                type="button"
+                onclick="randomizeMacroSectionPosters(true)"
+                class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 text-xs font-extrabold text-cyan-200 transition flex items-center gap-1.5"
+                title="Rimescola subito le locandine random delle macro sezioni"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
+                <span>Nuove Locandine</span>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <button type="button" onclick="openSheetsView('italiani')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-sky-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-italiani"
-                src="https://placehold.co/640x320/0f172a/38bdf8?text=ITALIANI+%26+CLASSICI"
-                alt="Fumetti Italiani & Classici"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/0f172a/38bdf8?text=ITALIANI';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-[10px] font-black uppercase tracking-wider text-sky-200 mb-1.5">
-                    <i class="fa-solid fa-hat-cowboy"></i>Bonelli &amp; Classici
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-sky-200 transition">Fumetti Italiani &amp; Classici</h4>
-                  <p id="count-italiani" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-sky-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('italiani')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('italiani');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">ITA • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-italiani" src="https://placehold.co/210x290/0f172a/38bdf8?text=ITA" alt="Fumetti Italiani" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-sky-300">Macro Sezione</span>
+                  <span id="count-italiani" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-sky-200 transition">Fumetti Italiani &amp; Classici</h4>
+                <div id="cat-random-title-italiani" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
 
-            <button type="button" onclick="openSheetsView('marvel_dc')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-amber-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-marvel_dc"
-                src="https://placehold.co/640x320/1e1b4b/fbbf24?text=MARVEL+%26+DC"
-                alt="MARVEL - DC"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/1e1b4b/fbbf24?text=MARVEL+%26+DC';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-[10px] font-black uppercase tracking-wider text-amber-200 mb-1.5">
-                    <i class="fa-solid fa-bolt-lightning"></i>Supereroi USA
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-amber-200 transition">MARVEL - DC</h4>
-                  <p id="count-marvel_dc" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-amber-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('marvel_dc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('marvel_dc');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-300/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">M/DC • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-marvel_dc" src="https://placehold.co/210x290/1e1b4b/fbbf24?text=M%2FDC" alt="Marvel DC" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Macro Sezione</span>
+                  <span id="count-marvel_dc" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-amber-200 transition">MARVEL - DC</h4>
+                <div id="cat-random-title-marvel_dc" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-300 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
 
-            <button type="button" onclick="openSheetsView('manga')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-cyan-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-manga"
-                src="https://placehold.co/640x320/083344/22d3ee?text=MANGA+ARCHIVE"
-                alt="Manga"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/083344/22d3ee?text=MANGA';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-black uppercase tracking-wider text-cyan-200 mb-1.5">
-                    <i class="fa-solid fa-khanda"></i>Giappone &amp; Tankobon
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-cyan-200 transition">Manga</h4>
-                  <p id="count-manga" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-cyan-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('manga')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('manga');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-cyan-300/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">MANGA • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-manga" src="https://placehold.co/210x290/083344/22d3ee?text=MANGA" alt="Manga" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-cyan-300">Macro Sezione</span>
+                  <span id="count-manga" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-cyan-200 transition">Manga</h4>
+                <div id="cat-random-title-manga" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
 
-            <button type="button" onclick="openSheetsView('disney')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-indigo-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-disney"
-                src="https://placehold.co/640x320/172554/93c5fd?text=WALT+DISNEY"
-                alt="Walt Disney"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/172554/93c5fd?text=DISNEY';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-[10px] font-black uppercase tracking-wider text-indigo-200 mb-1.5">
-                    <i class="fa-solid fa-sparkles"></i>Paperi &amp; Classici
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-indigo-200 transition">Walt Disney</h4>
-                  <p id="count-disney" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-indigo-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('disney')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('disney');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">DSN • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-disney" src="https://placehold.co/210x290/172554/93c5fd?text=DISNEY" alt="Walt Disney" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-sky-300">Macro Sezione</span>
+                  <span id="count-disney" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-sky-200 transition">Walt Disney</h4>
+                <div id="cat-random-title-disney" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
 
-            <button type="button" onclick="openDirectCatalog('topolino')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-amber-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-topolino"
-                src="https://placehold.co/640x320/451a03/fcd34d?text=TOPOLINO+LIBRETTO"
-                alt="Topolino"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/451a03/fcd34d?text=TOPOLINO';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-300/40 text-[10px] font-black uppercase tracking-wider text-amber-200 mb-1.5">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>Settimanale &amp; Speciali
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-amber-200 transition">Topolino</h4>
-                  <p id="count-topolino" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-amber-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('topolino')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('topolino');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-200/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">TOPO • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-topolino" src="https://placehold.co/210x290/451a03/fcd34d?text=TOPO" alt="Topolino" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-200">Macro Sezione</span>
+                  <span id="count-topolino" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-amber-200 transition">Topolino</h4>
+                <div id="cat-random-title-topolino" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-200 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
 
-            <button type="button" onclick="openDirectCatalog('glamour')" class="pegi-futuristic-frame rounded-2xl overflow-hidden text-left hover:border-fuchsia-300 transition group relative min-h-[145px] flex flex-col justify-end">
-              <img
-                id="cat-thumb-glamour"
-                src="https://placehold.co/640x320/3b0764/f472b6?text=GLAMOUR+SPECIAL"
-                alt="Glamour"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x320/3b0764/f472b6?text=GLAMOUR';"
-                class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-105 transition duration-300"
-              />
-              <div class="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/75 to-transparent flex items-end justify-between gap-3">
-                <div>
-                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40 text-[10px] font-black uppercase tracking-wider text-fuchsia-200 mb-1.5">
-                    <i class="fa-solid fa-crown"></i>Edizioni Speciali
-                  </span>
-                  <h4 class="font-black text-base text-white group-hover:text-fuchsia-200 transition">Glamour</h4>
-                  <p id="count-glamour" class="text-xs text-slate-300 mt-0.5">0 serie</p>
-                </div>
-                <i class="fa-solid fa-arrow-right text-fuchsia-300 group-hover:translate-x-1 transition"></i>
+            <div onclick="openSheetsView('glamour')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('glamour');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-pink-300/80 transition flex items-center gap-4 group">
+              <div class="pegi-macro-poster-box">
+                <span class="pegi-macro-hud-corner">GLAM • RND</span>
+                <div class="pegi-macro-scanline"></div>
+                <img id="cat-thumb-glamour" src="https://placehold.co/210x290/3b0764/f472b6?text=GLAM" alt="Glamour" />
               </div>
-            </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-pink-300">Macro Sezione</span>
+                  <span id="count-glamour" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+                </div>
+                <h4 class="pegi-series-title truncate group-hover:text-pink-200 transition">Glamour</h4>
+                <div id="cat-random-title-glamour" class="text-[11px] text-cyan-200/90 font-medium truncate">
+                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-pink-300 group-hover:translate-x-1 transition shrink-0"></i>
+            </div>
           </div>
         </div>
 
-        <!-- Sondaggio, Preferenze & Box Segnalazioni Abbonati -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div class="pegi-futuristic-frame rounded-2xl p-5 space-y-4">
-            <h4 class="text-base font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-square-poll-vertical text-sky-300"></i>Sondaggio Abbonati
-            </h4>
-            <p class="text-xs text-slate-300">Quale sezione preferisci vedere aggiornata con maggiore frequenza?</p>
-            <div id="poll-options" class="space-y-2"></div>
-          </div>
-
-          <div class="pegi-futuristic-frame rounded-2xl p-5 space-y-4">
-            <h4 class="text-base font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-heart text-amber-300"></i>Preferenze Rapide
-            </h4>
-            <p class="text-xs text-slate-300">Seleziona i generi o universi che segui più volentieri:</p>
-            <div id="pref-chips" class="flex flex-wrap gap-2"></div>
-            <div class="text-xs text-slate-400 pt-1">
-              Aperture link registrate in questa sessione: <span id="link-clicks-count" class="font-bold text-sky-300">0</span>
+        <!-- CONTINUA A LEGGERE & CONSULTATE DI RECENTE -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-book-open-reader"></i>Continua a Leggere
+              </h4>
+              <span id="continue-reading-count" class="text-[11px] font-bold text-slate-400">0 serie in lettura</span>
             </div>
+            <div id="continue-reading-container" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Modulo Segnalazioni -->
-          <div class="pegi-futuristic-frame rounded-2xl p-5 space-y-3">
-            <h4 class="text-base font-black text-white flex items-center gap-2">
-              <i class="fa-solid fa-pen-to-square text-emerald-300"></i>Richiedi Serie / Segnala
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left"></i>Consultate di Recente
+              </h4>
+              <button type="button" onclick="clearRecentViews()" class="text-[11px] font-bold text-slate-400 hover:text-rose-300 transition">
+                Svuota
+              </button>
+            </div>
+            <div id="recent-views-container" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- MODULI INTERATTIVI: SONDAGGIO, PREFERENZE & SEGNALAZIONI -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3">
+            <h4 class="text-xs font-black uppercase tracking-wider text-sky-300">
+              <i class="fa-solid fa-square-poll-vertical mr-1.5"></i>Sondaggio Sezione Preferita
             </h4>
-            <p class="text-xs text-slate-300">Segnala una serie mancante o un link Telegram da verificare:</p>
-            <textarea
-              id="request-input"
-              rows="3"
-              placeholder="Es. Manca il volume speciale X oppure verificare link..."
-              class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-400 focus:outline-none p-2.5 text-xs text-white placeholder-slate-500"
-            ></textarea>
-            <button type="button" onclick="submitUserRequest()" class="w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-emerald-200 transition">
-              Invia Segnalazione
-            </button>
-            <div id="request-list" class="text-[11px] text-slate-400 pt-1 space-y-1 max-h-24 overflow-y-auto"></div>
+            <div id="poll-options" class="space-y-1.5"></div>
+          </div>
+
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3">
+            <h4 class="text-xs font-black uppercase tracking-wider text-amber-300">
+              <i class="fa-solid fa-tags mr-1.5"></i>I Tuoi Tag Rapidi
+            </h4>
+            <p class="text-[11px] text-slate-400">Seleziona i generi o stati che preferisci:</p>
+            <div id="pref-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pegi-futuristic-frame rounded-2xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-black uppercase tracking-wider text-emerald-300">
+                  <i class="fa-solid fa-paper-plane mr-1.5"></i>Richieste &amp; Segnalazioni
+                </h4>
+                <button type="button" onclick="exportUserRequests()" class="text-[10px] font-bold text-emerald-300 hover:text-emerald-200" title="Esporta file segnalazioni">
+                  <i class="fa-solid fa-download mr-1"></i>Esporta
+                </button>
+              </div>
+
+              <div class="flex gap-2">
+                <input
+                  id="request-input"
+                  type="text"
+                  placeholder="Es. Segnala link, serie mancante o info abbonamento..."
+                  class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none px-3 py-2 text-xs text-white placeholder-slate-500"
+                />
+                <button type="button" onclick="submitUserRequest()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition">
+                  Invia
+                </button>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="fillSubscriptionInfoRequest()" class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-[11px] font-bold text-amber-300 transition">
+                  <i class="fa-solid fa-circle-info mr-1"></i>Chiedi Info Abbonamento
+                </button>
+                <button type="button" onclick="contactSubscriptionInfo()" class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[11px] font-bold text-sky-200 transition">
+                  <i class="fa-brands fa-telegram mr-1"></i>Scrivi a @Dream_Team_PeGi
+                </button>
+              </div>
+
+              <div id="request-list" class="space-y-1.5 text-xs text-slate-300 max-h-36 overflow-y-auto"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SHEETS VIEW (LIVELLO 2) -->
+      <!-- ==================== VISTA SCHEDE SEZIONE ==================== -->
       <section id="sheets-view" style="display: none;" class="max-w-7xl mx-auto px-4 py-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onclick="showHome()" class="px-4 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-200 transition">
-            <i class="fa-solid fa-arrow-left mr-1.5"></i>Torna alla Home
-          </button>
-          <h2 id="sheets-title" class="pegi-catalog-banner-title">
-            Schede Sezione
-          </h2>
-        </div>
+        <div class="pegi-futuristic-frame rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <button type="button" onclick="showHome()" class="text-xs font-bold text-sky-300 hover:text-sky-200 inline-flex items-center gap-1.5 mb-1">
+              <i class="fa-solid fa-arrow-left"></i>Torna alla Home
+            </button>
+            <h2 id="sheets-title" class="pegi-brand-title text-xl sm:text-2xl font-black text-white">Schede Sezione</h2>
+          </div>
 
-        <input
-          type="text"
-          id="sheet-search-input"
-          oninput="renderSheetsGrid()"
-          placeholder="Cerca personaggio, saga o scheda..."
-          class="w-full rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500"
-        />
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 sm:w-72">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="sheet-search-input"
+                type="search"
+                oninput="renderSheetsGrid()"
+                placeholder="Filtra schede o serie..."
+                class="w-full rounded-2xl bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500"
+              />
+              <button type="button" onclick="clearSheetSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <button type="button" onclick="openDirectCatalog(currentCategory, '')" class="px-3.5 py-2 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-extrabold text-sky-200 whitespace-nowrap transition">
+              Vedi Tutte
+            </button>
+          </div>
+        </div>
 
         <div id="sheets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- CATALOG VIEW (LIVELLO 3 / VISTA DIRETTA) -->
-      <section id="catalog-view" style="display: none;" class="flex-1 flex flex-col pb-8">
-
-        <!-- BARRA DEL TITOLO FUTURISTICA UNIFICATA CON RIEPILOGO CONTESTUALE -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-5">
-          <div class="pegi-futuristic-frame rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500/25 via-cyan-400/20 to-amber-400/20 border border-sky-400/45 flex items-center justify-center text-amber-300 shrink-0 shadow-md shadow-sky-500/15">
-                <i class="fa-solid fa-sparkles text-base"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="block text-[10px] font-black uppercase tracking-[0.22em] text-amber-300">
-                    Barra Titolo Catalogo • PeGi
-                  </span>
-                  <span id="catalog-header-scope" class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/30 text-[10px] font-bold text-sky-200">
-                    Tutti
-                  </span>
+      <!-- ==================== VISTA CATALOGO SERIE ==================== -->
+      <section id="catalog-view" style="display: none;" class="flex-col pb-10 space-y-4">
+        <div class="max-w-7xl mx-auto w-full px-4 pt-5 space-y-3">
+          <div class="pegi-futuristic-frame rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <button type="button" onclick="goBackFromCatalog()" class="font-bold text-sky-300 hover:text-sky-200 inline-flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i>Indietro
+                  </button>
+                  <span class="text-slate-600">/</span>
+                  <span id="catalog-header-scope" class="font-bold text-amber-300">Sezione</span>
+                  <span id="active-sub-badge" class="hidden px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-[10px] font-black text-sky-200"></span>
                 </div>
-                <h2 id="catalog-header-title" class="pegi-catalog-banner-title truncate mt-0.5">
-                  Tutte le serie
-                </h2>
+                <h2 id="catalog-header-title" class="pegi-brand-title text-xl sm:text-2xl font-black text-white">Tutte le Serie</h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="catalog-header-series" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200">
+                  <i class="fa-solid fa-layer-group mr-1.5 text-sky-300"></i>0 serie
+                </span>
+                <span id="catalog-header-albi" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold text-amber-300">
+                  <i class="fa-solid fa-book-open mr-1.5 text-amber-300"></i>0 albi
+                </span>
+                <span id="count-badge" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-black text-sky-200">0</span>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span id="catalog-header-series" class="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-sky-400/40 text-sky-200 font-extrabold">
-                0 serie
-              </span>
-              <span id="catalog-header-albi" class="px-3.5 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/40 text-amber-200 font-extrabold">
-                0 albi
-              </span>
+            <div class="space-y-1 pt-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <div class="flex flex-wrap items-center gap-2"><span class="text-slate-400 font-semibold">Progresso lettura vista corrente</span><span id="catalog-global-reading-pill" class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-sky-300">Globale: 0 lette • 0 in lettura</span></div>
+                <span id="catalog-progress-text" class="font-extrabold text-emerald-300">0% (0/0 lette)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                <div id="catalog-progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Barra di Avanzamento Lettura Sezione -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-3">
-          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 flex items-center gap-4">
-            <span class="text-xs font-bold text-slate-300 shrink-0">Progresso Lettura:</span>
-            <div class="flex-1 bg-slate-950 rounded-full h-3 overflow-hidden border border-slate-800 relative">
-              <div id="catalog-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
-            </div>
-            <span id="catalog-progress-text" class="text-xs font-black text-amber-300 shrink-0">0% (0/0)</span>
-          </div>
-        </div>
-
-        <!-- Navigazione e Badge -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-3 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="goBackFromCatalog()" class="px-4 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-sky-200 transition">
-              <i class="fa-solid fa-arrow-left mr-1.5"></i>Indietro
-            </button>
-            <span id="active-sub-badge" class="hidden px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-extrabold text-amber-200"></span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center bg-slate-900/90 border border-slate-800 rounded-2xl p-1">
-              <button type="button" id="grid-mode-standard" onclick="setGridDensity('standard')" title="Vista locandina standard" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition">
-                <i class="fa-solid fa-grip"></i>
-              </button>
-              <button type="button" id="grid-mode-compact" onclick="setGridDensity('compact')" title="Vista compatta (più schede)" class="px-2.5 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">
-                <i class="fa-solid fa-table-cells"></i>
-              </button>
-            </div>
-            <button type="button" id="saved-filter-btn" onclick="toggleSavedFilter()" class="px-3.5 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition">
-              <i class="fa-regular fa-star mr-1.5"></i>Solo Salvate
-            </button>
-            <span class="px-3 py-1.5 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-xs font-black text-sky-200">
-              Risultati: <span id="count-badge">0</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- Barra Filtri Avanzata -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-3">
-          <div class="pegi-futuristic-frame rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-            <div class="lg:col-span-4">
+          <div class="pegi-futuristic-frame rounded-2xl p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+            <div class="lg:col-span-4 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
               <input
-                type="text"
                 id="search-input"
+                type="search"
                 oninput="applyFilters()"
-                placeholder="Cerca titolo, scheda o gruppo..."
-                class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500"
+                placeholder="Cerca titolo, scheda, gruppo..."
+                class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none pl-9 pr-8 py-2 text-xs text-white placeholder-slate-500"
               />
+              <button id="catalog-search-clear" type="button" onclick="clearCatalogSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
 
             <div class="lg:col-span-2">
-              <select id="status-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2.5 text-xs sm:text-sm text-white">
-                <option value="all">Tutti gli stati</option>
-                <option value="completa">Solo Completi</option>
-                <option value="in-corso">Solo In Corso</option>
+              <select id="status-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-200 focus:outline-none">
+                <option value="all">Stato: Tutti</option>
+                <option value="in-corso">In corso</option>
+                <option value="completa">Completa</option>
               </select>
             </div>
 
             <div class="lg:col-span-2">
-              <select id="read-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2.5 text-xs sm:text-sm text-white">
-                <option value="all">Tutti gli stati di lettura</option>
-                <option value="da_leggere">Da Leggere</option>
-                <option value="in_lettura">In Lettura</option>
-                <option value="letto">Letto</option>
+              <select id="read-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-200 focus:outline-none">
+                <option value="all">Lettura: Tutti</option>
+                <option value="da_leggere">📌 Da leggere</option>
+                <option value="in_lettura">📖 In lettura</option>
+                <option value="letto">✅ Letto</option>
               </select>
             </div>
 
             <div class="lg:col-span-2">
-              <select id="link-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-3 py-2.5 text-xs sm:text-sm text-white">
-                <option value="all">Tutti i link</option>
-                <option value="with-link">Solo con Link Telegram</option>
-                <option value="no-link">Senza Link Telegram</option>
+              <select id="link-filter" onchange="applyFilters()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-200 focus:outline-none">
+                <option value="all">Link: Tutti</option>
+                <option value="with-link">Con link attivo</option>
+                <option value="no-link">Senza link</option>
               </select>
             </div>
 
-            <div class="lg:col-span-1">
-              <select id="sort-select" onchange="applyFilters()" class="w-full rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none px-2 py-2.5 text-xs text-white">
+            <div class="lg:col-span-2 flex items-center gap-1.5">
+              <select id="sort-select" onchange="applyFilters()" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 px-2.5 py-2 text-xs text-slate-200 focus:outline-none">
                 <option value="az">A → Z</option>
                 <option value="za">Z → A</option>
               </select>
-            </div>
 
-            <div class="lg:col-span-1">
-              <button type="button" onclick="resetFilters()" class="w-full h-full rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 py-2.5 transition" title="Reimposta filtri">
+              <button id="saved-filter-btn" type="button" onclick="toggleSavedFilter()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition" title="Solo serie salvate">
+                <i class="fa-regular fa-star"></i>
+              </button>
+
+              <button type="button" onclick="resetFilters()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-amber-300 transition" title="Reimposta filtri">
                 Reset
               </button>
             </div>
           </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>Densità griglia:</span>
+            <div class="flex items-center gap-1.5">
+              <button id="grid-mode-standard" type="button" onclick="setGridDensity('standard')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 transition" title="Griglia standard">
+                <i class="fa-solid fa-grip"></i>
+              </button>
+              <button id="grid-mode-compact" type="button" onclick="setGridDensity('compact')" class="px-2.5 py-1 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition" title="Griglia compatta">
+                <i class="fa-solid fa-table-cells"></i>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- Chip Filtri Rapidi -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-2.5">
+        <div class="max-w-7xl mx-auto w-full px-4 pt-1">
           <div id="quick-filter-chips" class="flex flex-wrap items-center gap-2 text-xs">
             <button type="button" data-qchip="all" onclick="applyQuickChip('all')" class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/45 text-sky-200 font-bold transition">
               Tutti
@@ -664,78 +866,274 @@
           </div>
         </div>
 
-        <!-- Griglia Serie -->
-        <div class="max-w-7xl mx-auto w-full px-4 pt-5">
+        <div class="max-w-7xl mx-auto w-full px-4 pt-2">
+          <div id="catalog-homonym-banner" class="hidden rounded-2xl bg-amber-400/12 border border-amber-400/45 p-3.5 text-xs text-amber-100 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info"></i>
+                <span id="catalog-homonym-title">Corrispondenze in altre macro sezioni</span>
+              </div>
+              <button type="button" onclick="openHomonymPopupFromBanner()" class="px-2.5 py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/50 text-[11px] font-black text-amber-200 transition">
+                Apri Pop-up Dettaglio
+              </button>
+            </div>
+            <p id="catalog-homonym-desc" class="text-slate-200 leading-relaxed"></p>
+            <div id="catalog-homonym-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full px-4 pt-3">
           <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER ARRICCHITO -->
+    <!-- FOOTER -->
     <footer class="border-t border-slate-800/80 bg-slate-950 py-6 px-4 text-center text-xs text-slate-400 space-y-2">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <span class="font-extrabold text-slate-200">Catalogo Fumetti PeGi</span>
-          <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-black text-amber-300">v2.5</span>
+          <span class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-[10px] font-black text-amber-300">v2.6 • Salute Catalogo</span>
         </div>
         <div class="flex items-center gap-4 text-xs font-semibold">
+          <button type="button" onclick="openCatalogHealthModal()" class="text-emerald-300 hover:text-emerald-200 transition flex items-center gap-1">
+            <i class="fa-solid fa-heart-pulse"></i> Salute Catalogo
+          </button>
+          <span>•</span>
           <a href="https://t.me/DREAM_TEAM_PEGI" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 transition flex items-center gap-1">
             <i class="fa-brands fa-telegram"></i> Community Telegram
           </a>
           <span>•</span>
-          <span class="text-slate-400">Firmato PeGi • Tutti i diritti riservati</span>
+          <button type="button" onclick="contactSubscriptionInfo()" class="text-amber-300 hover:text-amber-200 transition">
+            Info Abbonamento @Dream_Team_PeGi
+          </button>
         </div>
       </div>
     </footer>
   </div>
 
-  <!-- MODALE GUIDA RAPIDA PER NUOVI ABBONATI -->
-  <div id="guide-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
-    <div class="w-full max-w-xl pegi-futuristic-frame rounded-3xl p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+  <!-- MODALE SALUTE DEL CATALOGO -->
+  <div id="health-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-4xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/85">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
-            <i class="fa-solid fa-graduation-cap"></i>
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-lg">
+            <i class="fa-solid fa-heart-pulse"></i>
           </div>
           <div>
-            <h3 class="text-lg font-black text-white">Guida Rapida Abbonati</h3>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Benvenuto da PeGi</span>
+            <h3 class="text-lg font-black text-white">Salute del Catalogo</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Audit Link, Locandine, Metadati &amp; Esportazione</span>
           </div>
         </div>
-        <button type="button" onclick="closeGuideModal()" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
-          <i class="fa-solid fa-xmark"></i>
+        <button type="button" onclick="closeCatalogHealthModal()" aria-label="Chiudi salute catalogo" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-base"></i>
         </button>
       </div>
 
-      <div class="space-y-4 text-xs sm:text-sm text-slate-300">
-        <div class="flex gap-3 bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-          <span class="w-7 h-7 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center font-black text-sky-300 shrink-0">1</span>
+      <div id="health-modal-body" class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200"></div>
+
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/85 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyHealthReportToClipboard()" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-extrabold text-sky-200 transition">
+            <i class="fa-regular fa-copy mr-1.5"></i>Copia Report
+          </button>
+          <button type="button" onclick="exportHealthReportTxt()" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-emerald-200 transition">
+            <i class="fa-solid fa-file-lines mr-1.5"></i>Esporta .TXT
+          </button>
+          <button type="button" onclick="exportHealthReportJson()" class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+            <i class="fa-solid fa-file-code mr-1.5"></i>Esporta .JSON
+          </button>
+        </div>
+        <button type="button" onclick="closeCatalogHealthModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-black text-white transition">
+          Chiudi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE GUIDA RAPIDA E LEGENDA SIMBOLI COMPLETA -->
+  <div id="guide-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-3xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/80">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 text-lg">
+            <i class="fa-solid fa-icons"></i>
+          </div>
           <div>
-            <h4 class="font-bold text-white mb-0.5">Sfoglia Categorie &amp; Schede</h4>
-            <p class="text-slate-400">Scegli tra Bonelli, Supereroi Marvel/DC, Manga, Disney o vai direttamente su Topolino e Glamour.</p>
+            <h3 class="text-lg font-black text-white">Guida &amp; Legenda Simboli Completa</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Spiegazione di tutti i tasti, badge e icone del Catalogo</span>
           </div>
         </div>
+        <button type="button" onclick="closeGuideModal()" aria-label="Chiudi guida" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
 
-        <div class="flex gap-3 bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-          <span class="w-7 h-7 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center font-black text-amber-300 shrink-0">2</span>
-          <div>
-            <h4 class="font-bold text-white mb-0.5">Gestisci Stato di Lettura e Preferiti</h4>
-            <p class="text-slate-400">Segna le serie come <em>Da leggere</em>, <em>In lettura</em> o <em>Letto</em> e usa la stella per i tuoi preferiti.</p>
-          </div>
-        </div>
+      <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-300">
+        <div class="space-y-3">
+          <h4 class="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i>Simboli &amp; Tasti Principali
+          </h4>
 
-        <div class="flex gap-3 bg-slate-900/70 p-3.5 rounded-2xl border border-slate-800">
-          <span class="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-black text-emerald-300 shrink-0">3</span>
-          <div>
-            <h4 class="font-bold text-white mb-0.5">Apri Canali Telegram Istantanei</h4>
-            <p class="text-slate-400">Clicca su <strong>"Apri Canale"</strong> per accedere direttamente al post del canale Telegram dedicato.</p>
+          <div class="rounded-2xl border border-slate-800 overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-900/90 text-slate-300 border-b border-slate-800 uppercase font-black tracking-wider text-[10px]">
+                    <th class="py-3 px-3.5">Icona / Badge</th>
+                    <th class="py-3 px-3.5">Nome Funzione</th>
+                    <th class="py-3 px-3.5">Azione &amp; Significato</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-violet-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/40 text-[10px] font-black uppercase text-violet-200">🎧 Audio</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Formato Audiolibro</td>
+                    <td class="py-3 px-3.5 text-slate-400">Indica che la serie è un contenuto audio/audible. Non penalizza l'indice di salute anche se ha 0 albi cartacei.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <i class="fa-solid fa-heart-pulse text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Salute del Catalogo</td>
+                    <td class="py-3 px-3.5 text-slate-400">Analizza l'integrità dei dati: link attivi/mancanti, locandine non trovate e metadati delle serie.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
+                      <i class="fa-solid fa-shuffle text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Sorprendimi</td>
+                    <td class="py-3 px-3.5 text-slate-400">Apre casualmente la scheda di una serie dall'intero archivio per scoprirne di nuove.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
+                      <i class="fa-solid fa-star text-base"></i> / <i class="fa-regular fa-star text-base text-slate-400"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Preferiti (Salva)</td>
+                    <td class="py-3 px-3.5 text-slate-400">Salva la serie nei preferiti. Usa poi il filtro con l'icona stella per mostrare solo quelle salvate.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold whitespace-nowrap">
+                      📌 / 📖 / ✅
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Stato Lettura Personale</td>
+                    <td class="py-3 px-3.5 text-slate-400">
+                      <strong>📌 Da leggere:</strong> serie salvata per dopo.<br/>
+                      <strong>📖 In lettura:</strong> compare nel blocco <em>Continua a leggere</em>.<br/>
+                      <strong>✅ Letto:</strong> incrementa le barre di completamento.
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-amber-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[10px] font-black uppercase text-amber-200">In corso</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Stato Pubblicazione</td>
+                    <td class="py-3 px-3.5 text-slate-400">La serie è attualmente ancora in corso di pubblicazione nei canali.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-black uppercase text-emerald-200">Completa</span>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Serie Conclusa</td>
+                    <td class="py-3 px-3.5 text-slate-400">La serie è completa di tutti gli albi previsti nell'archivio.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-sky-400 whitespace-nowrap">
+                      <i class="fa-brands fa-telegram text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Link Telegram Direct</td>
+                    <td class="py-3 px-3.5 text-slate-400">Apre direttamente il canale o il post dedicato alla serie specifica su Telegram.</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-sky-300 whitespace-nowrap">
+                      <i class="fa-solid fa-grip text-base"></i> / <i class="fa-solid fa-table-cells text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Densità Griglia (Standard / Compatta)</td>
+                    <td class="py-3 px-3.5 text-slate-400">Permette di cambiare la visualizzazione delle schede nel catalogo: <strong>Standard</strong> (icone grandi e dettagliate) oppure <strong>Compatta</strong> (griglia a più colonne per consultazione rapida).</td>
+                  </tr>
+                  <tr class="hover:bg-slate-900/40">
+                    <td class="py-3 px-3.5 font-bold text-emerald-300 whitespace-nowrap">
+                      <i class="fa-solid fa-file-import text-base"></i> / <i class="fa-solid fa-file-lines text-base"></i>
+                    </td>
+                    <td class="py-3 px-3.5 font-extrabold text-white">Import / Export Diagnostica</td>
+                    <td class="py-3 px-3.5 text-slate-400">Carica un file JSON personalizzato aggiornato o scarica i file .log di diagnostica in tempo reale.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="pt-2">
-        <button type="button" onclick="closeGuideModal()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
-          Ho Capito, Inizia Navigazione!
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex justify-end">
+        <button type="button" onclick="closeGuideModal()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
+          Ho Capito, Torna al Catalogo!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DETTAGLIATO INFO ABBONAMENTO -->
+  <div id="subscription-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-slate-800 bg-slate-900/80">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-white">Informazioni Abbonamento &amp; Rinnovo</h3>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Dettagli Piano Abbonati • Catalogo PeGi</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeSubscriptionModal()" aria-label="Chiudi abbonamento" class="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-300">
+        <div class="rounded-2xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-amber-950/40 border border-amber-400/40 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+            <span class="font-black text-white uppercase tracking-wider text-xs sm:text-sm">Stato Attuale del Piano</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-xs uppercase tracking-wider">
+              <i class="fa-solid fa-circle-check mr-1"></i>Anno Solare Attivo
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Tipologia Accesso</span>
+              <span class="font-extrabold text-sky-200">Abbonamento Annuale Solare</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Periodo Validità</span>
+              <span class="font-extrabold text-amber-300">1° Gennaio — 31 Dicembre</span>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <span class="text-slate-400 text-[10px] uppercase font-bold block">Assistenza Diretta</span>
+              <span class="font-extrabold text-emerald-300">@Dream_Team_PeGi</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-slate-300 text-xs leading-relaxed">
+            <p>
+              <strong class="text-white">Come funziona l'abbonamento:</strong> L'accesso copre l'intero anno solare con aggiornamenti costanti dei canali e dell'archivio delle serie.
+            </p>
+            <p>
+              Per richiedere la proroga, il rinnovo per il nuovo anno, verificare la scadenza del tuo profilo o fare richieste su nuove serie, contatta direttamente il supporto ufficiale su Telegram.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="contactSubscriptionInfo()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition shadow-md shadow-amber-500/20">
+          <i class="fa-brands fa-telegram mr-1.5"></i>Contatta @Dream_Team_PeGi su Telegram
+        </button>
+        <button type="button" onclick="closeSubscriptionModal()" class="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-black text-white transition">
+          Chiudi
         </button>
       </div>
     </div>
@@ -765,7 +1163,6 @@
               <div><span class="text-slate-400">Albi:</span> <span id="modal-albi" class="font-bold text-amber-300"></span></div>
               <div><span class="text-slate-400">File origine:</span> <span id="modal-file" class="font-medium text-slate-400"></span></div>
 
-              <!-- Selettore Stato Lettura Personale -->
               <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
                 <span class="text-slate-400 font-semibold">Stato Lettura:</span>
                 <select id="modal-read-select" onchange="changeModalReadStatus(event)" class="rounded-xl bg-slate-950 border border-slate-700 text-xs px-2.5 py-1.5 text-amber-300 focus:outline-none">
@@ -776,7 +1173,6 @@
               </div>
             </div>
 
-            <!-- Note Personali sulla Serie -->
             <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-3 space-y-1.5">
               <div class="flex items-center justify-between">
                 <label for="modal-series-note" class="text-[11px] font-bold uppercase tracking-wider text-amber-300">
@@ -810,6 +1206,32 @@
     </div>
   </div>
 
+  <!-- MODALE POP-UP OMONIMIE TRA MACRO SEZIONI -->
+  <div id="homonym-modal" style="display: none;" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+    <div class="w-full max-w-2xl pegi-futuristic-frame rounded-3xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 bg-slate-900/75">
+        <div>
+          <span class="block text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">Avviso Omonimia Catalogo</span>
+          <h3 id="homonym-modal-title" class="pegi-modal-series-title mt-0.5">Serie trovata in più macro sezioni</h3>
+        </div>
+        <button type="button" onclick="closeHomonymModal()" aria-label="Chiudi pop-up omonimie" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-200">
+        <p id="homonym-modal-summary" class="text-slate-300 bg-slate-900/75 border border-slate-800 rounded-2xl p-3.5 leading-relaxed"></p>
+        <div id="homonym-modal-groups" class="space-y-3"></div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-slate-900/75 flex justify-end">
+        <button type="button" onclick="closeHomonymModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
+          Chiudi
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm pegi-futuristic-frame rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-white"></div>
 
   <script>
@@ -824,8 +1246,6 @@
     const STORAGE_KEY_NOTES = "pegi_series_notes_v1";
     const STORAGE_KEY_GRID_DENSITY = "pegi_grid_density_v1";
 
-    
-    // === SISTEMA DI DIAGNOSTICA E ESPORTAZIONE LOG ===
     const DIAGNOSTIC_LOGS = [];
     const LOCANDINA_MISSING_LOG = new Set();
 
@@ -964,11 +1384,10 @@
     let activeQuickChip = "all";
     let linkClicksCount = 0;
     let activeModalIndex = null;
+    let lastHomonymReport = null;
+    let shownHomonymSignature = "";
+    let lastHealthReport = null;
 
-    /**
-     * Preserva al 100% l'esatto valore stringa presente nella colonna A degli Excel.
-     * Non altera nè rimuove né modifica alcuna parentesi, spazio o carattere.
-     */
     function formatExcelTitle(rawTitle) {
       if (rawTitle === undefined || rawTitle === null) return "Titolo non disponibile";
       const str = String(rawTitle).trim();
@@ -984,6 +1403,21 @@
       window.__toastTimer = setTimeout(() => {
         box.classList.add("hidden");
       }, 3200);
+    }
+
+    function contactSubscriptionInfo(customMessage = "") {
+      const text = customMessage || "Ciao @Dream_Team_PeGi, vorrei maggiori informazioni sul mio abbonamento al Catalogo Fumetti PeGi e sui servizi disponibili.";
+      const url = `https://t.me/Dream_Team_PeGi?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function fillSubscriptionInfoRequest() {
+      const input = document.getElementById("request-input");
+      if (input) {
+        input.value = "Richiesta informazioni abbonamento annuale e rinnovo per @Dream_Team_PeGi";
+        input.focus();
+        showToast("Messaggio precompilato nel campo segnalazioni.");
+      }
     }
 
     function togglePasswordVisibility() {
@@ -1026,6 +1460,14 @@
       document.getElementById("lock-screen").style.display = "none";
       document.getElementById("app-shell").style.display = "flex";
       showHome();
+    }
+
+    function openSubscriptionModal() {
+      document.getElementById("subscription-modal").style.display = "flex";
+    }
+
+    function closeSubscriptionModal() {
+      document.getElementById("subscription-modal").style.display = "none";
     }
 
     function openGuideModal() {
@@ -1080,7 +1522,6 @@
     function classifyCategory(item) {
       const origin = normalizeOriginName(item.file_origine);
 
-      // 1: Fumetti Italiani & Classici -> SUPER  FUMETTI PERSONAGG.xlsm e SUPER  SERIE FUMETTI.xlsm
       if (
         origin === "super fumetti personagg.xlsm" ||
         origin === "super serie fumetti.xlsm" ||
@@ -1090,7 +1531,6 @@
         return "italiani";
       }
 
-      // 2: MARVEL-DC -> SUPER PERSONAGGI MARVEL e DC.xlsm e SUPER SERIE MARVEL e DC.xlsm
       if (
         origin === "super personaggi marvel e dc.xlsm" ||
         origin === "super serie marvel e dc.xlsm" ||
@@ -1100,7 +1540,6 @@
         return "marvel_dc";
       }
 
-      // 3: Manga -> SUPER DATABASE MANGA.xlsm
       if (
         origin === "super database manga.xlsm" ||
         origin.includes("database manga")
@@ -1108,7 +1547,6 @@
         return "manga";
       }
 
-      // 4: Glamour -> SUPER GLAMOUR.xlsm
       if (
         origin === "super glamour.xlsm" ||
         origin.includes("super glamour")
@@ -1116,7 +1554,6 @@
         return "glamour";
       }
 
-      // 5: Walt Disney -> SUPER DISNEY.xlsm
       if (
         origin === "super disney.xlsm" ||
         origin.includes("super disney")
@@ -1124,7 +1561,6 @@
         return "disney";
       }
 
-      // 6: Topolino -> SUPER TOPOLINO.xlsx
       if (
         origin === "super topolino.xlsx" ||
         origin.includes("super topolino")
@@ -1153,16 +1589,6 @@
         tutti: "Tutte le Serie"
       };
       return labels[category] || "Fumetti Italiani & Classici";
-    }
-
-    function isMarvelSeries(item) {
-      const txt = `${formatExcelTitle(item.titolo)} ${item.scheda || ""} ${item.gruppo || ""} ${item.file_origine || ""}`.toLowerCase();
-      return txt.includes("marvel") || txt.includes("spider-man") || txt.includes("avengers") || txt.includes("x-men");
-    }
-
-    function isDcSeries(item) {
-      const txt = `${formatExcelTitle(item.titolo)} ${item.scheda || ""} ${item.gruppo || ""} ${item.file_origine || ""}`.toLowerCase();
-      return txt.includes("dc") || txt.includes("batman") || txt.includes("superman") || txt.includes("justice league");
     }
 
     function getSeriesUniqueKey(item, idx) {
@@ -1198,7 +1624,6 @@
         "./assets/banner.jpg",
         "assets/photo_2026-11-29_13-44-19.jpg",
         "./assets/photo_2026-11-29_13-44-19.jpg",
-        "assets/banner.ipg",
         "assets/banner.png"
       ],
       qr: [
@@ -1210,7 +1635,7 @@
       ]
     };
 
-    function handleAssetError(imgEl, kind, placeholderUrl) {
+    function handleAssetError(imgEl, kind) {
       if (!imgEl) return;
       const list = ASSET_CANDIDATES[kind] || [];
       const currentIdx = parseInt(imgEl.dataset.assetIdx || "0", 10);
@@ -1398,7 +1823,7 @@
       } catch (e) {
         queue = [];
       }
-      let nextIdx = parseInt(imgEl.dataset.coverIdx || "0", 10) + 1;
+      const nextIdx = parseInt(imgEl.dataset.coverIdx || "0", 10) + 1;
       imgEl.dataset.coverIdx = String(nextIdx);
 
       if (nextIdx < queue.length) {
@@ -1429,6 +1854,469 @@
       return getFallbackCover(cat, item.titolo);
     }
 
+    // === SALUTE DEL CATALOGO ===
+    function isAudioSeries(item) {
+      const title = formatExcelTitle(item?.titolo || "").toLowerCase();
+      const sheet = String(item?.scheda || "").toLowerCase();
+      const group = String(item?.gruppo || "").toLowerCase();
+      const blob = `${title} ${sheet} ${group}`;
+      return /\b(audible|audiolibro|audiolibri|audio)\b/i.test(blob);
+    }
+
+    function getSeriesIssueReasons(item, idx) {
+      const reasons = [];
+      const title = formatExcelTitle(item?.titolo);
+      const hasLink = Boolean(item?.link_telegram && String(item.link_telegram).trim());
+      const hasSheet = Boolean(item?.scheda && String(item.scheda).trim());
+      const hasGroup = Boolean(item?.gruppo && String(item.gruppo).trim());
+      const albiNum = parseAlbiCount(item?.albi);
+      const hasExplicitCover = Boolean(
+        (item?.locandina && String(item.locandina).trim()) ||
+        (item?.cover && String(item.cover).trim()) ||
+        (item?.immagine && String(item.immagine).trim())
+      );
+
+      if (!hasLink) reasons.push("Senza link Telegram");
+      if (!title || title === "Titolo non disponibile") reasons.push("Titolo mancante");
+      if (!hasSheet && !hasGroup) reasons.push("Scheda e gruppo mancanti");
+      if (albiNum <= 0 && !isAudioSeries(item)) reasons.push("Albi non indicati / 0");
+      if (!hasExplicitCover) reasons.push("Locandina non esplicita (usa ricerca cartella/fallback)");
+
+      const candidates = buildLocandinaCandidates(item, idx);
+      const missingHit = candidates.some((c) => LOCANDINA_MISSING_LOG.has(c));
+      if (missingHit) reasons.push("Locandina non trovata nel log");
+
+      return reasons;
+    }
+
+    function getCatalogHealthReport() {
+      const totalSeries = catalogData.length;
+      let withLink = 0;
+      let withoutLink = 0;
+      let zeroOrMissingAlbi = 0;
+      let missingMeta = 0;
+      let totalAlbi = 0;
+
+      const byCategory = {
+        italiani: { label: getCategoryLabel("italiani"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        marvel_dc: { label: getCategoryLabel("marvel_dc"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        manga: { label: getCategoryLabel("manga"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        disney: { label: getCategoryLabel("disney"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        topolino: { label: getCategoryLabel("topolino"), total: 0, withLink: 0, noLink: 0, albi: 0 },
+        glamour: { label: getCategoryLabel("glamour"), total: 0, withLink: 0, noLink: 0, albi: 0 }
+      };
+
+      const problemSeries = [];
+      const noLinkSeries = [];
+
+      catalogData.forEach((item, idx) => {
+        const cat = classifyCategory(item);
+        const title = formatExcelTitle(item.titolo);
+        const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+        const hasLink = Boolean(item.link_telegram && String(item.link_telegram).trim());
+        const albiNum = parseAlbiCount(item.albi);
+        const hasSheetOrGroup = Boolean((item.scheda && String(item.scheda).trim()) || (item.gruppo && String(item.gruppo).trim()));
+
+        totalAlbi += albiNum;
+        if (byCategory[cat]) {
+          byCategory[cat].total += 1;
+          byCategory[cat].albi += albiNum;
+          if (hasLink) byCategory[cat].withLink += 1;
+          else byCategory[cat].noLink += 1;
+        }
+
+        if (hasLink) withLink += 1;
+        else {
+          withoutLink += 1;
+          noLinkSeries.push({ idx, title, sheet, cat, catLabel: getCategoryLabel(cat) });
+        }
+
+        if (albiNum <= 0 && !isAudioSeries(item)) zeroOrMissingAlbi += 1;
+        if (!hasSheetOrGroup || !title || title === "Titolo non disponibile") missingMeta += 1;
+
+        const reasons = getSeriesIssueReasons(item, idx).filter(
+          (r) => r !== "Locandina non esplicita (usa ricerca cartella/fallback)"
+        );
+        if (reasons.length > 0) {
+          problemSeries.push({
+            idx,
+            title,
+            sheet,
+            cat,
+            catLabel: getCategoryLabel(cat),
+            reasons
+          });
+        }
+      });
+
+      const linkCoveragePct = totalSeries > 0 ? Math.round((withLink / totalSeries) * 100) : 0;
+      const metaCoveragePct = totalSeries > 0 ? Math.round(((totalSeries - missingMeta) / totalSeries) * 100) : 0;
+      const missingCoversLogged = LOCANDINA_MISSING_LOG.size;
+
+      let score = 100;
+      if (totalSeries > 0) {
+        const noLinkRatio = withoutLink / totalSeries;
+        const noAlbiRatio = zeroOrMissingAlbi / totalSeries;
+        const missingCoverPenalty = Math.min(20, missingCoversLogged * 2);
+        score = Math.max(
+          0,
+          Math.min(
+            100,
+            Math.round(100 - noLinkRatio * 45 - noAlbiRatio * 20 - missingCoverPenalty)
+          )
+        );
+      } else {
+        score = 0;
+      }
+
+      const report = {
+        generatedAt: new Date().toLocaleString("it-IT"),
+        totalSeries,
+        totalAlbi,
+        withLink,
+        withoutLink,
+        linkCoveragePct,
+        zeroOrMissingAlbi,
+        missingMeta,
+        metaCoveragePct,
+        missingCoversLogged,
+        missingCoversList: Array.from(LOCANDINA_MISSING_LOG),
+        score,
+        byCategory,
+        noLinkSeries,
+        problemSeries
+      };
+      lastHealthReport = report;
+      return report;
+    }
+
+    function updateHealthTopbarBadge() {
+      const badge = document.getElementById("health-topbar-badge");
+      if (!badge) return;
+      const r = getCatalogHealthReport();
+      badge.textContent = `${r.score}/100`;
+      if (r.score >= 80) {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-emerald-400/20 text-[10px] font-black text-emerald-200";
+      } else if (r.score >= 50) {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-amber-400/20 text-[10px] font-black text-amber-200";
+      } else {
+        badge.className = "px-1.5 py-0.5 rounded-md bg-rose-500/20 text-[10px] font-black text-rose-200";
+      }
+    }
+
+    function openCatalogHealthModal() {
+      const modal = document.getElementById("health-modal");
+      const body = document.getElementById("health-modal-body");
+      if (!modal || !body) return;
+
+      const r = getCatalogHealthReport();
+      updateHealthTopbarBadge();
+
+      const scoreTone = r.score >= 80
+        ? "text-emerald-300 border-emerald-400/40 bg-emerald-500/10"
+        : (r.score >= 50 ? "text-amber-300 border-amber-400/40 bg-amber-400/10" : "text-rose-300 border-rose-400/40 bg-rose-500/10");
+
+      const categoryRows = Object.entries(r.byCategory).map(([key, c]) => {
+        const pct = c.total > 0 ? Math.round((c.withLink / c.total) * 100) : 0;
+        return `
+          <tr class="hover:bg-slate-900/50">
+            <td class="py-2.5 px-3 font-bold text-white">${c.label}</td>
+            <td class="py-2.5 px-3 text-slate-200">${c.total.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-amber-300 font-semibold">${c.albi.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-emerald-300 font-bold">${c.withLink.toLocaleString("it-IT")} (${pct}%)</td>
+            <td class="py-2.5 px-3 text-rose-300 font-bold">${c.noLink.toLocaleString("it-IT")}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button type="button" onclick="closeCatalogHealthModal(); openDirectCatalog('${key}');" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-bold text-sky-200 transition">
+                Apri Sezione
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const issuesPreview = r.problemSeries.slice(0, 12).map((p) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800/90">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${p.title}</div>
+            <div class="text-[11px] text-amber-300 truncate">${p.reasons.join(" • ")}</div>
+            <div class="text-[10px] text-slate-400">${p.catLabel} • Scheda: ${p.sheet}</div>
+          </div>
+          <button type="button" onclick="closeCatalogHealthModal(); openModal(${p.idx});" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-sky-300 shrink-0 transition">
+            Scheda
+          </button>
+        </div>
+      `).join("");
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${scoreTone}">
+          <div>
+            <div class="text-[11px] font-black uppercase tracking-wider opacity-80">Indice Complessivo Salute Catalogo</div>
+            <div class="text-2xl font-black mt-0.5">${r.score} / 100</div>
+            <div class="text-xs opacity-85 mt-0.5">Ultimo audit: ${r.generatedAt} • ${r.totalSeries.toLocaleString("it-IT")} serie • ${r.totalAlbi.toLocaleString("it-IT")} albi</div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="closeCatalogHealthModal(); filterCatalogNoLinks();" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-xs font-extrabold text-rose-200 transition">
+              <i class="fa-solid fa-link-slash mr-1"></i>Filtra Senza Link (${r.withoutLink})
+            </button>
+            <button type="button" onclick="closeCatalogHealthModal(); filterCatalogNeedsAttention();" class="px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-xs font-extrabold text-amber-200 transition">
+              <i class="fa-solid fa-triangle-exclamation mr-1"></i>Serie da Verificare (${r.problemSeries.length})
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">Copertura Link</div>
+            <div class="text-xl font-black text-white mt-1">${r.linkCoveragePct}%</div>
+            <div class="text-[11px] text-slate-400">${r.withLink} attivi / ${r.withoutLink} mancanti</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-sky-300">Completezza Metadati</div>
+            <div class="text-xl font-black text-white mt-1">${r.metaCoveragePct}%</div>
+            <div class="text-[11px] text-slate-400">${r.missingMeta} con dati scheda/titolo assenti</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Albi Non Indicati</div>
+            <div class="text-xl font-black text-white mt-1">${r.zeroOrMissingAlbi}</div>
+            <div class="text-[11px] text-slate-400">Serie con 0 o valore non numerico</div>
+          </div>
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-rose-300">Locandine Mancanti</div>
+            <div class="text-xl font-black text-white mt-1">${r.missingCoversLogged}</div>
+            <div class="text-[11px] text-slate-400">Rilevate in questa sessione</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 text-xs font-black uppercase tracking-wider text-sky-300">
+            Dettaglio Salute per Macro Sezione
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-950/70 text-slate-400 border-b border-slate-800 uppercase font-black tracking-wider text-[10px]">
+                  <th class="py-2.5 px-3">Macro Sezione</th>
+                  <th class="py-2.5 px-3">Serie</th>
+                  <th class="py-2.5 px-3">Albi</th>
+                  <th class="py-2.5 px-3">Link Attivi</th>
+                  <th class="py-2.5 px-3">Senza Link</th>
+                  <th class="py-2.5 px-3 text-right">Azione</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60">${categoryRows}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-amber-300">
+              <i class="fa-solid fa-clipboard-check mr-1.5"></i>Voci con Criticità Rilevate (${r.problemSeries.length})
+            </h4>
+            <span class="text-[11px] text-slate-400">Anteprima prime 12 voci</span>
+          </div>
+          ${issuesPreview || `<div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/35 p-3.5 text-xs text-emerald-200 font-semibold">Nessuna criticità rilevata sulle serie analizzate.</div>`}
+        </div>
+      `;
+
+      modal.style.display = "flex";
+    }
+
+    function closeCatalogHealthModal() {
+      const modal = document.getElementById("health-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function filterCatalogNoLinks() {
+      openDirectCatalog("tutti", "");
+      applyQuickChip("no-link");
+      showToast("Filtro attivato: serie senza link Telegram.");
+    }
+
+    function filterCatalogNeedsAttention() {
+      const r = getCatalogHealthReport();
+      openDirectCatalog("tutti", "");
+      const grid = document.getElementById("catalog-grid");
+      if (!grid) return;
+      setGridDensity(gridDensity);
+
+      if (!r.problemSeries.length) {
+        showToast("Nessuna serie critica trovata!");
+        applyFilters();
+        return;
+      }
+
+      document.getElementById("catalog-header-scope").textContent = "Salute del Catalogo";
+      document.getElementById("catalog-header-title").textContent = `Serie da Verificare (${r.problemSeries.length})`;
+      document.getElementById("count-badge").textContent = String(r.problemSeries.length);
+
+      grid.innerHTML = r.problemSeries.map((p) => {
+        const item = catalogData[p.idx];
+        const cover = resolveCoverUrl(item, p.idx);
+        const fallback = getFallbackCover(p.cat, p.title);
+        return `
+          <article class="pegi-futuristic-frame rounded-2xl overflow-hidden flex flex-col justify-between border-amber-400/40">
+            <div>
+              <div onclick="openModal(${p.idx})" class="cursor-pointer relative aspect-[3/4] bg-slate-900 overflow-hidden">
+                <img
+                  src="${cover}"
+                  alt="${p.title.replace(/"/g, "&quot;")}"
+                  loading="lazy"
+                  data-cover-idx="0"
+                  data-cover-queue="${encodeURIComponent(JSON.stringify(buildLocandinaCandidates(item, p.idx)))}"
+                  onerror="applyCoverImageFallback(this, null, '${fallback}');"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-3.5 space-y-2">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 truncate">${p.catLabel}</div>
+                <h4 onclick="openModal(${p.idx})" class="cursor-pointer pegi-series-title line-clamp-2">${p.title}</h4>
+                <div class="text-[11px] text-rose-300 font-semibold space-y-0.5">
+                  ${p.reasons.map((rs) => `<div>• ${rs}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="px-3.5 pb-3.5 pt-1">
+              <button type="button" onclick="openModal(${p.idx})" class="w-full py-2 px-3 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-xs font-extrabold text-amber-200 transition">
+                Apri Scheda
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      showToast(`Mostrate ${r.problemSeries.length} serie da verificare.`);
+    }
+
+    function buildHealthReportText(r) {
+      const lines = [
+        "==========================================================",
+        "CATALOGO FUMETTI PEGI - REPORT SALUTE DEL CATALOGO",
+        `Data audit: ${r.generatedAt}`,
+        `Indice salute: ${r.score}/100`,
+        `Serie totali: ${r.totalSeries} | Albi totali: ${r.totalAlbi}`,
+        `Link attivi: ${r.withLink} (${r.linkCoveragePct}%) | Senza link: ${r.withoutLink}`,
+        `Completezza metadati: ${r.metaCoveragePct}% | Albi 0/N/D: ${r.zeroOrMissingAlbi}`,
+        `Locandine mancanti loggate: ${r.missingCoversLogged}`,
+        "==========================================================",
+        "",
+        "RIEPILOGO PER MACRO SEZIONE:"
+      ];
+
+      Object.values(r.byCategory).forEach((c) => {
+        lines.push(`- ${c.label}: ${c.total} serie | ${c.albi} albi | Link attivi: ${c.withLink} | Senza link: ${c.noLink}`);
+      });
+
+      if (r.problemSeries.length > 0) {
+        lines.push("", "SERIE CON CRITICITA' (prime 100):");
+        r.problemSeries.slice(0, 100).forEach((p, idx) => {
+          lines.push(`${idx + 1}. ${p.title} [${p.catLabel} / ${p.sheet}] -> ${p.reasons.join("; ")}`);
+        });
+      }
+
+      return lines.join("\n");
+    }
+
+    function copyHealthReportToClipboard() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const txt = buildHealthReportText(r);
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("Report Salute del Catalogo copiato negli appunti!");
+      }).catch(() => {
+        showToast("Impossibile copiare automaticamente il report.");
+      });
+    }
+
+    function exportHealthReportTxt() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const txt = buildHealthReportText(r);
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-salute-catalogo-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Report Salute (.TXT) scaricato!");
+    }
+
+    function exportHealthReportJson() {
+      const r = lastHealthReport || getCatalogHealthReport();
+      const jsonStr = JSON.stringify(r, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-salute-catalogo-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Report Salute (.JSON) scaricato!");
+    }
+
+    function randomizeMacroSectionPosters(notifyUser = false) {
+      const macroKeys = ["italiani", "marvel_dc", "manga", "disney", "topolino", "glamour"];
+      const poolByCat = {
+        italiani: [],
+        marvel_dc: [],
+        manga: [],
+        disney: [],
+        topolino: [],
+        glamour: []
+      };
+
+      catalogData.forEach((item, idx) => {
+        const c = classifyCategory(item);
+        if (poolByCat[c]) {
+          poolByCat[c].push({ item, idx });
+        }
+      });
+
+      macroKeys.forEach((catKey) => {
+        const thumbEl = document.getElementById(`cat-thumb-${catKey}`);
+        const randTitleEl = document.getElementById(`cat-random-title-${catKey}`);
+        const pool = poolByCat[catKey] || [];
+        const fallbackUrl = getFallbackCover(catKey, getCategoryLabel(catKey));
+
+        if (!pool.length) {
+          if (thumbEl) {
+            thumbEl.onerror = null;
+            thumbEl.src = fallbackUrl;
+          }
+          if (randTitleEl) {
+            randTitleEl.innerHTML = `<i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>Nessuna serie disponibile`;
+          }
+          return;
+        }
+
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        const cleanTitle = formatExcelTitle(chosen.item.titolo);
+        const candidates = buildLocandinaCandidates(chosen.item, chosen.idx);
+        const firstUrl = candidates.length > 0 ? candidates[0] : fallbackUrl;
+
+        if (thumbEl) {
+          thumbEl.dataset.coverIdx = "0";
+          thumbEl.dataset.coverQueue = JSON.stringify(candidates);
+          thumbEl.alt = `${getCategoryLabel(catKey)} - ${cleanTitle}`;
+          thumbEl.onerror = function () {
+            applyCoverImageFallback(this, chosen.item, fallbackUrl);
+          };
+          thumbEl.src = firstUrl;
+        }
+
+        if (randTitleEl) {
+          randTitleEl.innerHTML = `<i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>${cleanTitle}`;
+          randTitleEl.title = `Locandina random: ${cleanTitle}`;
+        }
+      });
+
+      if (notifyUser) {
+        showToast("Locandine random delle macro sezioni aggiornate!");
+      }
+    }
+
     function updateStatsAndCounts() {
       const totalSeries = catalogData.length;
 
@@ -1453,28 +2341,14 @@
       document.getElementById("count-topolino").textContent = `${counts.topolino.toLocaleString("it-IT")} serie`;
       document.getElementById("count-glamour").textContent = `${counts.glamour.toLocaleString("it-IT")} serie`;
 
-      const firstCoverByCat = {};
-      catalogData.forEach((item, idx) => {
-        const c = classifyCategory(item);
-        if (!firstCoverByCat[c]) {
-          const candidates = buildLocandinaCandidates(item, idx);
-          if (candidates.length > 0) {
-            firstCoverByCat[c] = candidates[0];
-          }
-        }
-      });
-
-      ["italiani", "marvel_dc", "manga", "disney", "topolino", "glamour"].forEach((catKey) => {
-        const thumbEl = document.getElementById(`cat-thumb-${catKey}`);
-        if (thumbEl && firstCoverByCat[catKey]) {
-          thumbEl.src = firstCoverByCat[catKey];
-        }
-      });
+      randomizeMacroSectionPosters(false);
 
       buildTicker();
       renderRecentViewsUI();
       renderContinueReadingUI();
       renderUserRequestsUI();
+      updateHealthTopbarBadge();
+      updateGlobalReadingUI();
     }
 
     function buildTicker() {
@@ -1638,7 +2512,7 @@
       } catch (e) {}
       input.value = "";
       renderUserRequestsUI();
-      showToast("Segnalazione inviata con successo!");
+      showToast("Segnalazione registrata con successo!");
     }
 
     function renderUserRequestsUI() {
@@ -1654,14 +2528,96 @@
         list.innerHTML = `<span class="italic text-slate-500">Nessuna segnalazione inserita.</span>`;
         return;
       }
-      list.innerHTML = reqs.slice(0, 3).map((r) => `
-        <div class="border-b border-slate-800/60 pb-1">
-          <span class="text-[10px] text-emerald-300 font-bold">${r.date}:</span> ${r.text}
+      list.innerHTML = reqs.map((r, i) => `
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800/60 pb-1.5 pt-1">
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] text-emerald-300 font-bold">${r.date}:</span>
+            <span class="text-slate-200">${r.text}</span>
+          </div>
+          <button type="button" onclick="sendSingleRequestToTelegram(${i})" class="text-[10px] font-bold text-sky-300 hover:text-sky-200 shrink-0 ml-1" title="Invia su Telegram a @Dream_Team_PeGi">
+            <i class="fa-brands fa-telegram mr-0.5"></i>Invia
+          </button>
         </div>
       `).join("");
     }
 
+    function sendSingleRequestToTelegram(index) {
+      let reqs = [];
+      try {
+        reqs = JSON.parse(localStorage.getItem(STORAGE_KEY_REQUESTS) || "[]");
+      } catch (e) {
+        reqs = [];
+      }
+      const item = reqs[index];
+      if (!item) return;
+      const msg = `Ciao @Dream_Team_PeGi, invio segnalazione dal Catalogo PeGi (${item.date}): "${item.text}"`;
+      contactSubscriptionInfo(msg);
+    }
+
+    function exportUserRequests() {
+      let reqs = [];
+      try {
+        reqs = JSON.parse(localStorage.getItem(STORAGE_KEY_REQUESTS) || "[]");
+      } catch (e) {
+        reqs = [];
+      }
+      if (!reqs.length) {
+        showToast("Nessuna segnalazione da esportare.");
+        return;
+      }
+      const lines = [
+        "=========================================",
+        "CATALOGO PEGI - LISTA RICHIESTE E SEGNALAZIONI",
+        `Esportato il: ${new Date().toLocaleString("it-IT")}`,
+        "=========================================",
+        ""
+      ];
+      reqs.forEach((r, idx) => {
+        lines.push(`${idx + 1}. [${r.date}] ${r.text}`);
+      });
+      const content = lines.join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pegi-segnalazioni-${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("File segnalazioni esportato!");
+    }
+
+    function updateGlobalReadingUI() {
+      const total = catalogData.length;
+      let readTotal = 0;
+      let inReadingTotal = 0;
+
+      catalogData.forEach((item, idx) => {
+        const key = getSeriesUniqueKey(item, idx);
+        const st = readStatuses[key];
+        if (st === "letto") readTotal += 1;
+        else if (st === "in_lettura") inReadingTotal += 1;
+      });
+
+      const pct = total > 0 ? Math.round((readTotal / total) * 100) : 0;
+      const sumEl = document.getElementById("global-reading-summary");
+      const pctEl = document.getElementById("global-reading-pct");
+      const barEl = document.getElementById("global-reading-bar");
+      const catPill = document.getElementById("catalog-global-reading-pill");
+
+      if (sumEl) {
+        sumEl.textContent = `${readTotal.toLocaleString("it-IT")} lette • ${inReadingTotal.toLocaleString("it-IT")} in lettura su ${total.toLocaleString("it-IT")} serie totali`;
+      }
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (catPill) {
+        catPill.textContent = `Globale: ${readTotal.toLocaleString("it-IT")} lette • ${inReadingTotal.toLocaleString("it-IT")} in lettura (${pct}%)`;
+      }
+    }
+
     function renderContinueReadingUI() {
+      updateGlobalReadingUI();
       const box = document.getElementById("continue-reading-container");
       const countEl = document.getElementById("continue-reading-count");
       if (!box) return;
@@ -1768,10 +2724,11 @@
       } catch (e) {}
     }
 
-        function showHome() {
+    function showHome() {
       document.getElementById("home-view").style.display = "block";
       document.getElementById("sheets-view").style.display = "none";
       document.getElementById("catalog-view").style.display = "none";
+      randomizeMacroSectionPosters(false);
     }
 
     function openSheetsView(category) {
@@ -1799,32 +2756,95 @@
       renderSheetsGrid();
     }
 
+    function normalizeSearchTokens(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function matchesQuerySmart(haystack, rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (!q) return true;
+      const normHay = String(haystack || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const normQ = q
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      if (normHay.includes(normQ)) return true;
+
+      const tokens = normalizeSearchTokens(q);
+      if (!tokens.length) return false;
+      const hayTokens = normalizeSearchTokens(haystack);
+      return tokens.every(
+        (tok) => normHay.includes(tok) || hayTokens.some((ht) => ht.includes(tok))
+      );
+    }
+
+    function clearSheetSearch() {
+      const inp = document.getElementById("sheet-search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      renderSheetsGrid();
+    }
+
     function renderSheetsGrid() {
       const grid = document.getElementById("sheets-grid");
       if (!grid) return;
 
-      const query = (document.getElementById("sheet-search-input")?.value || "").trim().toLowerCase();
-      const itemsInCat = catalogData.filter((it) => classifyCategory(it) === currentCategory);
+      const rawQuery = document.getElementById("sheet-search-input")?.value || "";
+      const query = rawQuery.trim().toLowerCase();
+
+      const itemsInCatWithIdx = catalogData
+        .map((it, idx) => ({ item: it, idx }))
+        .filter(({ item }) => classifyCategory(item) === currentCategory);
 
       const mapSheets = new Map();
-      itemsInCat.forEach((it) => {
+      itemsInCatWithIdx.forEach(({ item: it }) => {
         const sName = formatExcelTitle(it.scheda || it.gruppo || "Generale");
+        const gName = formatExcelTitle(it.gruppo || "");
+        const tName = formatExcelTitle(it.titolo || "");
         if (!mapSheets.has(sName)) {
-          mapSheets.set(sName, { name: sName, count: 0, albi: 0, inCorso: 0, conLink: 0 });
+          mapSheets.set(sName, {
+            name: sName,
+            count: 0,
+            albi: 0,
+            inCorso: 0,
+            conLink: 0,
+            searchBlob: `${sName} ${gName}`
+          });
+        } else if (gName) {
+          mapSheets.get(sName).searchBlob += ` ${gName}`;
         }
         const entry = mapSheets.get(sName);
+        if (tName) entry.searchBlob += ` ${tName}`;
         entry.count += 1;
         entry.albi += parseAlbiCount(it.albi);
         if (it.stato === "in-corso") entry.inCorso += 1;
         if (it.link_telegram && String(it.link_telegram).trim()) entry.conLink += 1;
       });
 
-      const list = Array.from(mapSheets.values())
-        .filter((s) => !query || s.name.toLowerCase().includes(query))
-        .sort((a, b) => a.name.localeCompare(b.name, "it"));
+      const allSheets = Array.from(mapSheets.values()).sort((a, b) => a.name.localeCompare(b.name, "it"));
+      const list = allSheets.filter((s) => matchesQuerySmart(`${s.name} ${s.searchBlob}`, query));
 
       if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-sm">Nessuna scheda trovata.</div>`;
+        grid.innerHTML = `
+          <div class="col-span-full pegi-futuristic-frame rounded-2xl p-8 text-center space-y-3">
+            <div class="text-slate-300 text-sm font-bold">Nessuna scheda trovata per "${rawQuery.trim()}" in ${getCategoryLabel(currentCategory)}.</div>
+            <div class="text-xs text-slate-400 font-semibold">Puoi cancellare il filtro oppure cercare in tutto il catalogo.</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="clearSheetSearch()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white transition">
+                Pulisci filtro
+              </button>
+            </div>
+          </div>
+        `;
         return;
       }
 
@@ -1923,11 +2943,11 @@
       const btn = document.getElementById("saved-filter-btn");
       if (!btn) return;
       if (onlySavedFilter) {
-        btn.className = "px-3.5 py-2 rounded-2xl bg-amber-400/20 border border-amber-400 text-xs font-bold text-amber-200 transition";
-        btn.innerHTML = `<i class="fa-solid fa-star mr-1.5"></i>Solo Salvate`;
+        btn.className = "px-3 py-2 rounded-xl bg-amber-400/20 border border-amber-400 text-xs font-bold text-amber-200 transition";
+        btn.innerHTML = `<i class="fa-solid fa-star"></i>`;
       } else {
-        btn.className = "px-3.5 py-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition";
-        btn.innerHTML = `<i class="fa-regular fa-star mr-1.5"></i>Solo Salvate`;
+        btn.className = "px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 transition";
+        btn.innerHTML = `<i class="fa-regular fa-star"></i>`;
       }
     }
 
@@ -1943,8 +2963,275 @@
       applyFilters();
     }
 
+    function normalizeSeriesLookupTitle(rawTitle) {
+      return formatExcelTitle(rawTitle)
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ")
+        .trim();
+    }
+
+    function findCrossSectionHomonyms(queryText, scopedCategory = "tutti") {
+      const q = String(queryText || "").trim().toLowerCase();
+      if (!q || q.length < 2) return null;
+
+      const allMatches = catalogData
+        .map((item, idx) => {
+          const title = formatExcelTitle(item.titolo);
+          const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+          const group = formatExcelTitle(item.gruppo || "—");
+          const catSlug = classifyCategory(item);
+          const catLabel = getCategoryLabel(catSlug);
+          const hay = `${title} ${sheet} ${group} ${catLabel}`.toLowerCase();
+          return { item, idx, title, sheet, group, catSlug, catLabel, hay };
+        })
+        .filter((m) => m.hay.includes(q));
+
+      if (!allMatches.length) return null;
+
+      const byCategory = new Map();
+      allMatches.forEach((m) => {
+        if (!byCategory.has(m.catSlug)) {
+          byCategory.set(m.catSlug, {
+            catSlug: m.catSlug,
+            catLabel: m.catLabel,
+            items: []
+          });
+        }
+        byCategory.get(m.catSlug).items.push(m);
+      });
+
+      const byNormTitle = new Map();
+      allMatches.forEach((m) => {
+        const norm = normalizeSeriesLookupTitle(m.title) || m.title.toLowerCase();
+        if (!byNormTitle.has(norm)) byNormTitle.set(norm, new Set());
+        byNormTitle.get(norm).add(m.catSlug);
+      });
+
+      const hasDuplicateTitleAcrossSections = Array.from(byNormTitle.values()).some((setCats) => setCats.size > 1);
+      const hasMultipleSections = byCategory.size > 1;
+      const hasOutsideScopedSection =
+        scopedCategory &&
+        scopedCategory !== "tutti" &&
+        Array.from(byCategory.keys()).some((c) => c !== scopedCategory);
+
+      if (!hasDuplicateTitleAcrossSections && !hasMultipleSections && !hasOutsideScopedSection) {
+        return null;
+      }
+
+      return {
+        query: queryText.trim(),
+        totalMatches: allMatches.length,
+        hasDuplicateTitleAcrossSections,
+        hasMultipleSections,
+        hasOutsideScopedSection,
+        sections: Array.from(byCategory.values())
+      };
+    }
+
+    function openHomonymPopup(report) {
+      if (!report || !report.sections || !report.sections.length) return;
+      lastHomonymReport = report;
+
+      const modal = document.getElementById("homonym-modal");
+      const titleEl = document.getElementById("homonym-modal-title");
+      const summaryEl = document.getElementById("homonym-modal-summary");
+      const groupsEl = document.getElementById("homonym-modal-groups");
+      if (!modal || !titleEl || !summaryEl || !groupsEl) return;
+
+      titleEl.textContent = `Risultati per "${report.query}" in ${report.sections.length} macro sezioni`;
+      summaryEl.innerHTML = report.hasDuplicateTitleAcrossSections
+        ? `Ho rilevato voci con nome simile o identico distribuite su <strong class="text-amber-300">${report.sections.length} macro sezioni</strong> diverse. Scegli direttamente la sezione o la singola scheda qui sotto per aprirla senza confusione:`
+        : `La ricerca <strong class="text-sky-300">"${report.query}"</strong> compare in <strong class="text-amber-300">${report.totalMatches}</strong> voci suddivise tra <strong class="text-amber-300">${report.sections.length} macro sezioni</strong>. Ecco dove si trovano:`;
+
+      groupsEl.innerHTML = report.sections.map((sec) => {
+        const sampleRows = sec.items.slice(0, 6).map((entry) => {
+          const albiNum = parseAlbiCount(entry.item.albi);
+          return `
+            <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-slate-950/75 border border-slate-800/90">
+              <div class="min-w-0">
+                <div class="font-bold text-white truncate">${entry.title}</div>
+                <div class="text-[11px] text-slate-400 truncate">Scheda: ${entry.sheet} • ${albiNum > 0 ? albiNum.toLocaleString("it-IT") + " albi" : "Albi N/D"}</div>
+              </div>
+              <button
+                type="button"
+                onclick="closeHomonymModal(); openModal(${entry.idx});"
+                class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-[11px] font-bold text-sky-200 shrink-0 transition"
+              >
+                Apri
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-200">
+                <i class="fa-solid fa-folder-open mr-1.5"></i>${sec.catLabel} (${sec.items.length})
+              </span>
+              <button
+                type="button"
+                onclick="closeHomonymModal(); jumpToSectionWithQuery('${sec.catSlug}', '${report.query.replace(/'/g, "\\'")}');"
+                class="px-3 py-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-200 transition"
+              >
+                Vai in ${sec.catLabel} <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+            <div class="space-y-1.5">${sampleRows}</div>
+          </div>
+        `;
+      }).join("");
+
+      modal.style.display = "flex";
+    }
+
+    function closeHomonymModal() {
+      const modal = document.getElementById("homonym-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function openHomonymPopupFromBanner() {
+      if (lastHomonymReport) {
+        openHomonymPopup(lastHomonymReport);
+      }
+    }
+
+    function jumpToSectionWithQuery(catSlug, queryStr) {
+      currentCategory = catSlug || "tutti";
+      currentSheet = "";
+      cameFromSheets = false;
+
+      document.getElementById("home-view").style.display = "none";
+      document.getElementById("sheets-view").style.display = "none";
+      document.getElementById("catalog-view").style.display = "flex";
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) searchInput.value = queryStr || "";
+      updateSavedFilterButtonUI();
+      syncQuickChipsUI();
+      applyFilters();
+    }
+
+    function clearHomeSearch() {
+      const inp = document.getElementById("home-search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      handleHomeSearchInput();
+    }
+
+    function clearCatalogSearch() {
+      const inp = document.getElementById("search-input");
+      if (inp) inp.value = "";
+      shownHomonymSignature = "";
+      applyFilters();
+    }
+
+    function handleHomeSearchInput() {
+      const rawQ = document.getElementById("home-search-input")?.value || "";
+      const q = rawQ.trim().toLowerCase();
+      const clearBtn = document.getElementById("home-search-clear");
+      const resultsBox = document.getElementById("home-search-results");
+      const listBox = document.getElementById("home-search-list");
+      const countEl = document.getElementById("home-search-count");
+      const secPill = document.getElementById("home-search-sections-pill");
+      const banner = document.getElementById("home-homonym-banner");
+      const bannerTitle = document.getElementById("home-homonym-title");
+      const bannerDesc = document.getElementById("home-homonym-desc");
+      const bannerChips = document.getElementById("home-homonym-chips");
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !rawQ);
+      }
+
+      if (!q || q.length < 2) {
+        if (resultsBox) resultsBox.classList.add("hidden");
+        if (banner) banner.classList.add("hidden");
+        return;
+      }
+
+      const matches = catalogData
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          const cleanTitle = formatExcelTitle(item.titolo);
+          const catSlug = classifyCategory(item);
+          const catLabel = getCategoryLabel(catSlug);
+          const hay = `${cleanTitle} ${item.scheda || ""} ${item.gruppo || ""} ${catLabel}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+      const report = findCrossSectionHomonyms(rawQ, "tutti");
+      if (report && banner && bannerTitle && bannerDesc && bannerChips) {
+        lastHomonymReport = report;
+        banner.classList.remove("hidden");
+        bannerTitle.textContent = report.hasDuplicateTitleAcrossSections
+          ? `Attenzione: "${report.query}" compare con nome simile/uguale in ${report.sections.length} macro sezioni!`
+          : `"${report.query}" è presente in ${report.sections.length} macro sezioni diverse`;
+        bannerDesc.textContent =
+          "Posizioni trovate: " +
+          report.sections.map((s) => `${s.catLabel} (${s.items.length})`).join(" • ");
+        bannerChips.innerHTML = report.sections
+          .map(
+            (s) => `
+            <button type="button" onclick="jumpToSectionWithQuery('${s.catSlug}', '${report.query.replace(/'/g, "\\'")}');" class="px-2.5 py-1 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">
+              ${s.catLabel} (${s.items.length})
+            </button>
+          `
+          )
+          .join("");
+
+        const sig = `home:${q}:${report.sections.map((s) => `${s.catSlug}:${s.items.length}`).join("|")}`;
+        if (report.hasDuplicateTitleAcrossSections && shownHomonymSignature !== sig) {
+          shownHomonymSignature = sig;
+          openHomonymPopup(report);
+        }
+      } else if (banner) {
+        banner.classList.add("hidden");
+      }
+
+      if (resultsBox && listBox && countEl && secPill) {
+        resultsBox.classList.remove("hidden");
+        countEl.textContent = `${matches.length.toLocaleString("it-IT")} ${matches.length === 1 ? "risultato trovato" : "risultati trovati"}`;
+        const distinctCats = Array.from(new Set(matches.map(({ item }) => getCategoryLabel(classifyCategory(item)))));
+        secPill.textContent = distinctCats.length ? `Sezioni: ${distinctCats.join(", ")}` : "";
+
+        if (!matches.length) {
+          listBox.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-3">Nessuna serie trovata per "${rawQ.trim()}".</div>`;
+        } else {
+          listBox.innerHTML = matches.slice(0, 12).map(({ item, idx }) => {
+            const title = formatExcelTitle(item.titolo);
+            const catLabel = getCategoryLabel(classifyCategory(item));
+            const sheet = formatExcelTitle(item.scheda || item.gruppo || "Generale");
+            return `
+              <button type="button" onclick="openModal(${idx})" class="text-left p-3 rounded-2xl bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-sky-400/50 transition space-y-1">
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 truncate">${catLabel}</div>
+                <div class="text-xs font-extrabold text-white truncate">${title}</div>
+                <div class="text-[11px] text-slate-400 truncate">Scheda: ${sheet}</div>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    function runHomeGlobalSearch() {
+      const rawQ = document.getElementById("home-search-input")?.value || "";
+      const q = rawQ.trim();
+      if (!q) {
+        openDirectCatalog("tutti");
+        return;
+      }
+      const report = findCrossSectionHomonyms(q, "tutti");
+      if (report && report.hasDuplicateTitleAcrossSections) {
+        openHomonymPopup(report);
+      }
+      jumpToSectionWithQuery("tutti", q);
+    }
+
     function applyFilters() {
-      const q = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const rawQ = document.getElementById("search-input")?.value || "";
+      const q = rawQ.trim().toLowerCase();
+      const catClearBtn = document.getElementById("catalog-search-clear");
+      if (catClearBtn) catClearBtn.classList.toggle("hidden", !rawQ);
       const statusVal = document.getElementById("status-filter")?.value || "all";
       const readVal = document.getElementById("read-filter")?.value || "all";
       const linkVal = document.getElementById("link-filter")?.value || "all";
@@ -1952,7 +3239,6 @@
 
       let list = catalogData.map((item, idx) => ({ item, idx }));
 
-      // Quando l'utente digita una ricerca, cerca in TUTTE le macro sezioni così trova anche omonimie in altre sezioni
       if (!q && currentCategory && currentCategory !== "tutti") {
         list = list.filter(({ item }) => classifyCategory(item) === currentCategory);
       }
@@ -2034,17 +3320,56 @@
         headerAlbi.innerHTML = `<i class="fa-solid fa-book-open mr-1.5 text-amber-300"></i>${totalAlbiFiltered.toLocaleString("it-IT")} albi`;
       }
 
-      let totalCount = list.length;
-      let readCount = list.filter(({ item, idx }) => {
+      const totalCount = list.length;
+      const readCount = list.filter(({ item, idx }) => {
         const key = getSeriesUniqueKey(item, idx);
         return readStatuses[key] === "letto";
       }).length;
-      let perc = totalCount > 0 ? Math.round((readCount / totalCount) * 100) : 0;
+      const perc = totalCount > 0 ? Math.round((readCount / totalCount) * 100) : 0;
 
       const pBar = document.getElementById("catalog-progress-bar");
       const pTxt = document.getElementById("catalog-progress-text");
       if (pBar) pBar.style.width = `${perc}%`;
       if (pTxt) pTxt.textContent = `${perc}% (${readCount}/${totalCount} lette)`;
+      updateGlobalReadingUI();
+
+      const catBanner = document.getElementById("catalog-homonym-banner");
+      const catBannerTitle = document.getElementById("catalog-homonym-title");
+      const catBannerDesc = document.getElementById("catalog-homonym-desc");
+      const catBannerChips = document.getElementById("catalog-homonym-chips");
+
+      if (q && q.length >= 2) {
+        const report = findCrossSectionHomonyms(rawQ, currentCategory);
+        if (report && catBanner && catBannerTitle && catBannerDesc && catBannerChips) {
+          lastHomonymReport = report;
+          catBanner.classList.remove("hidden");
+          catBannerTitle.textContent = report.hasDuplicateTitleAcrossSections
+            ? `Omonimia rilevata: "${report.query}" è presente in ${report.sections.length} macro sezioni`
+            : `"${report.query}" presente anche in altre macro sezioni (${report.sections.length})`;
+          catBannerDesc.textContent =
+            "Dove si trova: " +
+            report.sections.map((s) => `${s.catLabel} (${s.items.length})`).join(" • ");
+          catBannerChips.innerHTML = report.sections
+            .map(
+              (s) => `
+              <button type="button" onclick="jumpToSectionWithQuery('${s.catSlug}', '${report.query.replace(/'/g, "\\'")}');" class="px-2.5 py-1 rounded-xl bg-slate-950/85 hover:bg-slate-900 border border-amber-300/40 text-[11px] font-bold text-amber-200 transition">
+                ${s.catLabel} (${s.items.length})
+              </button>
+            `
+            )
+            .join("");
+
+          const sig = `cat:${currentCategory}:${q}:${report.sections.map((s) => `${s.catSlug}:${s.items.length}`).join("|")}`;
+          if (report.hasDuplicateTitleAcrossSections && shownHomonymSignature !== sig) {
+            shownHomonymSignature = sig;
+            openHomonymPopup(report);
+          }
+        } else if (catBanner) {
+          catBanner.classList.add("hidden");
+        }
+      } else if (catBanner) {
+        catBanner.classList.add("hidden");
+      }
 
       renderCatalogGrid(list);
     }
@@ -2068,6 +3393,8 @@
         const cover = resolveCoverUrl(item, idx);
         const fallback = getFallbackCover(classifyCategory(item), cleanTitle);
         const isOngoing = item.stato === "in-corso";
+        const isAudio = isAudioSeries(item);
+        const audioBadge = isAudio ? `<span class="px-2 py-0.5 rounded-lg bg-violet-500/20 border border-violet-400/40 text-[10px] font-black uppercase text-violet-200">🎧 Audio</span>` : "";
         const statusBadge = isOngoing
           ? `<span class="px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[10px] font-black uppercase text-amber-200">In corso</span>`
           : `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-black uppercase text-emerald-200">Completa</span>`;
@@ -2118,7 +3445,7 @@
 
               <div class="p-3.5 space-y-2">
                 <div class="flex items-center justify-between gap-1.5 flex-wrap">
-                  ${statusBadge}
+                  <div class="flex items-center gap-1 flex-wrap">${statusBadge}${audioBadge}</div>
                   <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-400/30 text-[10px] font-bold text-indigo-200 truncate max-w-[140px]" title="Macro Sezione: ${catLabel}">
                     ${catLabel}
                   </span>
@@ -2195,7 +3522,9 @@
       imgEl.src = modalCandidates.length > 0 ? modalCandidates[0] : fallback;
 
       const isOngoing = item.stato === "in-corso";
+      const isAudioModal = isAudioSeries(item);
       document.getElementById("modal-badges").innerHTML = `
+        ${isAudioModal ? `<span class="px-2.5 py-1 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-200 text-xs font-bold">🎧 Audiolibro / Audio</span>` : ""}
         <span class="px-2.5 py-1 rounded-xl ${isOngoing ? "bg-amber-400/20 border border-amber-400/40 text-amber-200" : "bg-emerald-500/15 border border-emerald-400/35 text-emerald-200"} text-xs font-bold">
           ${item.stato_testo || (isOngoing ? "In corso" : "Completa")}
         </span>
