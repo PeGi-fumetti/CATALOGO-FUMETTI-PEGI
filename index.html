@@ -90,14 +90,45 @@
 
     .pegi-macro-poster-box {
       position: relative;
-      width: 5.25rem; /* 84px */
-      height: 7.25rem; /* 116px - stesse dimensioni uniformi su tutte le 6 macro sezioni */
-      border-radius: 0.875rem;
+      width: 6.825rem; /* ~109px (+30%) */
+      height: 9.425rem; /* ~151px (+30%) - stesse dimensioni uniformi su tutte le 6 macro sezioni */
+      border-radius: 1rem;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      border: 1px solid rgba(125, 211, 252, 0.55);
       background: #020617;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.32);
+    }
+
+    @keyframes pegiBarShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .pegi-macro-title-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(115deg, rgba(14, 165, 233, 0.22), rgba(34, 211, 238, 0.14), rgba(251, 191, 36, 0.20));
+      background-size: 200% 200%;
+      animation: pegiBarShimmer 5s ease infinite;
+      border: 1px solid rgba(125, 211, 252, 0.52);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .pegi-macro-title-bar::before {
+      content: "";
+      width: 4px;
+      align-self: stretch;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #38bdf8, #22d3ee, #fbbf24);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+      flex-shrink: 0;
     }
 
     .pegi-macro-poster-box img {
@@ -508,18 +539,15 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div onclick="openSheetsView('italiani')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('italiani');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">ITA • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-italiani" src="https://placehold.co/210x290/0f172a/38bdf8?text=ITA" alt="Fumetti Italiani" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-sky-300">Macro Sezione</span>
-                  <span id="count-italiani" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-cyan-100 group-hover:text-white transition">Fumetti Italiani &amp; Classici</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-sky-200 transition">Fumetti Italiani &amp; Classici</h4>
-                <div id="cat-random-title-italiani" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-italiani" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
@@ -527,18 +555,15 @@
 
             <div onclick="openSheetsView('marvel_dc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('marvel_dc');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-300/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">M/DC • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-marvel_dc" src="https://placehold.co/210x290/1e1b4b/fbbf24?text=M%2FDC" alt="Marvel DC" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Macro Sezione</span>
-                  <span id="count-marvel_dc" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-amber-100 group-hover:text-white transition">MARVEL - DC</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-amber-200 transition">MARVEL - DC</h4>
-                <div id="cat-random-title-marvel_dc" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-marvel_dc" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-300 group-hover:translate-x-1 transition shrink-0"></i>
@@ -546,18 +571,15 @@
 
             <div onclick="openSheetsView('manga')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('manga');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-cyan-300/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">MANGA • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-manga" src="https://placehold.co/210x290/083344/22d3ee?text=MANGA" alt="Manga" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-cyan-300">Macro Sezione</span>
-                  <span id="count-manga" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-cyan-100 group-hover:text-white transition">Manga</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-cyan-200 transition">Manga</h4>
-                <div id="cat-random-title-manga" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-manga" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition shrink-0"></i>
@@ -565,18 +587,15 @@
 
             <div onclick="openSheetsView('disney')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('disney');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">DSN • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-disney" src="https://placehold.co/210x290/172554/93c5fd?text=DISNEY" alt="Walt Disney" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-sky-300">Macro Sezione</span>
-                  <span id="count-disney" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-sky-100 group-hover:text-white transition">Walt Disney</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-sky-200 transition">Walt Disney</h4>
-                <div id="cat-random-title-disney" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-disney" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
@@ -584,18 +603,15 @@
 
             <div onclick="openSheetsView('topolino')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('topolino');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-200/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">TOPO • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-topolino" src="https://placehold.co/210x290/451a03/fcd34d?text=TOPO" alt="Topolino" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-amber-200">Macro Sezione</span>
-                  <span id="count-topolino" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-amber-100 group-hover:text-white transition">Topolino</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-amber-200 transition">Topolino</h4>
-                <div id="cat-random-title-topolino" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-topolino" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-200 group-hover:translate-x-1 transition shrink-0"></i>
@@ -603,18 +619,15 @@
 
             <div onclick="openSheetsView('glamour')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('glamour');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-pink-300/80 transition flex items-center gap-4 group">
               <div class="pegi-macro-poster-box">
-                <span class="pegi-macro-hud-corner">GLAM • RND</span>
                 <div class="pegi-macro-scanline"></div>
                 <img id="cat-thumb-glamour" src="https://placehold.co/210x290/3b0764/f472b6?text=GLAM" alt="Glamour" />
               </div>
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-pink-300">Macro Sezione</span>
-                  <span id="count-glamour" class="text-[11px] font-extrabold text-amber-300">0 serie</span>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="pegi-macro-title-bar">
+                  <h4 class="pegi-series-title truncate text-pink-100 group-hover:text-white transition">Glamour</h4>
                 </div>
-                <h4 class="pegi-series-title truncate group-hover:text-pink-200 transition">Glamour</h4>
-                <div id="cat-random-title-glamour" class="text-[11px] text-cyan-200/90 font-medium truncate">
-                  <i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>In attesa di selezione...
+                <div class="flex items-center justify-between gap-2">
+                  <span id="count-glamour" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
                 </div>
               </div>
               <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-pink-300 group-hover:translate-x-1 transition shrink-0"></i>
