@@ -88,16 +88,33 @@
       pointer-events: none;
     }
 
-    .pegi-macro-poster-box {
+    .pegi-macro-card-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .pegi-macro-poster-box-v {
       position: relative;
-      width: 6.825rem; /* ~109px (+30%) */
-      height: 9.425rem; /* ~151px (+30%) - stesse dimensioni uniformi su tutte le 6 macro sezioni */
+      width: 100%;
+      height: 12.5rem;
       border-radius: 1rem;
       overflow: hidden;
-      flex-shrink: 0;
       border: 1px solid rgba(125, 211, 252, 0.55);
       background: #020617;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.32);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    .pegi-macro-poster-box-v img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .pegi-macro-card-futuristic:hover .pegi-macro-poster-box-v img {
+      transform: scale(1.05);
+      filter: contrast(1.06) saturate(1.12);
     }
 
     @keyframes pegiBarShimmer {
@@ -112,13 +129,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.75rem;
-      background: linear-gradient(115deg, rgba(14, 165, 233, 0.22), rgba(34, 211, 238, 0.14), rgba(251, 191, 36, 0.20));
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(110deg, rgba(56, 189, 248, 0.28), rgba(34, 211, 238, 0.16) 50%, rgba(251, 191, 36, 0.24));
       background-size: 200% 200%;
-      animation: pegiBarShimmer 5s ease infinite;
-      border: 1px solid rgba(125, 211, 252, 0.52);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      animation: pegiBarShimmer 4.5s ease infinite;
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.28), 0 0 8px rgba(251, 191, 36, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .pegi-macro-title-bar::before {
@@ -126,21 +143,40 @@
       width: 4px;
       align-self: stretch;
       border-radius: 9999px;
-      background: linear-gradient(180deg, #38bdf8, #22d3ee, #fbbf24);
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.85);
+      background: linear-gradient(180deg, #7dd3fc, #22d3ee, #fbbf24);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.95);
       flex-shrink: 0;
     }
 
-    .pegi-macro-poster-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease, filter 0.35s ease;
+    .pegi-macro-metrics-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
-    .pegi-macro-card-futuristic:hover .pegi-macro-poster-box img {
-      transform: scale(1.07);
-      filter: contrast(1.06) saturate(1.12);
+    .pegi-metric-albi {
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(34, 211, 238, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    .pegi-metric-serie {
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.24);
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fde68a;
+      white-space: nowrap;
     }
 
     .pegi-macro-scanline {
@@ -151,23 +187,6 @@
       background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.22), transparent);
       animation: pegiScanline 3.8s linear infinite;
       pointer-events: none;
-    }
-
-    .pegi-macro-hud-corner {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      z-index: 2;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: rgba(2, 6, 23, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 8px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #7dd3fc;
-      text-transform: uppercase;
     }
 
     ::-webkit-scrollbar {
@@ -516,7 +535,7 @@
           </div>
         </div>
 
-        <!-- MACRO SEZIONI -->
+        <!-- MACRO SEZIONI (VERSIONE VERTICALE: SBARRA TITOLO -> LOCANDINA RANDOM -> ALBI / SERIE) -->
         <div id="home-macro-sections" class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
@@ -537,100 +556,94 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div onclick="openSheetsView('italiani')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('italiani');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('italiani')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('italiani');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-sky-300/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">Fumetti Italiani</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-italiani" src="https://placehold.co/210x290/0f172a/38bdf8?text=ITA" alt="Fumetti Italiani" />
+                <img id="cat-thumb-italiani" src="https://placehold.co/420x290/0f172a/38bdf8?text=ITA" alt="Fumetti Italiani" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-cyan-100 group-hover:text-white transition">Fumetti Italiani &amp; Classici</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-italiani" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-italiani" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-italiani" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
 
-            <div onclick="openSheetsView('marvel_dc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('marvel_dc');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-300/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('marvel_dc')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('marvel_dc');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-amber-300/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">MARVEL - DC</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-amber-300 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-marvel_dc" src="https://placehold.co/210x290/1e1b4b/fbbf24?text=M%2FDC" alt="Marvel DC" />
+                <img id="cat-thumb-marvel_dc" src="https://placehold.co/420x290/1e1b4b/fbbf24?text=M%2FDC" alt="Marvel DC" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-amber-100 group-hover:text-white transition">MARVEL - DC</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-marvel_dc" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-marvel_dc" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-marvel_dc" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-300 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
 
-            <div onclick="openSheetsView('manga')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('manga');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-cyan-300/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('manga')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('manga');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-cyan-300/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">Manga</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-cyan-300 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-manga" src="https://placehold.co/210x290/083344/22d3ee?text=MANGA" alt="Manga" />
+                <img id="cat-thumb-manga" src="https://placehold.co/420x290/083344/22d3ee?text=MANGA" alt="Manga" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-cyan-100 group-hover:text-white transition">Manga</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-manga" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-manga" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-manga" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-cyan-300 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
 
-            <div onclick="openSheetsView('disney')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('disney');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-sky-300/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('disney')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('disney');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-sky-300/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">Walt Disney</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-disney" src="https://placehold.co/210x290/172554/93c5fd?text=DISNEY" alt="Walt Disney" />
+                <img id="cat-thumb-disney" src="https://placehold.co/420x290/172554/93c5fd?text=DISNEY" alt="Walt Disney" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-sky-100 group-hover:text-white transition">Walt Disney</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-disney" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-disney" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-disney" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-sky-300 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
 
-            <div onclick="openSheetsView('topolino')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('topolino');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-amber-200/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('topolino')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('topolino');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-amber-200/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">Topolino</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-amber-200 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-topolino" src="https://placehold.co/210x290/451a03/fcd34d?text=TOPO" alt="Topolino" />
+                <img id="cat-thumb-topolino" src="https://placehold.co/420x290/451a03/fcd34d?text=TOPO" alt="Topolino" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-amber-100 group-hover:text-white transition">Topolino</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-topolino" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-topolino" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-topolino" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-amber-200 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
 
-            <div onclick="openSheetsView('glamour')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('glamour');}" class="cursor-pointer pegi-macro-card-futuristic rounded-2xl p-4 text-left hover:border-pink-300/80 transition flex items-center gap-4 group">
-              <div class="pegi-macro-poster-box">
+            <div onclick="openSheetsView('glamour')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSheetsView('glamour');}" class="cursor-pointer pegi-macro-card-futuristic pegi-macro-card-vertical rounded-2xl p-4 text-left hover:border-pink-300/80 transition group">
+              <div class="pegi-macro-title-bar">
+                <h4 class="pegi-series-title truncate text-white tracking-wide">Glamour</h4>
+                <i class="fa-solid fa-chevron-right text-xs text-pink-300 group-hover:translate-x-1 transition shrink-0"></i>
+              </div>
+              <div class="pegi-macro-poster-box-v">
                 <div class="pegi-macro-scanline"></div>
-                <img id="cat-thumb-glamour" src="https://placehold.co/210x290/3b0764/f472b6?text=GLAM" alt="Glamour" />
+                <img id="cat-thumb-glamour" src="https://placehold.co/420x290/3b0764/f472b6?text=GLAM" alt="Glamour" />
               </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div class="pegi-macro-title-bar">
-                  <h4 class="pegi-series-title truncate text-pink-100 group-hover:text-white transition">Glamour</h4>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span id="count-glamour" class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/40 text-xs font-black text-amber-300">0 serie</span>
-                </div>
+              <div class="pegi-macro-metrics-row">
+                <span id="albi-glamour" class="pegi-metric-albi"><i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>0 albi</span>
+                <span id="count-glamour" class="pegi-metric-serie">0 serie</span>
               </div>
-              <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-pink-300 group-hover:translate-x-1 transition shrink-0"></i>
             </div>
           </div>
         </div>
@@ -2289,7 +2302,6 @@
 
       macroKeys.forEach((catKey) => {
         const thumbEl = document.getElementById(`cat-thumb-${catKey}`);
-        const randTitleEl = document.getElementById(`cat-random-title-${catKey}`);
         const pool = poolByCat[catKey] || [];
         const fallbackUrl = getFallbackCover(catKey, getCategoryLabel(catKey));
 
@@ -2297,9 +2309,6 @@
           if (thumbEl) {
             thumbEl.onerror = null;
             thumbEl.src = fallbackUrl;
-          }
-          if (randTitleEl) {
-            randTitleEl.innerHTML = `<i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>Nessuna serie disponibile`;
           }
           return;
         }
@@ -2313,15 +2322,11 @@
           thumbEl.dataset.coverIdx = "0";
           thumbEl.dataset.coverQueue = JSON.stringify(candidates);
           thumbEl.alt = `${getCategoryLabel(catKey)} - ${cleanTitle}`;
+          thumbEl.title = `Locandina random: ${cleanTitle}`;
           thumbEl.onerror = function () {
             applyCoverImageFallback(this, chosen.item, fallbackUrl);
           };
           thumbEl.src = firstUrl;
-        }
-
-        if (randTitleEl) {
-          randTitleEl.innerHTML = `<i class="fa-solid fa-shuffle text-[10px] text-amber-300 mr-1"></i>${cleanTitle}`;
-          randTitleEl.title = `Locandina random: ${cleanTitle}`;
         }
       });
 
@@ -2334,9 +2339,14 @@
       const totalSeries = catalogData.length;
 
       const counts = { italiani: 0, marvel_dc: 0, manga: 0, disney: 0, topolino: 0, glamour: 0 };
+      const albiByCat = { italiani: 0, marvel_dc: 0, manga: 0, disney: 0, topolino: 0, glamour: 0 };
+
       catalogData.forEach((item) => {
         const c = classifyCategory(item);
-        if (c in counts) counts[c] += 1;
+        if (c in counts) {
+          counts[c] += 1;
+          albiByCat[c] += parseAlbiCount(item.albi);
+        }
       });
 
       document.getElementById("stat-total-series").textContent = totalSeries.toLocaleString("it-IT");
@@ -2347,12 +2357,12 @@
       if (document.getElementById("stat-topolino-series")) document.getElementById("stat-topolino-series").textContent = counts.topolino.toLocaleString("it-IT");
       if (document.getElementById("stat-glamour-series")) document.getElementById("stat-glamour-series").textContent = counts.glamour.toLocaleString("it-IT");
 
-      document.getElementById("count-italiani").textContent = `${counts.italiani.toLocaleString("it-IT")} serie`;
-      document.getElementById("count-marvel_dc").textContent = `${counts.marvel_dc.toLocaleString("it-IT")} serie`;
-      document.getElementById("count-manga").textContent = `${counts.manga.toLocaleString("it-IT")} serie`;
-      document.getElementById("count-disney").textContent = `${counts.disney.toLocaleString("it-IT")} serie`;
-      document.getElementById("count-topolino").textContent = `${counts.topolino.toLocaleString("it-IT")} serie`;
-      document.getElementById("count-glamour").textContent = `${counts.glamour.toLocaleString("it-IT")} serie`;
+      Object.keys(counts).forEach((cat) => {
+        const cEl = document.getElementById(`count-${cat}`);
+        const aEl = document.getElementById(`albi-${cat}`);
+        if (cEl) cEl.textContent = `${counts[cat].toLocaleString("it-IT")} serie`;
+        if (aEl) aEl.innerHTML = `<i class="fa-solid fa-book-open mr-1 text-[10px] text-cyan-300"></i>${albiByCat[cat].toLocaleString("it-IT")} albi`;
+      });
 
       randomizeMacroSectionPosters(false);
 
